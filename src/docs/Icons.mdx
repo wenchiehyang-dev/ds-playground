@@ -1,0 +1,35 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { ArrowLeftRight, Bell, Download, LayoutDashboard, Search, Settings, Table2, TrendingDown, TrendingUp } from 'lucide-react';
+import { iconProps } from '../components/icons';
+
+<Meta title="Foundations/Icons" />
+
+# Icons
+
+Icons come from [lucide-react](https://lucide.dev/icons). One rule for every icon:
+
+| Property | Value |
+|---|---|
+| `size` | 16 |
+| `strokeWidth` | 1.75 |
+| `color` | `currentColor` (inherits the text color, so it follows brand and theme) |
+| `aria-hidden` | `true` when next to a text label. An icon on its own needs an accessible name (e.g. `Button iconOnly aria-label="…"`). |
+
+## How to use them
+
+- **In components:** pass the icon *component*, not an element. The component applies the rule:
+  `<Button icon={Download}>Export</Button>`, `<Button icon={Search} iconOnly aria-label="Search" />`,
+  `<TextField icon={Search} … />`, `SideNav` items `{ icon: LayoutDashboard }`.
+- **Directly in a screen:** spread the shared props: `import { iconProps } from 'ds-playground'` then `<Bell {...iconProps} />`.
+- **No decoration:** icons label actions and navigation. Don't use them as filler or illustration.
+
+export const icons = { LayoutDashboard, Table2, ArrowLeftRight, Bell, Settings, Search, Download, TrendingUp, TrendingDown };
+
+<div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(140px, 1fr))', gap: 8 }}>
+  {Object.entries(icons).map(([name, Icon]) => (
+    <div key={name} style={{ display: 'flex', alignItems: 'center', gap: 8, padding: 8, border: '1px solid var(--color-border-subtle)', borderRadius: 4, fontFamily: 'var(--font-family-sans)', fontSize: 13 }}>
+      <Icon {...iconProps} />
+      <code>{name}</code>
+    </div>
+  ))}
+</div>

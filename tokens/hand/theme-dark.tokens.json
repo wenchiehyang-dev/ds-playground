@@ -4,18 +4,23 @@
     "surface": {
       "page": {
         "$type": "color",
-        "$value": "{color.neutral.900}",
+        "$value": "{color.neutral.950}",
         "$description": "Dark theme. Page background behind cards."
       },
       "default": {
         "$type": "color",
-        "$value": "{color.neutral.800}",
+        "$value": "{color.neutral.900}",
         "$description": "Dark theme. Card and control background."
       },
       "subtle": {
         "$type": "color",
-        "$value": "{color.neutral.900}",
-        "$description": "Dark theme. Fills inside a card: table header, row hover."
+        "$value": "{color.neutral.950}",
+        "$description": "Dark theme. Fills inside a card: table header, row hover, segmented track."
+      },
+      "raised": {
+        "$type": "color",
+        "$value": "{color.neutral.800}",
+        "$description": "Dark theme. Tooltips, popovers, active nav item, selected segment."
       }
     },
     "text": {
@@ -48,8 +53,8 @@
       },
       "subtle": {
         "$type": "color",
-        "$value": "{color.neutral.700}",
-        "$description": "Dark theme. Dividers inside a card, table rows."
+        "$value": "{color.alpha.white-6}",
+        "$description": "Dark theme. Card outlines and dividers: a 6% white hairline."
       }
     },
     "change": {
@@ -82,14 +87,14 @@
       "$type": "shadow",
       "$value": [
         {
-          "color": "rgba(0,0,0,0.5)",
+          "color": "{color.alpha.white-6}",
           "offsetX": "0px",
-          "offsetY": "1px",
-          "blur": "3px",
-          "spread": "0px"
+          "offsetY": "0px",
+          "blur": "0px",
+          "spread": "1px"
         }
       ],
-      "$description": "Dark theme. Cards on surface/page. Depth comes mainly from surface/page vs surface/default."
+      "$description": "Dark theme. A 1px hairline ring instead of a shadow. Depth comes from surface/page vs surface/default."
     }
   }
 }

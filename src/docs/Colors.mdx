@@ -88,16 +88,17 @@ export const surfaces = [
   ['surface/default', 'surface-default', 'Card and control background.'],
   ['surface/page', 'surface-page', 'Hand-added. Page background behind cards.'],
   ['surface/subtle', 'surface-subtle', 'Hand-added. Fills inside a card: table header, row hover.'],
+  ['surface/raised', 'surface-raised', 'Hand-added. Tooltips, popovers, active nav item, selected segment. Light white, dark neutral/800.'],
   ['surface/accent', 'surface-accent', "Hand-added, per brand. Selected row, active nav item, the user's own chat messages."],
-  ['border/default', 'border-default', 'Borders for inputs, cards and dividers. 3:1 against the surface.'],
-  ['border/subtle', 'border-subtle', 'Hand-added. Dividers inside a card, table rows.'],
+  ['border/default', 'border-default', 'Input borders. Dark stays neutral/500 so inputs keep 3:1 against the surface.'],
+  ['border/subtle', 'border-subtle', 'Hand-added. Card outlines and dividers. Dark: alpha/white-6, a 6% white hairline.'],
 ];
 
 export const data = [
   ['change/up', 'change-up', 'Hand-added. Price change values only, always with ▲ or +.'],
   ['change/down', 'change-down', 'Hand-added. Price change values only, always with ▼ or −.'],
   ['dataviz/primary', 'dataviz-primary', 'Hand-added, per brand. Main series of a chart. One per chart.'],
-  ['dataviz/primary-area', 'dataviz-primary-area', 'Hand-added, per brand. Area fill under the main series.'],
+  ['dataviz/primary-area', 'dataviz-primary-area', 'Hand-added, per brand. Flat area fill (legacy); charts now use the gradient below.'],
   ['dataviz/grid', 'dataviz-grid', 'Hand-added. Chart gridlines.'],
   ['dataviz/muted', 'dataviz-muted', 'Hand-added. Secondary chart series.'],
 ];
@@ -109,8 +110,9 @@ export const data = [
 ## Surfaces and elevation
 
 Pages sit on `surface/page`; cards sit on top in `surface/default`. Inside a card, `surface/subtle`
-and `border/subtle` separate parts without adding another card. In dark, depth comes mainly from
-`surface/page` (neutral/900) vs `surface/default` (neutral/800); the shadow is a light touch.
+and `border/subtle` separate parts without adding another card; `surface/raised` lifts small things
+(tooltip, active nav item, selected segment). In dark, depth comes from `surface/page` (neutral/950)
+vs `surface/default` (neutral/900) plus a 1px white-6% hairline: no glows, no blur.
 
 <Palette tokens={surfaces} />
 
@@ -118,7 +120,15 @@ and `border/subtle` separate parts without adding another card. In dark, depth c
 
 | Token | Light | Dark | Used for |
 |---|---|---|---|
-| `--shadow-raised` | `0 1px 2px rgba(0,0,0,.06), 0 1px 3px rgba(0,0,0,.10)` | `0 1px 3px rgba(0,0,0,.5)` | Hand-added. Cards on `surface/page` (`Card elevation="raised"`) |
+| `--shadow-raised` | `0 1px 2px rgba(0,0,0,.06), 0 1px 3px rgba(0,0,0,.10)` | `0 0 0 1px` alpha/white-6 (hairline ring) | Hand-added. Raised cards, active nav item, selected segment |
+
+### Alpha primitives (hand-added)
+
+| Token | Value | Used for |
+|---|---|---|
+| `--color-alpha-white-6` | `#ffffff0f` | Dark hairlines: `border/subtle`, `shadow/raised` |
+| `--color-alpha-white-10` | `#ffffff1a` | Stronger dark hairline, when 6% is too faint |
+| `--color-neutral-950` | `#0a0a0a` | Dark `surface/page` and `surface/subtle` |
 
 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
   {['light', 'dark'].map((theme) => (
@@ -131,7 +141,37 @@ and `border/subtle` separate parts without adding another card. In dark, depth c
 
 ## Data colors
 
-Up/down colors are only for price change values (use `Delta`), never for the value itself.
+Up/down colors are only for price change values (use `Delta` or `Stat`), never for the value itself.
 Each chart has one `dataviz/primary` series; everything else is `dataviz/muted`.
 
 <Palette tokens={data} />
+
+### Area fill: vertical gradient
+
+Area charts fill under the main series with a vertical SVG gradient: `dataviz/primary` at 24% opacity at
+the top, fading to 0% at the baseline. No other gradients in the UI (no glows, no decorative fills).
+
+```html
+<linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0%" style="stop-color: var(--color-dataviz-primary); stop-opacity: 0.24" />
+  <stop offset="100%" style="stop-color: var(--color-dataviz-primary); stop-opacity: 0" />
+</linearGradient>
+```
+
+<div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 8 }}>
+  {combos.map(([brand, theme, label]) => (
+    <div key={label} data-brand={brand} data-theme={theme} style={{ background: 'var(--color-surface-default)', padding: 8, borderRadius: 4 }}>
+      <svg viewBox="0 0 100 40" style={{ width: '100%', height: 64, display: 'block' }} preserveAspectRatio="none">
+        <defs>
+          <linearGradient id={`doc-area-${brand}-${theme}`} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" style={{ stopColor: 'var(--color-dataviz-primary)', stopOpacity: 0.24 }} />
+            <stop offset="100%" style={{ stopColor: 'var(--color-dataviz-primary)', stopOpacity: 0 }} />
+          </linearGradient>
+        </defs>
+        <path d="M0,30 L20,22 L40,26 L60,12 L80,16 L100,6 L100,40 L0,40 Z" fill={`url(#doc-area-${brand}-${theme})`} />
+        <path d="M0,30 L20,22 L40,26 L60,12 L80,16 L100,6" fill="none" style={{ stroke: 'var(--color-dataviz-primary)' }} strokeWidth="2" vectorEffect="non-scaling-stroke" />
+      </svg>
+      <div style={{ fontSize: 11, color: 'var(--color-text-subtle)' }}>{label}</div>
+    </div>
+  ))}
+</div>

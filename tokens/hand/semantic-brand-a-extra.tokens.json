@@ -27,5 +27,12 @@
         "$description": "Focus rings, selected tab underline, secondary button hover border."
       }
     }
+  },
+  "radius": {
+    "card": {
+      "$type": "dimension",
+      "$value": "{radius.12}",
+      "$description": "Card corner radius. Brand A: soft 12px."
+    }
   }
 }

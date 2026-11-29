@@ -83,6 +83,11 @@
       "$type": "dimension",
       "$value": "{radius.4}",
       "$description": "Corner radius for interactive controls: buttons, inputs, checkboxes."
+    },
+    "card": {
+      "$type": "dimension",
+      "$value": "{radius.4}",
+      "$description": "Card corner radius. Brand B: sharp 4px."
     }
   },
   "space": {

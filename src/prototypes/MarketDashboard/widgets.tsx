@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react';
-import { Badge, Button, Card, Delta, Select, Table, Tabs, TextField, type TableColumn } from 'ds-playground';
+import { Badge, Button, Card, Delta, Select, Stat, Table, Tabs, TextField, type TableColumn } from 'ds-playground';
 import { LineChart, Sparkline } from './charts';
 import {
   KPI_CURRENCIES,
@@ -8,6 +8,7 @@ import {
   formatAmount,
   formatDate,
   formatRate,
+  kpiChange,
   pair,
   trendTone,
   type ChartData,
@@ -65,9 +66,9 @@ export function Cell({ span, id, children }: { span: 3 | 4 | 8 | 12; id?: string
   );
 }
 
-function Widget({ title, children }: { title: ReactNode; children: ReactNode }) {
+function Widget({ title, actions, children }: { title?: ReactNode; actions?: ReactNode; children: ReactNode }) {
   return (
-    <Card title={title} elevation="raised" density="compact" fullWidth>
+    <Card title={title} actions={actions} elevation="raised" density="compact" fullWidth>
       {children}
     </Card>
   );
@@ -88,16 +89,23 @@ export function KpiTiles({ state, onRetry }: StateProps & { state: Loadable<Kpi[
             : state;
         return (
           <Cell key={code} span={3}>
-            <Widget title={pair(code)}>
+            {/* No card title: Stat's label names the pair. Non-ready states keep the pair as title. */}
+            <Widget title={tile.status === 'ready' ? undefined : pair(code)}>
               <WidgetBody state={tile} onRetry={onRetry} empty="No rate today.">
                 {(kpi) => (
-                  <div className={styles.kpi}>
-                    <p className={styles.kpiValue}>{formatRate(kpi.rate)}</p>
-                    <Delta value={kpi.change} format="number" percentChange={kpi.changePct} />
-                    {kpi.trend.length > 1 && (
-                      <Sparkline values={kpi.trend} tone="primary" label={`${kpi.pair} 30-day trend`} />
-                    )}
-                  </div>
+                  <Stat
+                    size="lg"
+                    label={kpi.pair}
+                    value={formatRate(kpi.rate)}
+                    change={kpiChange(kpi)}
+                    chart={
+                      kpi.trend.length > 1 ? (
+                        <span className={styles.kpiSpark}>
+                          <Sparkline values={kpi.trend} tone="primary" label={`${kpi.pair} 30-day trend`} />
+                        </span>
+                      ) : undefined
+                    }
+                  />
                 )}
               </WidgetBody>
             </Widget>
@@ -116,12 +124,12 @@ export function RateChart({ state, onRetry }: StateProps & { state: Loadable<Cha
       <WidgetBody state={state} onRetry={onRetry} empty="No history for this pair.">
         {(chart) => (
           <Tabs
-            size="sm"
+            variant="segmented"
             aria-label="Chart range"
             defaultValue="90"
             items={RANGES.map((days) => ({
               value: String(days),
-              label: `${days}D`,
+              label: days === 365 ? '1Y' : `${days}D`,
               content:
                 chart.byRange[days].length > 1 ? (
                   <LineChart
@@ -171,10 +179,10 @@ const columns: TableColumn<RateRow>[] = [
   { key: 'high', header: '30D high', align: 'end', render: (r) => formatRate(r.high30), sortValue: (r) => r.high30 },
 ];
 
-export function RatesTable({ state, onRetry }: StateProps & { state: Loadable<RateRow[]> }) {
+export function RatesTable({ state, onRetry, emptyText }: StateProps & { state: Loadable<RateRow[]>; emptyText?: string }) {
   return (
     <Widget title="All currencies">
-      <WidgetBody state={state} onRetry={onRetry} empty="No rates to show.">
+      <WidgetBody state={state} onRetry={onRetry} empty={emptyText ?? 'No rates to show.'}>
         {(rows) => <Table caption="Euro exchange rates, 1 EUR =" columns={columns} rows={rows} getRowKey={(r) => r.code} />}
       </WidgetBody>
     </Widget>

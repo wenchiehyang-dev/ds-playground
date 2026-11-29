@@ -73,8 +73,8 @@ for (const [brand, files] of Object.entries(BRANDS)) {
 // so a light multi-layer shadow would leak layers into the dark one. Only the dark file's own
 // tokens are written, as var() references.
 const extraPrimitives = (() => {
-  const { color } = JSON.parse(fs.readFileSync(EXTRA, 'utf8'));
-  return { color: { green: color.green, red: color.red } };
+  const { color, radius } = JSON.parse(fs.readFileSync(EXTRA, 'utf8'));
+  return { color: { neutral: color.neutral, alpha: color.alpha, green: color.green, red: color.red }, radius };
 })();
 const EXTRA_PRIMITIVES = 'tokens/normalized/extra-primitives.tokens.json';
 fs.writeFileSync(EXTRA_PRIMITIVES, JSON.stringify(extraPrimitives, null, 2) + '\n');

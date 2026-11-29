@@ -1,4 +1,8 @@
 .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
   font-family: var(--font-family-sans);
   font-weight: var(--font-weight-medium);
   line-height: var(--font-line-height-tight);
@@ -26,6 +30,14 @@
   font-size: var(--font-size-14);
   padding: var(--space-4) var(--space-12);
 }
+
+.sm { gap: var(--space-4); }
+
+.icon { flex: none; }
+
+/* Icon-only: square, same height as a labelled button of that size. */
+.iconOnly.md { padding: var(--space-control-y); }
+.iconOnly.sm { padding: var(--space-4); }
 
 .primary {
   background: var(--color-action-primary);

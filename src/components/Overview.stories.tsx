@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Badge, Button, Card, Checkbox, Delta, Heading, Select, Table, Tabs, TextField } from './index';
+import { Download, Search } from 'lucide-react';
+import { Badge, Button, Card, Checkbox, Delta, Heading, Select, Stat, Table, Tabs, TextField } from './index';
 
 // All components, Brand A and Brand B side by side, for design QA.
 function AllComponents() {
@@ -11,6 +12,8 @@ function AllComponents() {
         <Button variant="secondary">Secondary</Button>
         <Button variant="danger">Danger</Button>
         <Button size="sm">Small</Button>
+        <Button variant="secondary" icon={Download}>Export</Button>
+        <Button variant="secondary" icon={Search} iconOnly aria-label="Search" />
       </div>
       <div style={{ display: 'flex', gap: 'var(--space-8)' }}>
         <Badge>Draft</Badge>
@@ -51,6 +54,18 @@ function AllComponents() {
           { value: '90', label: '90 days', content: '90 days.' },
         ]}
       />
+      <Tabs
+        variant="segmented"
+        aria-label="Range"
+        items={[
+          { value: '30', label: '30D', content: 'Segmented tabs.' },
+          { value: '90', label: '90D', content: '90 days.' },
+          { value: '1y', label: '1Y', content: '1 year.' },
+        ]}
+      />
+      <Card density="compact" elevation="raised">
+        <Stat size="lg" label="EUR/USD" value="1.0957" change={{ value: '0.0018 (−0.16%)', direction: 'down' }} />
+      </Card>
       <Card title="Compact card" density="compact">Dashboard widget density.</Card>
       <Card title="Watchlist" footer={<Button size="sm">Add instrument</Button>}>
         Track up to 20 instruments.

@@ -14,4 +14,6 @@ body {
   color: var(--color-text-default);
   background: var(--color-surface-default);
   -webkit-font-smoothing: antialiased;
+  /* Every displayed number lines up: tabular figures everywhere. */
+  font-variant-numeric: tabular-nums;
 }

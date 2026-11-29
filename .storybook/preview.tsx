@@ -1,4 +1,5 @@
 import type { Preview } from '@storybook/react-vite';
+import '@fontsource-variable/inter';
 import '../src/tokens/index.css';
 import './preview.css';
 
@@ -68,7 +69,7 @@ const preview: Preview = {
     a11y: { test: 'error' },
     options: {
       storySort: {
-        order: ['Introduction', 'Foundations', ['Colors', 'Typography', 'Spacing and sizes'], 'Components', 'Overview'],
+        order: ['Introduction', 'Foundations', ['Colors', 'Typography', 'Spacing and sizes', 'Icons'], 'Components', 'Overview'],
       },
     },
   },

@@ -214,6 +214,16 @@ export function buildModel(data: MarketData): DashboardModel {
   return model;
 }
 
+/** Stat change line for a KPI: "0.0018 (−0.16%)" with a direction for the arrow and color. */
+export function kpiChange(kpi: Kpi): { value: string; direction: 'up' | 'down' | 'flat' } {
+  const pct = Number(Math.abs(kpi.changePct).toFixed(2));
+  const sign = pct === 0 ? '' : kpi.changePct > 0 ? '+' : '\u2212';
+  return {
+    value: `${Math.abs(kpi.change).toFixed(4)} (${sign}${pct.toFixed(2)}%)`,
+    direction: trendTone(kpi.changePct),
+  };
+}
+
 /** Direction of a % change, for coloring a change-only visual (e.g. a sparkline in a change column). */
 export const trendTone = (pct: number): 'up' | 'down' | 'flat' => (Math.abs(pct) < 0.005 ? 'flat' : pct > 0 ? 'up' : 'down');
 

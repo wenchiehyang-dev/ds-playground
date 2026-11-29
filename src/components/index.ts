@@ -8,3 +8,6 @@ export * from './Delta/Delta';
 export * from './Select/Select';
 export * from './Table/Table';
 export * from './Heading/Heading';
+export * from './Stat/Stat';
+export * from './SideNav/SideNav';
+export * from './icons';

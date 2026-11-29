@@ -19,6 +19,10 @@ not in Storybook. Storybook only documents the design system.
    padding, max-width. Values must be CSS variables: `var(--space-*)`, `var(--color-*)`,
    `var(--font-*)`, `var(--size-*)`. No hex, rgb, named colors, px or rem (0 is fine).
    Prefer semantic colors (`--color-text-subtle`) over the raw palette (`--color-blue-600`).
+   **Icons:** lucide-react only. Size 16, `strokeWidth` 1.75, `currentColor`, `aria-hidden` when next
+   to a text label. Pass the icon component to design system props (`icon={Search}`); for an icon placed
+   directly in a screen use `<Bell {...iconProps} />` (`iconProps` from `'ds-playground'`). An icon without
+   a label needs an accessible name (`<Button icon={X} iconOnly aria-label="Close" />`). No decorative icons.
 5. **If no component fits, stop.** Do not build a stand-in. Reply with
    `Missing component: <name>, needed for <purpose>` and ask how to proceed.
 6. **Where screens go:** `src/prototypes/<ScreenName>/` with `<ScreenName>.tsx` and

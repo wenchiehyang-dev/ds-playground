@@ -6,16 +6,20 @@ export type CardProps = Omit<HTMLAttributes<HTMLElement>, 'title'> & {
   title?: ReactNode;
   /** Optional row under the content, e.g. actions. */
   footer?: ReactNode;
+  /** Optional slot top-right, next to the title: small buttons, a segmented filter, a menu. */
+  actions?: ReactNode;
   /** Drop the max width and fill the container. For dashboards and data-dense layouts (charts, tables). */
   fullWidth?: boolean;
   /** outline = 1px border (default). raised = `--shadow-raised`, no border: for cards on `--color-surface-page`. */
   elevation?: 'outline' | 'raised';
-  /** compact = dense layouts like dashboards: less padding, 16px title. */
+  /** compact = dense layouts like dashboards: less padding, 14px semibold title. */
   density?: 'default' | 'compact';
 };
 
 /**
- * Groups related content on a surface. Optional `title` and `footer` (for actions).
+ * Groups related content on a surface. Optional `title`, `actions` (top-right) and `footer`.
+ * Corners use `--radius-card` (Brand A soft 12px, Brand B sharp 4px); the outline is `--color-border-subtle`
+ * (a 6% white hairline in dark).
  * Grows to fill its container up to `--size-card-max-width`; pass `fullWidth` to drop that limit.
  * Use `density="compact"` in dashboards and other dense screens, and `elevation="raised"` for cards on `--color-surface-page`.
  * When the card is taller than its content (e.g. stretched in a grid), the footer stays at the bottom.
@@ -23,6 +27,7 @@ export type CardProps = Omit<HTMLAttributes<HTMLElement>, 'title'> & {
 export function Card({
   title,
   footer,
+  actions,
   fullWidth = false,
   elevation = 'outline',
   density = 'default',
@@ -43,7 +48,12 @@ export function Card({
         .join(' ')}
       {...rest}
     >
-      {title && <h3 className={styles.title}>{title}</h3>}
+      {(title || actions) && (
+        <div className={styles.header}>
+          {title && <h3 className={styles.title}>{title}</h3>}
+          {actions && <div className={styles.actions}>{actions}</div>}
+        </div>
+      )}
       <div className={styles.body}>{children}</div>
       {footer && <div className={styles.footer}>{footer}</div>}
     </section>

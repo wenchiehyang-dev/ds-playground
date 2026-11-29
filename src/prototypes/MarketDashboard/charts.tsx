@@ -1,9 +1,9 @@
-import { useState, type KeyboardEvent, type PointerEvent } from 'react';
+import { useId, useState, type KeyboardEvent, type PointerEvent } from 'react';
 import type { Point } from './data';
 import styles from './MarketDashboard.module.css';
 
 // Local to this prototype (not in the design system yet). Plain SVG so strokes and
-// fills use tokens: --color-dataviz-primary (+ -area) for the main series,
+// fills use tokens: --color-dataviz-primary for the main series (line + a 24%->0% vertical gradient area),
 // --color-dataviz-grid for gridlines, --color-dataviz-muted for the crosshair.
 
 const VIEW_W = 1000;
@@ -56,9 +56,10 @@ type LineChartProps = {
   formatDate: (iso: string) => string;
 };
 
-/** Main-series line with area fill, 4–6 gridlines with y labels, month ticks, hover crosshair + tooltip. */
+/** Main-series line with gradient area fill, 4–6 gridlines with y labels, month ticks, hover crosshair + tooltip. */
 export function LineChart({ points, label, formatValue, formatDate }: LineChartProps) {
   const [active, setActive] = useState<number | null>(null);
+  const gradientId = `area${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`; // safe inside url(#…)
   const values = points.map((p) => p.value);
   const min = Math.min(...values);
   const max = Math.max(...values);
@@ -111,7 +112,13 @@ export function LineChart({ points, label, formatValue, formatDate }: LineChartP
           <div key={v} className={styles.gridline} style={{ top: `${yFraction(v) * 100}%` }} />
         ))}
         <svg className={styles.svg} viewBox={`0 0 ${VIEW_W} ${VIEW_H}`} preserveAspectRatio="none" aria-hidden="true">
-          <path d={area} className={styles.area} />
+          <defs>
+            <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" className={styles.areaStop} stopOpacity={0.24} />
+              <stop offset="100%" className={styles.areaStop} stopOpacity={0} />
+            </linearGradient>
+          </defs>
+          <path d={area} fill={`url(#${gradientId})`} />
           <path d={path} className={styles.line} vectorEffect="non-scaling-stroke" />
         </svg>
         {active !== null && (

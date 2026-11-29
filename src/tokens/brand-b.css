@@ -7,11 +7,11 @@
   --color-surface-accent: var(--color-violet-100); /** Selected row, active nav item, the user's own chat messages. */
   --color-border-default: var(--color-neutral-300); /** Default border for inputs, cards and dividers. */
   --color-border-focus: var(--color-violet-600); /** Focus rings, selected tab underline, secondary button hover border. */
-  --color-dataviz-primary: var(--color-violet-600); /** Main series of a chart. One per chart. */
-  --color-dataviz-primary-area: var(--color-violet-100); /** Area fill under the main series. */
   --color-text-default: var(--color-neutral-900); /** Body and heading text on light surfaces. */
   --color-text-subtle: var(--color-neutral-600); /** Secondary text such as helper text and metadata. Not for disabled text. */
   --color-text-on-action: var(--color-neutral-0); /** Text and icons placed on color/action backgrounds. */
+  --color-dataviz-primary: var(--color-violet-600); /** Main series of a chart. One per chart. */
+  --color-dataviz-primary-area: var(--color-violet-100); /** Area fill under the main series. */
   --color-action-primary: var(--color-violet-600); /** Background of the main call-to-action. Max one per view. Not for links or text. */
   --color-action-primary-hover: var(--color-violet-700); /** Hover state of color/action/primary. Only use together with it. */
   --color-action-primary-pressed: var(--color-violet-800); /** Pressed state of color/action/primary. Only use together with it. */
@@ -19,4 +19,5 @@
   --space-control-x: var(--space-16); /** Horizontal padding inside controls. */
   --space-control-y: var(--space-8); /** Vertical padding inside controls. */
   --radius-control: var(--radius-4); /** Corner radius for interactive controls: buttons, inputs, checkboxes. */
+  --radius-card: var(--radius-4); /** Card corner radius. Brand B: sharp 4px. */
 }

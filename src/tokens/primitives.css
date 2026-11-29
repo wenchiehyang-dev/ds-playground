@@ -31,10 +31,13 @@
   --color-neutral-700: #404040;
   --color-neutral-800: #262626;
   --color-neutral-900: #171717;
+  --color-neutral-950: #0a0a0a; /** Hand-added primitive, move to Figma later. Darkest neutral: dark-theme page. */
   --color-red-400: #f87171; /** Hand-added primitive, move to Figma later. Dark-theme danger text and change/down. */
   --color-red-500: #ef4444;
   --color-red-600: #dc2626;
   --color-red-700: #b91c1c;
+  --color-alpha-white-6: rgba(255, 255, 255, 0.06); /** Hand-added primitive, move to Figma later. White at 6%: hairlines on dark surfaces. */
+  --color-alpha-white-10: rgba(255, 255, 255, 0.1); /** Hand-added primitive, move to Figma later. White at 10%: stronger hairlines on dark surfaces. */
   --color-green-100: #dcfce7; /** Hand-added primitive, move to Figma later. */
   --color-green-400: #4ade80; /** Hand-added primitive, move to Figma later. Dark-theme change/up. */
   --color-green-700: #15803d; /** Hand-added primitive, move to Figma later. */
@@ -47,19 +50,25 @@
   --radius-0: 0px;
   --radius-4: 4px;
   --radius-8: 8px;
+  --radius-12: 12px; /** Hand-added primitive, move to Figma later. Large card corner (Brand A). */
   --radius-9999: 9999px;
-  --font-family-sans: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --font-family-sans: 'Inter Variable', system-ui, sans-serif; /** Inter (variable, self-hosted via @fontsource-variable/inter, imported once in the app entry and Storybook preview), falling back to the system UI font. */
+  --font-size-11: 11px; /** Micro text: axis ticks, badges in dense lists. */
   --font-size-12: 12px;
+  --font-size-13: 13px; /** Dense UI text: nav items, segmented tabs, stat labels. */
   --font-size-14: 14px;
   --font-size-16: 16px;
   --font-size-20: 20px;
   --font-size-24: 24px;
   --font-size-32: 32px; /** Page title and hero numbers. */
+  --font-size-40: 40px; /** Hero stat values (Stat size lg). Use with letter-spacing/tight. */
   --font-weight-regular: 400;
   --font-weight-medium: 500;
   --font-weight-semibold: 600;
   --font-line-height-tight: 1.25;
   --font-line-height-normal: 1.5;
+  --font-letter-spacing-tight: -0.02em; /** Numbers and headings at 24px and up. */
+  --font-letter-spacing-normal: 0em; /** Everything else. */
   --border-width-default: 1px;
   --border-width-focus: 2px;
   --size-field-max-width: 400px; /** Max width of a text field. Long enough for an email address, short enough to scan. */
@@ -67,10 +76,11 @@
   --shadow-raised: 0px 1px 2px 0px rgba(0,0,0,0.06), 0px 1px 3px 0px rgba(0,0,0,0.10); /** Cards on surface/page. */
   --color-surface-page: var(--color-neutral-100); /** Page background behind cards. */
   --color-surface-subtle: var(--color-neutral-100); /** Fills inside a card: table header, row hover. */
+  --color-surface-raised: var(--color-neutral-0); /** Tooltips, popovers, active nav item, selected segment. Light: white, lifted by shadow/raised. */
   --color-border-subtle: var(--color-neutral-200); /** Dividers inside a card, table rows. */
+  --color-text-danger: var(--color-red-600); /** Error text (field errors, messages). status/danger stays for backgrounds and borders. */
   --color-change-up: var(--color-green-700); /** Price change values only (up), always with ▲ or +. */
   --color-change-down: var(--color-red-600); /** Price change values only (down), always with ▼ or −. */
   --color-dataviz-grid: var(--color-neutral-200); /** Chart gridlines. */
   --color-dataviz-muted: var(--color-neutral-400); /** Secondary chart series. */
-  --color-text-danger: var(--color-red-600); /** Error text (field errors, messages). status/danger stays for backgrounds and borders. */
 }

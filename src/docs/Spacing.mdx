@@ -24,7 +24,27 @@ Semantic: `--space-control-x` (16) and `--space-control-y` (8) are the padding i
 
 ## Radius
 
-`--radius-control` is 8px in Brand A and 4px in Brand B. Primitives: `--radius-0`, `-4`, `-8`, `-9999` (pill).
+| Token | Brand A | Brand B | Used for |
+|---|---|---|---|
+| `--radius-control` | 8px | 4px | Buttons, inputs, checkboxes, nav items, segmented track |
+| `--radius-card` | 12px | 4px | Cards (hand-added in `tokens/hand/`) |
+
+Primitives: `--radius-0`, `-4`, `-8`, `-9999` (pill), and `-12` (hand-added, move to Figma later).
+
+export const Corner = ({ brand }) => (
+  <div data-brand={brand} style={{ width: 160, height: 64, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'var(--color-surface-default)', border: '1px solid var(--color-border-default)', borderRadius: 'var(--radius-card)' }}>
+    Brand {brand.toUpperCase()} card
+  </div>
+);
+
+<div style={{ display: 'flex', gap: 16 }}>
+  <Corner brand="a" />
+  <Corner brand="b" />
+</div>
+
+## Fixed sizes in components
+
+`SideNav` items are `--space-32` (32px) high; the expanded nav is 7 × `--space-32` (224px) wide.
 
 ## Max widths
 
