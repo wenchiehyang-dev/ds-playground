@@ -3,19 +3,18 @@
  */
 
 [data-brand="a"] {
+  --color-surface-default: var(--color-neutral-0); /** Default page and card background. */
+  --color-surface-accent: var(--color-blue-100); /** Selected row, active nav item, the user's own chat messages. */
+  --color-border-default: var(--color-neutral-300); /** Default border for inputs, cards and dividers. */
+  --color-dataviz-primary: var(--color-blue-600); /** Main series of a chart. One per chart. */
+  --color-dataviz-primary-area: var(--color-blue-100); /** Area fill under the main series. */
   --color-action-primary: var(--color-blue-600); /** Background of the main call-to-action. Max one per view. Not for links or text. */
   --color-action-primary-hover: var(--color-blue-700); /** Hover state of color/action/primary. Only use together with it. */
   --color-action-primary-pressed: var(--color-blue-800); /** Pressed state of color/action/primary. Only use together with it. */
   --color-text-default: var(--color-neutral-900); /** Body and heading text on light surfaces. */
   --color-text-subtle: var(--color-neutral-600); /** Secondary text such as helper text and metadata. Not for disabled text. */
   --color-text-on-action: var(--color-neutral-0); /** Text and icons placed on color/action backgrounds. */
-  --color-surface-default: var(--color-neutral-0); /** Default page and card background. */
-  --color-surface-subtle: var(--color-neutral-100); /** Page background behind widgets, so cards on surface/default read as groups. */
-  --color-border-default: var(--color-neutral-300); /** Default border for inputs, cards and dividers. */
-  --color-status-danger: var(--color-red-600); /** Errors, destructive actions and negative values (price down, losses). Never decorative. */
-  --color-status-positive: var(--color-green-700); /** Positive values: price up, gains. Pair with a + sign or arrow, never color alone. */
-  --color-chart-neutral: var(--color-neutral-400); /** Chart context: secondary lines and sparklines. Gridlines use border/default. */
-  --color-chart-accent: var(--color-neutral-900); /** The one highlighted chart series and its hover marker. Not a brand color. */
+  --color-status-danger: var(--color-red-600); /** Errors and destructive actions only. Never decorative. */
   --space-control-x: var(--space-16); /** Horizontal padding inside controls. */
   --space-control-y: var(--space-8); /** Vertical padding inside controls. */
   --radius-control: var(--radius-8); /** Corner radius for interactive controls: buttons, inputs, checkboxes. */

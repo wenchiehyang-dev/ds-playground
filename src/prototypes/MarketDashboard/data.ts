@@ -35,7 +35,15 @@ export type MarketData = {
   previous: string;
 };
 
-export type Kpi = { code: Currency; pair: string; rate: number; change: number; changePct: number };
+export type Kpi = {
+  code: Currency;
+  pair: string;
+  rate: number;
+  change: number;
+  changePct: number;
+  /** Last 30 days of rates, oldest first, for the sparkline. */
+  trend: number[];
+};
 
 export type RateRow = {
   code: Currency;
@@ -45,9 +53,13 @@ export type RateRow = {
   change30dPct: number;
   high30: number;
   low30: number;
+  /** Last 30 days of rates, oldest first, for the sparkline. */
+  trend: number[];
 };
 
-export type SparklineData = { code: Currency; pair: string; values: number[]; change30dPct: number };
+export type Mover = { code: Currency; pair: string; rate: number; change30dPct: number };
+/** Top 3 risers and top 3 fallers by 30-day change. */
+export type Movers = { up: Mover[]; down: Mover[] };
 
 export type ChartData = { pair: string; byRange: Record<Range, Point[]> };
 
@@ -55,6 +67,8 @@ export type ConverterData = {
   /** Units of each currency per 1 EUR, EUR included (= 1). */
   rates: Record<string, number>;
   options: { value: string; label: string }[];
+  /** Date of the rates used. */
+  asOf: string;
 };
 
 export type ChatMessage = { id: string; role: 'user' | 'assistant'; text: string };
@@ -65,9 +79,11 @@ export type DashboardModel = {
   kpis: Kpi[];
   chart: ChartData;
   rows: RateRow[];
-  sparklines: SparklineData[];
+  movers: Movers;
   converter: ConverterData;
   chat: ChatMessage[];
+  /** Suggested questions shown as chips under a short conversation. */
+  suggestions: string[];
 };
 
 /** What every widget receives: one of the four states. */
@@ -158,6 +174,7 @@ export function buildModel(data: MarketData): DashboardModel {
       change30dPct: pctChange(rate, onOrBefore(points, thirtyDaysAgo).value),
       high30: Math.max(...month),
       low30: Math.min(...month),
+      trend: month,
     };
   });
 
@@ -165,7 +182,8 @@ export function buildModel(data: MarketData): DashboardModel {
     const points = series[code];
     const rate = last(points).value;
     const prev = onOrBefore(points, previous).value;
-    return { code, pair: pair(code), rate, change: rate - prev, changePct: pctChange(rate, prev) };
+    const trend = since(points, thirtyDaysAgo).map((p) => p.value);
+    return { code, pair: pair(code), rate, change: rate - prev, changePct: pctChange(rate, prev), trend };
   });
 
   const chartPoints = series[CHART_CURRENCY];
@@ -176,22 +194,28 @@ export function buildModel(data: MarketData): DashboardModel {
     ) as Record<Range, Point[]>,
   };
 
-  const sparklines: SparklineData[] = rows.map((row) => ({
-    code: row.code,
-    pair: pair(row.code),
-    values: since(series[row.code], thirtyDaysAgo).map((p) => p.value),
-    change30dPct: row.change30dPct,
-  }));
+  const toMover = (row: RateRow): Mover => ({ code: row.code, pair: pair(row.code), rate: row.rate, change30dPct: row.change30dPct });
+  const by30d = [...rows].sort((a, b) => b.change30dPct - a.change30dPct);
+  const movers: Movers = {
+    up: by30d.filter((r) => r.change30dPct >= 0.005).slice(0, 3).map(toMover),
+    down: by30d.filter((r) => r.change30dPct <= -0.005).reverse().slice(0, 3).map(toMover),
+  };
 
   const converter: ConverterData = {
     rates: { [BASE]: 1, ...Object.fromEntries(rows.map((r) => [r.code, r.rate])) },
-    options: [BASE, ...CURRENCIES].map((code) => ({ value: code, label: `${code} · ${names[code] ?? code}` })),
+    // Codes only, so nothing truncates in the narrow selects.
+    options: [BASE, ...CURRENCIES].map((code) => ({ value: code, label: code })),
+    asOf,
   };
 
-  const model: DashboardModel = { asOf, previous, kpis, chart, rows, sparklines, converter, chat: [] };
+  const model: DashboardModel = { asOf, previous, kpis, chart, rows, movers, converter, chat: [], suggestions: [] };
   model.chat = buildChat(model);
+  model.suggestions = ['How is CHF doing?', 'Which currency moved most this month?', 'How is JPY doing?'];
   return model;
 }
+
+/** Direction of a % change, for coloring a change-only visual (e.g. a sparkline in a change column). */
+export const trendTone = (pct: number): 'up' | 'down' | 'flat' => (Math.abs(pct) < 0.005 ? 'flat' : pct > 0 ? 'up' : 'down');
 
 /** Cross rate via EUR: amount × (EUR→to) ÷ (EUR→from). */
 export function convert(rates: Record<string, number>, amount: number, from: string, to: string): number | null {
@@ -219,7 +243,6 @@ function buildChat(model: DashboardModel): ChatMessage[] {
   const up = rows.filter((r) => r.change1dPct >= 0.005).length;
   const down = rows.filter((r) => r.change1dPct <= -0.005).length;
   const biggest1d = [...rows].sort((a, b) => Math.abs(b.change1dPct) - Math.abs(a.change1dPct))[0];
-  const biggest30d = [...rows].sort((a, b) => Math.abs(b.change30dPct) - Math.abs(a.change30dPct))[0];
   const usd = rows.find((r) => r.code === 'USD')!;
 
   return [
@@ -239,19 +262,19 @@ function buildChat(model: DashboardModel): ChatMessage[] {
         `EUR/USD traded between ${formatRate(usd.low30)} and ${formatRate(usd.high30)} over the last 30 days. ` +
         `It's at ${formatRate(usd.rate)} now, ${movement(usd.change30dPct)} vs. 30 days ago.`,
     },
-    { id: 'q3', role: 'user', text: 'Which currency moved most this month?' },
-    {
-      id: 'a3',
-      role: 'assistant',
-      text: `${pair(biggest30d.code)}: ${movement(biggest30d.change30dPct)} over 30 days, now ${formatRate(biggest30d.rate)}.`,
-    },
   ];
+}
+
+function biggestMover(rows: RateRow[]) {
+  const top = [...rows].sort((a, b) => Math.abs(b.change30dPct) - Math.abs(a.change30dPct))[0];
+  return `${pair(top.code)} moved most: ${movement(top.change30dPct)} over 30 days, now ${formatRate(top.rate)}.`;
 }
 
 /** Canned reply for a typed question: describes any currency it mentions. */
 export function answerQuestion(model: DashboardModel, question: string): string {
   const mentioned = model.rows.filter((row) => new RegExp(`\\b${row.code}\\b`, 'i').test(question));
   if (mentioned.length > 0) return mentioned.map((row) => describe(row, model.asOf)).join(' ');
+  if (/\b(most|biggest|mover|movers)\b/i.test(question)) return biggestMover(model.rows);
   return (
     'This is a demo: I only know the rates on this screen. Ask about a currency code, e.g. "How is CHF doing?" ' +
     describe(model.rows[0], model.asOf)

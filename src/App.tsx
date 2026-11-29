@@ -1,5 +1,5 @@
 import { Component, useEffect, useSyncExternalStore, type ReactNode } from 'react';
-import { Card, Select } from 'ds-playground';
+import { Card } from 'ds-playground';
 import { prototypes, type Prototype } from './prototypes';
 import './App.css';
 
@@ -54,46 +54,42 @@ export default function App() {
 
   return (
     <div className="viewer">
-      <header className="viewer-bar">
+      {/* Viewer chrome: a slim neutral toolbar, visually separate from the prototype below.
+          Native selects on purpose: the design system Select has no small/inline-label size yet. */}
+      <header className="viewer-toolbar">
         <a className="viewer-home" href={toHash({ ...route, slug: '', variant: '' })}>
           DS Playground
         </a>
         <div className="viewer-controls">
-          <div className="viewer-control">
-            <Select
-              label="Prototype"
-              value={prototype?.slug ?? ''}
-              onChange={(e) => navigate({ ...route, slug: e.target.value, variant: '' })}
-              options={[
-                { value: '', label: 'All prototypes' },
-                ...prototypes.map((p) => ({ value: p.slug, label: p.name })),
-              ]}
-            />
-          </div>
+          <ToolbarSelect
+            label="Prototype"
+            value={prototype?.slug ?? ''}
+            onChange={(value) => navigate({ ...route, slug: value, variant: '' })}
+            options={[
+              { value: '', label: 'All prototypes' },
+              ...prototypes.map((p) => ({ value: p.slug, label: p.name })),
+            ]}
+          />
           {prototype?.variants && (
-            <div className="viewer-control">
-              <Select
-                label="State"
-                value={variant?.slug ?? ''}
-                onChange={(e) => navigate({ ...route, variant: e.target.value })}
-                options={[
-                  { value: '', label: 'Default' },
-                  ...prototype.variants.map((v) => ({ value: v.slug, label: v.name })),
-                ]}
-              />
-            </div>
-          )}
-          <div className="viewer-control-narrow">
-            <Select
-              label="Brand"
-              value={route.brand}
-              onChange={(e) => navigate({ ...route, brand: e.target.value as Brand })}
+            <ToolbarSelect
+              label="State"
+              value={variant?.slug ?? ''}
+              onChange={(value) => navigate({ ...route, variant: value })}
               options={[
-                { value: 'a', label: 'Brand A' },
-                { value: 'b', label: 'Brand B' },
+                { value: '', label: 'Default' },
+                ...prototype.variants.map((v) => ({ value: v.slug, label: v.name })),
               ]}
             />
-          </div>
+          )}
+          <ToolbarSelect
+            label="Brand"
+            value={route.brand}
+            onChange={(value) => navigate({ ...route, brand: value as Brand })}
+            options={[
+              { value: 'a', label: 'Brand A' },
+              { value: 'b', label: 'Brand B' },
+            ]}
+          />
         </div>
       </header>
 
@@ -113,6 +109,31 @@ export default function App() {
         )}
       </div>
     </div>
+  );
+}
+
+function ToolbarSelect({
+  label,
+  value,
+  options,
+  onChange,
+}: {
+  label: string;
+  value: string;
+  options: { value: string; label: string }[];
+  onChange: (value: string) => void;
+}) {
+  return (
+    <label className="viewer-select">
+      <span>{label}</span>
+      <select value={value} onChange={(e) => onChange(e.target.value)}>
+        {options.map((o) => (
+          <option key={o.value} value={o.value}>
+            {o.label}
+          </option>
+        ))}
+      </select>
+    </label>
   );
 }
 

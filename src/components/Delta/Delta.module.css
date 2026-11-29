@@ -10,6 +10,6 @@
 
 .arrow { font-size: 0.75em; } /* relative to the surrounding text size */
 
-.up { color: var(--color-status-positive); }
-.down { color: var(--color-status-danger); }
+.up { color: var(--color-change-up); }
+.down { color: var(--color-change-down); }
 .flat { color: var(--color-text-subtle); }

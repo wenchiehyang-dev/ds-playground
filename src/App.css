@@ -7,32 +7,53 @@
   height: 100%;
 }
 
-.viewer-bar {
+/* Slim neutral toolbar: same in both brands (raw neutrals on purpose), so it never
+   reads as part of the prototype. */
+.viewer-toolbar {
   flex: none;
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
   gap: var(--space-16);
-  padding: var(--space-8) var(--space-16);
-  border-bottom: var(--border-width-default) solid var(--color-border-default);
-  background: var(--color-surface-default);
+  padding: var(--space-4) var(--space-12);
+  font-size: var(--font-size-12);
+  color: var(--color-neutral-300);
+  background: var(--color-neutral-900);
 }
 
 .viewer-home {
-  padding-bottom: var(--space-control-y);
   font-weight: var(--font-weight-semibold);
-  color: var(--color-text-default);
+  color: var(--color-neutral-0);
   text-decoration: none;
 }
 
 .viewer-controls {
   display: flex;
-  align-items: flex-end;
-  gap: var(--space-12);
+  align-items: center;
+  gap: var(--space-16);
 }
 
-.viewer-control { width: calc(var(--space-32) * 7); }
-.viewer-control-narrow { width: calc(var(--space-32) * 4); }
+.viewer-select {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.viewer-select select {
+  font: inherit;
+  color: var(--color-neutral-0);
+  background: var(--color-neutral-800);
+  border: var(--border-width-default) solid var(--color-neutral-700);
+  border-radius: var(--radius-4);
+  padding: var(--space-4) var(--space-8);
+  cursor: pointer;
+}
+
+.viewer-select select:focus-visible,
+.viewer-home:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-neutral-0);
+  outline-offset: var(--border-width-default);
+}
 
 /* Prototypes size themselves to this box: use 100cqh (not 100vh) for full height. */
 .viewer-stage {

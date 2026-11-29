@@ -1,55 +1,122 @@
 /* Layout only. Tokens only: no hex, rgb, px or rem. Percentages, fr and cqh are layout units.
    100cqh = the viewer's stage height (falls back to the viewport outside the viewer).
-   Text levels: page title (Heading, 24) · widget title (Card compact, 16) · labels/values (14).
-   The hero number (32) is the one exception, by design: the largest thing on the screen. */
+   Depth: page on --color-surface-page, every widget a raised Card on top.
+   Text levels: page title (Heading, 32) · widget title (Card compact, 16) · labels/values (14).
+   KPI values (32) share the page-title size on purpose: they are the screen's headline numbers. */
 
-/* --- 12-column grid: dashboard 9 columns, chat 3. One gap everywhere. --- */
-.page {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  grid-template-rows: repeat(4, auto);
-  gap: var(--space-16);
-  box-sizing: border-box;
-  min-height: 100cqh;
-  padding: var(--space-16);
+/* --- App shell: header on top; body = scrolling dashboard + fixed-height chat --- */
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100cqh;
   font-family: var(--font-family-sans);
   font-size: var(--font-size-14);
   color: var(--color-text-default);
-  background: var(--color-surface-subtle);
+  background: var(--color-surface-page);
 }
 
-/* Subgrid: widgets snap to the page's 12 columns, so all edges align. */
-.main {
-  grid-column: 1 / span 9;
-  grid-row: 1 / span 4;
+.appHeader {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--space-24);
+  padding: var(--space-8) var(--space-16);
+  background: var(--color-surface-default);
+  border-bottom: var(--border-width-default) solid var(--color-border-default);
+}
+
+.product {
+  font-size: var(--font-size-16);
+  font-weight: var(--font-weight-semibold);
+}
+
+.nav {
+  display: flex;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.navItem {
+  display: block;
+  padding: var(--space-4) var(--space-12);
+  border-radius: var(--radius-control);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-subtle);
+  text-decoration: none;
+}
+
+.navItem:hover { color: var(--color-text-default); }
+
+.navItem:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-action-primary);
+  outline-offset: var(--border-width-default);
+}
+
+.navItemActive {
+  color: var(--color-text-default);
+  background: var(--color-surface-accent);
+}
+
+.status {
+  margin: 0 0 0 auto;
+  font-size: var(--font-size-12);
+  color: var(--color-text-subtle);
+}
+
+.body {
+  flex: 1 1 auto;
+  min-height: 0;
   display: grid;
-  grid-template-columns: subgrid;
-  grid-template-rows: subgrid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--space-16);
+}
+
+.main {
+  grid-column: span 9;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--space-24) 0 var(--space-24) var(--space-24);
 }
 
 .aside {
-  grid-column: 10 / span 3;
-  grid-row: 1 / span 4;
-  position: sticky;
-  top: var(--space-16);
-  align-self: start;
+  grid-column: span 3;
   display: grid;
-  height: calc(100cqh - 2 * var(--space-16));
+  min-height: 0;
+  padding: var(--space-24) var(--space-24) var(--space-24) 0;
 }
 
-.header {
-  grid-column: 1 / -1;
+.pageHeader {
   display: flex;
-  align-items: baseline;
-  gap: var(--space-12);
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--color-text-subtle);
+}
+
+/* --- 12-column widget grid, one gap -------------------------------------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--space-16);
 }
 
 /* A cell spans N columns; its card stretches so every widget in a row has equal height. */
-.cell { display: grid; }
-.span2 { grid-column: span 2; }
+.cell {
+  display: grid;
+  scroll-margin-top: var(--space-16);
+}
 .span3 { grid-column: span 3; }
-.span6 { grid-column: span 6; }
-.span9 { grid-column: span 9; }
+.span4 { grid-column: span 4; }
+.span8 { grid-column: span 8; }
+.span12 { grid-column: span 12; }
 
 /* --- Shared text --------------------------------------------------------- */
 .secondary {
@@ -70,42 +137,47 @@
   gap: var(--space-8);
 }
 
-/* --- KPI tiles ----------------------------------------------------------- */
+.visuallyHidden {
+  position: absolute;
+  width: var(--border-width-default);
+  height: var(--border-width-default);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* --- KPI cards ----------------------------------------------------------- */
 .kpi {
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
 }
 
-.heroValue,
 .kpiValue {
   margin: 0;
+  font-size: var(--font-size-32);
   font-weight: var(--font-weight-semibold);
   line-height: var(--font-line-height-tight);
   font-variant-numeric: tabular-nums;
 }
-.heroValue { font-size: var(--font-size-32); }
-.kpiValue { font-size: var(--font-size-24); }
 
-.kpiChange {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-12);
-  margin: 0;
+.kpi .sparkline {
+  height: var(--space-32);
+  margin-top: var(--space-8);
 }
 
-/* --- Line chart: y labels | plot | direct label; dates below. ------------ */
+/* --- Main chart: y labels | plot; month ticks below ---------------------- */
 .chart {
   display: grid;
-  grid-template-columns: calc(var(--space-32) * 2) minmax(0, 1fr) calc(var(--space-32) * 2.5);
-  grid-template-rows: calc(var(--space-32) * 7) auto;
+  grid-template-columns: calc(var(--space-32) * 2) minmax(0, 1fr);
+  grid-template-rows: calc(var(--space-32) * 8) var(--space-16);
   column-gap: var(--space-8);
-  row-gap: var(--space-4);
+  row-gap: var(--space-8);
   margin: 0;
+  padding-top: var(--space-8);
 }
 
-.yAxis,
-.endLabels { position: relative; }
+.yAxis { position: relative; }
 
 .axisLabel {
   position: absolute;
@@ -114,16 +186,6 @@
   font-size: var(--font-size-12);
   color: var(--color-text-subtle);
   font-variant-numeric: tabular-nums;
-}
-
-.endLabel {
-  position: absolute;
-  left: 0;
-  display: flex;
-  flex-direction: column;
-  transform: translateY(-50%);
-  font-variant-numeric: tabular-nums;
-  line-height: var(--font-line-height-tight);
 }
 
 .plot {
@@ -140,7 +202,7 @@
   position: absolute;
   left: 0;
   right: 0;
-  border-top: var(--border-width-default) solid var(--color-border-default);
+  border-top: var(--border-width-default) solid var(--color-dataviz-grid);
 }
 
 .svg {
@@ -151,51 +213,97 @@
   overflow: visible;
 }
 
+.area { fill: var(--color-dataviz-primary-area); }
+
 .line {
   fill: none;
-  stroke: var(--color-chart-accent);
+  stroke: var(--color-dataviz-primary);
   stroke-width: var(--border-width-focus);
   stroke-linejoin: round;
 }
 
-.endDot,
+.crosshair {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-left: var(--border-width-default) solid var(--color-dataviz-muted);
+  pointer-events: none;
+}
+
 .marker {
   position: absolute;
   width: var(--space-8);
   height: var(--space-8);
   transform: translate(-50%, -50%);
   border-radius: var(--radius-9999);
-  background: var(--color-chart-accent);
-}
-.endDot { left: 100%; }
-
-.crosshair {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  border-left: var(--border-width-default) solid var(--color-chart-neutral);
+  background: var(--color-dataviz-primary);
+  border: var(--border-width-focus) solid var(--color-surface-default);
+  pointer-events: none;
 }
 
 .tooltip {
   position: absolute;
   top: 0;
-  transform: translate(-50%, -100%);
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
   padding: var(--space-4) var(--space-8);
+  transform: translateX(-50%);
   white-space: nowrap;
-  font-size: var(--font-size-12);
   font-variant-numeric: tabular-nums;
+  line-height: var(--font-line-height-tight);
   background: var(--color-surface-default);
-  border: var(--border-width-default) solid var(--color-border-default);
+  border: var(--border-width-default) solid var(--color-border-subtle);
   border-radius: var(--radius-4);
+  box-shadow: var(--shadow-raised);
+  pointer-events: none;
+}
+.tooltipStart { transform: translateX(var(--space-8)); }
+.tooltipEnd { transform: translateX(calc(-100% - var(--space-8))); }
+
+.tooltipDate {
+  font-size: var(--font-size-12);
+  color: var(--color-text-subtle);
 }
 
 .xAxis {
   grid-column: 2;
-  display: flex;
-  justify-content: space-between;
+  position: relative;
+}
+
+.xTick {
+  position: absolute;
+  transform: translateX(-50%);
   font-size: var(--font-size-12);
   color: var(--color-text-subtle);
+  white-space: nowrap;
 }
+
+/* --- Sparklines (KPI cards and table) ------------------------------------ */
+.sparkline {
+  display: block;
+  width: 100%;
+  height: var(--space-24);
+  overflow: visible;
+}
+
+.sparkline path {
+  fill: none;
+  stroke-width: var(--border-width-focus);
+  stroke-linejoin: round;
+}
+
+.sparkPrimary path { stroke: var(--color-dataviz-primary); }
+.sparkUp path { stroke: var(--color-change-up); }
+.sparkDown path { stroke: var(--color-change-down); }
+.sparkFlat path { stroke: var(--color-dataviz-muted); }
+
+.tableSpark {
+  display: block;
+  width: calc(var(--space-32) * 2.5);
+}
+
+.tableSpark .sparkline { height: var(--space-16); }
 
 /* --- Table --------------------------------------------------------------- */
 .currency {
@@ -205,39 +313,45 @@
   white-space: nowrap;
 }
 
-/* --- Sparklines ---------------------------------------------------------- */
-.sparkList {
+/* --- Biggest movers ------------------------------------------------------ */
+.movers {
   display: flex;
   flex-direction: column;
-  gap: var(--space-8);
+  gap: var(--space-16);
+}
+
+.moverGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.moverHeading {
+  margin: 0;
+  font-size: var(--font-size-12);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-subtle);
+}
+
+.moverList {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.sparkItem {
+.moverItem {
   display: grid;
-  grid-template-columns: calc(var(--space-32) * 1.25) minmax(0, 1fr) calc(var(--space-32) * 2.25);
-  align-items: center;
+  grid-template-columns: minmax(0, 1fr) auto calc(var(--space-32) * 2.5);
+  align-items: baseline;
   gap: var(--space-12);
+  padding: var(--space-8) 0;
+  border-bottom: var(--border-width-default) solid var(--color-border-subtle);
+  font-variant-numeric: tabular-nums;
 }
 
-.sparkItem > :last-child { justify-self: end; }
+.moverItem:last-child { border-bottom: none; }
 
-.sparkCode { font-weight: var(--font-weight-semibold); }
-
-.sparkline {
-  width: 100%;
-  height: var(--space-24);
-  overflow: visible;
-}
-
-.sparkline path {
-  fill: none;
-  stroke: var(--color-chart-neutral);
-  stroke-width: var(--border-width-focus);
-  stroke-linejoin: round;
-}
+.moverItem > :last-child { justify-self: end; }
 
 /* --- Converter ----------------------------------------------------------- */
 .converter {
@@ -246,6 +360,7 @@
   gap: var(--space-12);
 }
 
+/* Selects and the swap button share a bottom edge: the button is md, same height as a select. */
 .converterPair {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
@@ -258,7 +373,15 @@
   flex-direction: column;
   gap: var(--space-4);
   padding-top: var(--space-12);
-  border-top: var(--border-width-default) solid var(--color-border-default);
+  border-top: var(--border-width-default) solid var(--color-border-subtle);
+}
+
+.converterValue {
+  margin: 0;
+  font-size: var(--font-size-24);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--font-line-height-tight);
+  font-variant-numeric: tabular-nums;
 }
 
 /* --- Chat ---------------------------------------------------------------- */
@@ -268,42 +391,47 @@
   gap: var(--space-8);
 }
 
+.chatBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  height: 100%;
+}
+
+.chatScroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+/* margin-top: auto pushes the list to the bottom while it is short, and still scrolls when long. */
 .messages {
   display: flex;
   flex-direction: column;
-  gap: var(--space-8);
-  height: 100%;
-  margin: 0;
+  gap: var(--space-12);
+  margin: auto 0 0;
   padding: 0;
-  overflow-y: auto;
   list-style: none;
-}
-
-.message {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-  max-width: 85%;
-  padding: var(--space-8) var(--space-12);
-  border-radius: var(--radius-control);
   line-height: var(--font-line-height-normal);
 }
 
-/* Neutral bubbles: brand color is reserved for the primary action and selected state. */
+/* Assistant: plain text on the panel. User: accent bubble. */
+.messageAssistant { align-self: flex-start; }
+
 .messageUser {
   align-self: flex-end;
-  background: var(--color-surface-subtle);
+  max-width: 85%;
+  padding: var(--space-8) var(--space-12);
+  border-radius: var(--radius-control);
+  background: var(--color-surface-accent);
 }
 
-.messageAssistant {
-  align-self: flex-start;
-  border: var(--border-width-default) solid var(--color-border-default);
-}
-
-.messageRole {
-  font-size: var(--font-size-12);
-  font-weight: var(--font-weight-semibold);
-  color: var(--color-text-subtle);
+.suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
 }
 
 .chatForm {

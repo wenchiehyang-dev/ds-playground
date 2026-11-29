@@ -15,6 +15,11 @@
 
 .fullWidth { max-width: none; }
 
+.raised {
+  border-color: transparent;
+  box-shadow: var(--shadow-raised);
+}
+
 .compact {
   gap: var(--space-8);
   padding: var(--space-12) var(--space-16);

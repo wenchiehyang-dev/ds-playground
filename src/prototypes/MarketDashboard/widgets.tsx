@@ -9,17 +9,19 @@ import {
   formatDate,
   formatRate,
   pair,
+  trendTone,
   type ChartData,
   type ConverterData,
   type Kpi,
   type Loadable,
+  type Mover,
+  type Movers,
   type RateRow,
-  type SparklineData,
 } from './data';
 import styles from './MarketDashboard.module.css';
 
 // Widgets only render props. Each one gets a Loadable<T> and shows
-// loading / error / empty / ready accordingly.
+// loading / error / empty / ready accordingly. Every widget is a raised, full-width Card.
 
 type StateProps = { onRetry: () => void };
 
@@ -54,18 +56,29 @@ export function WidgetBody<T>({
   }
 }
 
-/** A grid cell spanning `span` of the 12 columns. Children stretch to the row height. */
-export function Cell({ span, children }: { span: 2 | 3 | 6 | 9; children: ReactNode }) {
-  return <div className={[styles.cell, styles[`span${span}`]].join(' ')}>{children}</div>;
+/** A cell spanning `span` of the 12 columns. Its card stretches so a row has equal heights. */
+export function Cell({ span, id, children }: { span: 3 | 4 | 8 | 12; id?: string; children: ReactNode }) {
+  return (
+    <div id={id} className={[styles.cell, styles[`span${span}`]].join(' ')}>
+      {children}
+    </div>
+  );
 }
 
-// --- 1. KPI tiles: hero (EUR/USD) + three -----------------------------------
+function Widget({ title, children }: { title: ReactNode; children: ReactNode }) {
+  return (
+    <Card title={title} elevation="raised" density="compact" fullWidth>
+      {children}
+    </Card>
+  );
+}
 
-export function KpiTiles({ state, onRetry, previous }: StateProps & { state: Loadable<Kpi[]>; previous?: string }) {
+// --- 1. KPI row: 4 equal cards ---------------------------------------------
+
+export function KpiTiles({ state, onRetry }: StateProps & { state: Loadable<Kpi[]> }) {
   return (
     <>
-      {KPI_CURRENCIES.map((code, index) => {
-        const hero = index === 0;
+      {KPI_CURRENCIES.map((code) => {
         const tile: Loadable<Kpi> =
           state.status === 'ready'
             ? (() => {
@@ -74,21 +87,20 @@ export function KpiTiles({ state, onRetry, previous }: StateProps & { state: Loa
               })()
             : state;
         return (
-          <Cell key={code} span={hero ? 3 : 2}>
-            <Card title={pair(code)} density="compact" fullWidth>
+          <Cell key={code} span={3}>
+            <Widget title={pair(code)}>
               <WidgetBody state={tile} onRetry={onRetry} empty="No rate today.">
                 {(kpi) => (
                   <div className={styles.kpi}>
-                    <p className={hero ? styles.heroValue : styles.kpiValue}>{formatRate(kpi.rate)}</p>
-                    <p className={styles.kpiChange}>
-                      <Delta value={kpi.change} format="number" />
-                      <Delta value={kpi.changePct} />
-                    </p>
-                    {previous && <p className={styles.secondary}>vs. {formatDate(previous)}</p>}
+                    <p className={styles.kpiValue}>{formatRate(kpi.rate)}</p>
+                    <Delta value={kpi.change} format="number" percentChange={kpi.changePct} />
+                    {kpi.trend.length > 1 && (
+                      <Sparkline values={kpi.trend} tone="primary" label={`${kpi.pair} 30-day trend`} />
+                    )}
                   </div>
                 )}
               </WidgetBody>
-            </Card>
+            </Widget>
           </Cell>
         );
       })}
@@ -96,11 +108,11 @@ export function KpiTiles({ state, onRetry, previous }: StateProps & { state: Loa
   );
 }
 
-// --- 2. Line chart ----------------------------------------------------------
+// --- 2. Main chart ----------------------------------------------------------
 
 export function RateChart({ state, onRetry }: StateProps & { state: Loadable<ChartData> }) {
   return (
-    <Card title="EUR/USD history" density="compact" fullWidth>
+    <Widget title="EUR/USD">
       <WidgetBody state={state} onRetry={onRetry} empty="No history for this pair.">
         {(chart) => (
           <Tabs
@@ -109,12 +121,11 @@ export function RateChart({ state, onRetry }: StateProps & { state: Loadable<Cha
             defaultValue="90"
             items={RANGES.map((days) => ({
               value: String(days),
-              label: `${days} days`,
+              label: `${days}D`,
               content:
                 chart.byRange[days].length > 1 ? (
                   <LineChart
                     points={chart.byRange[days]}
-                    seriesLabel={chart.pair}
                     label={`${chart.pair}, last ${days} days`}
                     formatValue={formatRate}
                     formatDate={formatDate}
@@ -126,11 +137,11 @@ export function RateChart({ state, onRetry }: StateProps & { state: Loadable<Cha
           />
         )}
       </WidgetBody>
-    </Card>
+    </Widget>
   );
 }
 
-// --- 3. Table ---------------------------------------------------------------
+// --- 3. Table with a 30D sparkline column -----------------------------------
 
 const columns: TableColumn<RateRow>[] = [
   {
@@ -144,45 +155,69 @@ const columns: TableColumn<RateRow>[] = [
     sortValue: (r) => r.code,
   },
   { key: 'rate', header: 'Rate', align: 'end', render: (r) => formatRate(r.rate), sortValue: (r) => r.rate },
-  { key: 'd1', header: '1D', align: 'end', render: (r) => <Delta value={r.change1dPct} />, sortValue: (r) => r.change1dPct },
-  { key: 'd30', header: '30D', align: 'end', render: (r) => <Delta value={r.change30dPct} />, sortValue: (r) => r.change30dPct },
+  { key: 'd1', header: '1D %', align: 'end', render: (r) => <Delta value={r.change1dPct} />, sortValue: (r) => r.change1dPct },
+  { key: 'd30', header: '30D %', align: 'end', render: (r) => <Delta value={r.change30dPct} />, sortValue: (r) => r.change30dPct },
+  {
+    key: 'trend',
+    header: '30D',
+    render: (r) =>
+      r.trend.length > 1 ? (
+        <span className={styles.tableSpark}>
+          <Sparkline values={r.trend} tone={trendTone(r.change30dPct)} label={`${pair(r.code)} 30-day trend`} />
+        </span>
+      ) : null,
+  },
   { key: 'low', header: '30D low', align: 'end', render: (r) => formatRate(r.low30), sortValue: (r) => r.low30 },
   { key: 'high', header: '30D high', align: 'end', render: (r) => formatRate(r.high30), sortValue: (r) => r.high30 },
 ];
 
 export function RatesTable({ state, onRetry }: StateProps & { state: Loadable<RateRow[]> }) {
   return (
-    <Card title="All currencies · 1 EUR =" density="compact" fullWidth>
+    <Widget title="All currencies">
       <WidgetBody state={state} onRetry={onRetry} empty="No rates to show.">
-        {(rows) => <Table caption="Euro exchange rates" columns={columns} rows={rows} getRowKey={(r) => r.code} />}
+        {(rows) => <Table caption="Euro exchange rates, 1 EUR =" columns={columns} rows={rows} getRowKey={(r) => r.code} />}
       </WidgetBody>
-    </Card>
+    </Widget>
   );
 }
 
-// --- 4. Sparklines ----------------------------------------------------------
+// --- 4. Biggest movers (30D) -------------------------------------------------
 
-export function Sparklines({ state, onRetry }: StateProps & { state: Loadable<SparklineData[]> }) {
+function MoverList({ title, items }: { title: string; items: Mover[] }) {
   return (
-    <Card title="30-day trend" density="compact" fullWidth>
-      <WidgetBody state={state} onRetry={onRetry} empty="No trend data.">
-        {(items) => (
-          <ul className={styles.sparkList}>
-            {items.map((item) => (
-              <li key={item.code} className={styles.sparkItem}>
-                <span className={styles.sparkCode}>{item.code}</span>
-                {item.values.length > 1 ? (
-                  <Sparkline values={item.values} label={`${item.pair} 30-day trend`} />
-                ) : (
-                  <span className={styles.secondary}>No data</span>
-                )}
-                <Delta value={item.change30dPct} />
-              </li>
-            ))}
-          </ul>
+    <section className={styles.moverGroup} aria-label={title}>
+      <h4 className={styles.moverHeading}>{title}</h4>
+      {items.length === 0 ? (
+        <p className={styles.stateText}>None over 30 days.</p>
+      ) : (
+        <ul className={styles.moverList}>
+          {items.map((m) => (
+            <li key={m.code} className={styles.moverItem}>
+              <strong>{m.pair}</strong>
+              <span>{formatRate(m.rate)}</span>
+              <Delta value={m.change30dPct} />
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  );
+}
+
+export function BiggestMovers({ state, onRetry }: StateProps & { state: Loadable<Movers> }) {
+  const resolved: Loadable<Movers> =
+    state.status === 'ready' && state.value.up.length + state.value.down.length === 0 ? { status: 'empty' } : state;
+  return (
+    <Widget title="Biggest movers (30D)">
+      <WidgetBody state={resolved} onRetry={onRetry} empty="No currency moved more than 0.01% in 30 days.">
+        {(movers) => (
+          <div className={styles.movers}>
+            <MoverList title="Up" items={movers.up} />
+            <MoverList title="Down" items={movers.down} />
+          </div>
         )}
       </WidgetBody>
-    </Card>
+    </Widget>
   );
 }
 
@@ -190,11 +225,11 @@ export function Sparklines({ state, onRetry }: StateProps & { state: Loadable<Sp
 
 export function Converter({ state, onRetry }: StateProps & { state: Loadable<ConverterData> }) {
   return (
-    <Card title="Converter" density="compact" fullWidth>
+    <Widget title="Converter">
       <WidgetBody state={state} onRetry={onRetry} empty="No rates to convert with.">
         {(data) => <ConverterForm data={data} />}
       </WidgetBody>
-    </Card>
+    </Widget>
   );
 }
 
@@ -222,9 +257,9 @@ function ConverterForm({ data }: { data: ConverterData }) {
       />
       <div className={styles.converterPair}>
         <Select label="From" options={data.options} value={from} onChange={(e) => setFrom(e.target.value)} />
+        {/* md, not sm: same height as the selects so the row lines up. */}
         <Button
           variant="secondary"
-          size="sm"
           aria-label="Swap currencies"
           onClick={() => {
             setFrom(to);
@@ -236,10 +271,10 @@ function ConverterForm({ data }: { data: ConverterData }) {
         <Select label="To" options={data.options} value={to} onChange={(e) => setTo(e.target.value)} />
       </div>
       <div className={styles.converterResult} aria-live="polite">
-        <p className={styles.kpiValue}>{result === null ? '–' : `${formatAmount(result)} ${to}`}</p>
+        <p className={styles.converterValue}>{result === null ? '–' : `${formatAmount(result)} ${to}`}</p>
         {unitRate !== null && (
           <p className={styles.secondary}>
-            1 {from} = {formatRate(unitRate)} {to}
+            1 {from} = {formatRate(unitRate)} {to} · as of {formatDate(data.asOf)}
           </p>
         )}
       </div>

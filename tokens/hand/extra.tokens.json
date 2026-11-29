@@ -1,0 +1,94 @@
+{
+  "$description": "Hand-added tokens shared by both brands (built to :root). Not in Figma yet: move them there later.",
+  "color": {
+    "green": {
+      "100": {
+        "$type": "color",
+        "$value": "#dcfce7",
+        "$description": "Hand-added primitive, move to Figma later."
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#15803d",
+        "$description": "Hand-added primitive, move to Figma later."
+      }
+    },
+    "surface": {
+      "page": {
+        "$type": "color",
+        "$value": "{color.neutral.100}",
+        "$description": "Page background behind cards."
+      },
+      "subtle": {
+        "$type": "color",
+        "$value": "{color.neutral.100}",
+        "$description": "Fills inside a card: table header, row hover."
+      }
+    },
+    "border": {
+      "subtle": {
+        "$type": "color",
+        "$value": "{color.neutral.200}",
+        "$description": "Dividers inside a card, table rows."
+      }
+    },
+    "change": {
+      "up": {
+        "$type": "color",
+        "$value": "{color.green.700}",
+        "$description": "Price change values only (up), always with ▲ or +."
+      },
+      "down": {
+        "$type": "color",
+        "$value": "{color.red.600}",
+        "$description": "Price change values only (down), always with ▼ or −."
+      }
+    },
+    "dataviz": {
+      "grid": {
+        "$type": "color",
+        "$value": "{color.neutral.200}",
+        "$description": "Chart gridlines."
+      },
+      "muted": {
+        "$type": "color",
+        "$value": "{color.neutral.400}",
+        "$description": "Secondary chart series."
+      }
+    }
+  },
+  "shadow": {
+    "raised": {
+      "$type": "shadow",
+      "$value": [
+        {
+          "color": "rgba(0,0,0,0.06)",
+          "offsetX": "0px",
+          "offsetY": "1px",
+          "blur": "2px",
+          "spread": "0px"
+        },
+        {
+          "color": "rgba(0,0,0,0.10)",
+          "offsetX": "0px",
+          "offsetY": "1px",
+          "blur": "3px",
+          "spread": "0px"
+        }
+      ],
+      "$description": "Cards on surface/page."
+    }
+  },
+  "font": {
+    "size": {
+      "32": {
+        "$type": "dimension",
+        "$value": {
+          "value": 32,
+          "unit": "px"
+        },
+        "$description": "Page title and hero numbers."
+      }
+    }
+  }
+}

@@ -2,7 +2,7 @@ import type { HTMLAttributes } from 'react';
 import styles from './Heading.module.css';
 
 export type HeadingProps = HTMLAttributes<HTMLHeadingElement> & {
-  /** 1 = page title (24px, one per screen). 2 = section title (20px). Widget titles come from Card's `title`. */
+  /** 1 = page title (32px, one per screen). 2 = section title (24px). Widget titles come from Card's `title`. */
   level?: 1 | 2;
 };
 

@@ -5,36 +5,84 @@ import { Meta, ColorPalette, ColorItem } from '@storybook/addon-docs/blocks';
 # Colors
 
 Semantic color tokens, side by side for both brands. Components only use these, never the raw palette.
-Descriptions come from the Figma variables.
+The core set comes from the Figma variables. Tokens marked *hand-added* live in `tokens/hand/`
+and are not in Figma yet.
 
-export const semantic = [
+export const brands = ['a', 'b'];
+
+export const Palette = ({ tokens }) => (
+  <>
+    {brands.map((brand) => (
+      <div key={brand} data-brand={brand}>
+        <h3>Brand {brand.toUpperCase()}</h3>
+        <ColorPalette>
+          {tokens.map(([name, varName, description]) => (
+            <ColorItem
+              key={name}
+              title={`color/${name}`}
+              subtitle={description}
+              colors={{ [`--color-${varName}`]: `var(--color-${varName})` }}
+            />
+          ))}
+        </ColorPalette>
+      </div>
+    ))}
+  </>
+);
+
+export const core = [
   ['action/primary', 'action-primary', 'Background of the main call-to-action. Max one per view.'],
   ['action/primary-hover', 'action-primary-hover', 'Hover state of action/primary.'],
   ['action/primary-pressed', 'action-primary-pressed', 'Pressed state of action/primary.'],
   ['text/default', 'text-default', 'Body and heading text on light surfaces.'],
   ['text/subtle', 'text-subtle', 'Helper text and metadata. Not for disabled text.'],
   ['text/on-action', 'text-on-action', 'Text and icons on action backgrounds.'],
-  ['surface/default', 'surface-default', 'Default page and card background.'],
-  ['surface/subtle', 'surface-subtle', 'Page background behind widgets, so cards on surface/default read as groups.'],
-  ['border/default', 'border-default', 'Borders for inputs, cards and dividers.'],
-  ['status/danger', 'status-danger', 'Errors, destructive actions and negative values (price down, losses).'],
-  ['status/positive', 'status-positive', 'Positive values: price up, gains. Pair with a + sign or arrow, never color alone.'],
-  ['chart/neutral', 'chart-neutral', 'Chart context: secondary lines and sparklines.'],
-  ['chart/accent', 'chart-accent', 'The one highlighted chart series. Not a brand color.'],
+  ['status/danger', 'status-danger', 'Errors and destructive actions only.'],
 ];
 
-{['a', 'b'].map((brand) => (
-  <div key={brand} data-brand={brand}>
-    <h2>Brand {brand.toUpperCase()}</h2>
-    <ColorPalette>
-      {semantic.map(([name, varName, description]) => (
-        <ColorItem
-          key={name}
-          title={`color/${name}`}
-          subtitle={description}
-          colors={{ [`--color-${varName}`]: `var(--color-${varName})` }}
-        />
-      ))}
-    </ColorPalette>
-  </div>
-))}
+export const surfaces = [
+  ['surface/default', 'surface-default', 'Card and control background.'],
+  ['surface/page', 'surface-page', 'Hand-added. Page background behind cards.'],
+  ['surface/subtle', 'surface-subtle', 'Hand-added. Fills inside a card: table header, row hover.'],
+  ['surface/accent', 'surface-accent', "Hand-added, per brand. Selected row, active nav item, the user's own chat messages."],
+  ['border/default', 'border-default', 'Borders for inputs, cards and dividers.'],
+  ['border/subtle', 'border-subtle', 'Hand-added. Dividers inside a card, table rows.'],
+];
+
+export const data = [
+  ['change/up', 'change-up', 'Hand-added. Price change values only, always with ▲ or +.'],
+  ['change/down', 'change-down', 'Hand-added. Price change values only, always with ▼ or −.'],
+  ['dataviz/primary', 'dataviz-primary', 'Hand-added, per brand. Main series of a chart. One per chart.'],
+  ['dataviz/primary-area', 'dataviz-primary-area', 'Hand-added, per brand. Area fill under the main series.'],
+  ['dataviz/grid', 'dataviz-grid', 'Hand-added. Chart gridlines.'],
+  ['dataviz/muted', 'dataviz-muted', 'Hand-added. Secondary chart series.'],
+];
+
+## Core
+
+<Palette tokens={core} />
+
+## Surfaces and elevation
+
+Pages sit on `surface/page`; cards sit on top in `surface/default`. Inside a card, `surface/subtle`
+and `border/subtle` separate parts without adding another card.
+
+<Palette tokens={surfaces} />
+
+### Elevation
+
+| Token | Value | Used for |
+|---|---|---|
+| `--shadow-raised` | `0 1px 2px rgba(0,0,0,.06), 0 1px 3px rgba(0,0,0,.10)` | Hand-added. Cards on `surface/page` (`Card elevation="raised"`) |
+
+<div style={{ display: 'flex', gap: 24, padding: 24, background: 'var(--color-surface-page)' }}>
+  <div style={{ padding: 16, background: 'var(--color-surface-default)', border: '1px solid var(--color-border-default)', borderRadius: 8 }}>outline</div>
+  <div style={{ padding: 16, background: 'var(--color-surface-default)', boxShadow: 'var(--shadow-raised)', borderRadius: 8 }}>raised</div>
+</div>
+
+## Data colors
+
+Up/down colors are only for price change values (use `Delta`), never for the value itself.
+Each chart has one `dataviz/primary` series; everything else is `dataviz/muted`.
+
+<Palette tokens={data} />

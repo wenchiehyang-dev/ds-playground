@@ -40,10 +40,10 @@
         "$value": "{color.neutral.0}",
         "$description": "Default page and card background."
       },
-      "subtle": {
+      "accent": {
         "$type": "color",
-        "$value": "{color.neutral.100}",
-        "$description": "Page background behind widgets, so cards on surface/default read as groups."
+        "$value": "{color.violet.100}",
+        "$description": "Selected row, active nav item, the user's own chat messages."
       }
     },
     "border": {
@@ -57,24 +57,19 @@
       "danger": {
         "$type": "color",
         "$value": "{color.red.600}",
-        "$description": "Errors, destructive actions and negative values (price down, losses). Never decorative."
-      },
-      "positive": {
-        "$type": "color",
-        "$value": "{color.green.700}",
-        "$description": "Positive values: price up, gains. Pair with a + sign or arrow, never color alone."
+        "$description": "Errors and destructive actions only. Never decorative."
       }
     },
-    "chart": {
-      "neutral": {
+    "dataviz": {
+      "primary": {
         "$type": "color",
-        "$value": "{color.neutral.400}",
-        "$description": "Chart context: secondary lines and sparklines. Gridlines use border/default."
+        "$value": "{color.violet.600}",
+        "$description": "Main series of a chart. One per chart."
       },
-      "accent": {
+      "primary-area": {
         "$type": "color",
-        "$value": "{color.neutral.900}",
-        "$description": "The one highlighted chart series and its hover marker. Not a brand color."
+        "$value": "{color.violet.100}",
+        "$description": "Area fill under the main series."
       }
     }
   },

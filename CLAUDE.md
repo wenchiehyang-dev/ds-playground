@@ -50,12 +50,15 @@ the rules above describe *what* it may be built from.
    edges align.
 4. **Density.** Dashboards are dense: small buttons (`size="sm"`), 14px text in tables, widget
    padding `--space-12`/`--space-16`, not `--space-24`.
-5. **Surfaces.** The page background differs from the widget background, so widgets read as groups.
+5. **Surfaces.** The page background differs from the widget background, so widgets read as groups:
+   page on `--color-surface-page`, widgets as `Card elevation="raised"`. Inside a card, use
+   `--color-surface-subtle` and `--color-border-subtle`; selected/active items use `--color-surface-accent`.
 6. **Numbers.** Tabular figures; right-aligned in tables; fixed decimals (4 for FX rates, 2 for %);
-   an explicit + or − sign on changes. Up/down color goes **only** on change values (use `Delta`),
-   never on the value itself.
+   an explicit + or − sign on changes. Up/down color (`--color-change-up/down`) goes **only** on
+   change values (use `Delta`), never on the value itself.
 7. **Color.** The brand color (`--color-action-*`) is only for the primary action and the selected
-   state. Charts use neutral plus one accent.
+   state. Charts: one `--color-dataviz-primary` series (+ `-area` fill), the rest `--color-dataviz-muted`,
+   gridlines `--color-dataviz-grid`.
 8. **Charts.** Minimal axes and gridlines. Label lines directly instead of using a legend.
 9. **States.** Every widget has loading, empty and error states.
 10. **Self-check.** After building, take screenshots at 1440px wide in both brands with the

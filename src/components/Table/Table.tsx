@@ -31,7 +31,9 @@ export type TableProps<Row> = {
 
 /**
  * Data table with sortable columns. Click a sortable header to sort; click again to reverse.
- * Number columns (`align: 'end'`) are right-aligned with tabular figures so digits line up.
+ * The sort arrow sits after the label and shows on the sorted column, or on hover/focus elsewhere.
+ * All figures are tabular; number columns (`align: 'end'`) are right-aligned so digits line up.
+ * Header on `--color-surface-subtle`, rows divided by `--color-border-subtle`, row hover on `--color-surface-subtle`.
  * Scrolls sideways inside its container when it is too wide.
  */
 export function Table<Row>({ caption, columns, rows, getRowKey, defaultSort }: TableProps<Row>) {
@@ -74,8 +76,8 @@ export function Table<Row>({ caption, columns, rows, getRowKey, defaultSort }: T
                   {column.sortValue ? (
                     <button type="button" className={styles.sortButton} onClick={() => toggle(column.key)}>
                       {column.header}
-                      <span className={styles.sortIcon} aria-hidden="true">
-                        {active ? (sort!.direction === 'ascending' ? '▲' : '▼') : '↕'}
+                      <span className={[styles.sortIcon, active ? styles.sortIconActive : ''].join(' ')} aria-hidden="true">
+                        {active ? (sort!.direction === 'ascending' ? '▲' : '▼') : '▲'}
                       </span>
                     </button>
                   ) : (

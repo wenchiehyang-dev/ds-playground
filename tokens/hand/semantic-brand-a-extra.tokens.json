@@ -1,0 +1,24 @@
+{
+  "$description": "Brand A tokens added by hand (not in Figma yet). Built into [data-brand=\"a\"] with the Figma ones.",
+  "color": {
+    "dataviz": {
+      "primary": {
+        "$type": "color",
+        "$value": "{color.blue.600}",
+        "$description": "Main series of a chart. One per chart."
+      },
+      "primary-area": {
+        "$type": "color",
+        "$value": "{color.blue.100}",
+        "$description": "Area fill under the main series."
+      }
+    },
+    "surface": {
+      "accent": {
+        "$type": "color",
+        "$value": "{color.blue.100}",
+        "$description": "Selected row, active nav item, the user's own chat messages."
+      }
+    }
+  }
+}
