@@ -6,22 +6,49 @@ const meta = {
   title: 'Components/Button',
   component: Button,
   parameters: { layout: 'centered' },
-  args: { children: 'Save changes', onClick: fn() },
+  args: {
+    children: 'Save changes',
+    variant: 'primary',
+    size: 'md',
+    disabled: false,
+    onClick: fn(),
+  },
+  argTypes: {
+    children: { control: 'text', description: 'Button label. Start with a verb.' },
+    variant: { control: 'inline-radio', options: ['primary', 'secondary', 'danger'] },
+    size: { control: 'inline-radio', options: ['sm', 'md'] },
+    disabled: { control: 'boolean' },
+    type: { control: false },
+    onClick: { table: { category: 'Events' } },
+  },
 } satisfies Meta<typeof Button>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Primary: Story = {
-  args: { variant: 'primary' },
+/** Use the controls to try every variant, size and the disabled state. */
+export const Default: Story = {};
+
+/** A primary and a secondary action together, as in a form footer or dialog. */
+export const ButtonSet: Story = {
+  parameters: { controls: { disable: true } },
+  render: () => (
+    <div style={{ display: 'flex', gap: 'var(--space-8)' }}>
+      <Button variant="secondary">Cancel</Button>
+      <Button>Save changes</Button>
+    </div>
+  ),
+};
+
+// Interaction tests: hidden from the sidebar and docs, kept for the test runner.
+export const ClickTest: Story = {
+  tags: ['!dev', '!autodocs', 'test'],
   play: async ({ args, canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole('button'));
     await expect(args.onClick).toHaveBeenCalledOnce();
   },
 };
-export const Secondary: Story = { args: { variant: 'secondary', children: 'Cancel' } };
-export const Danger: Story = { args: { variant: 'danger', children: 'Delete account' } };
-export const Small: Story = { args: { size: 'sm' } };
-export const Disabled: Story = {
+export const DisabledTest: Story = {
+  tags: ['!dev', '!autodocs', 'test'],
   args: { disabled: true },
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('button')).toBeDisabled();

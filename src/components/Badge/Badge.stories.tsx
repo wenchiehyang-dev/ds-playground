@@ -5,11 +5,14 @@ const meta = {
   title: 'Components/Badge',
   component: Badge,
   parameters: { layout: 'centered' },
-  args: { children: 'Draft' },
+  args: { children: 'Draft', variant: 'neutral' },
+  argTypes: {
+    children: { control: 'text', description: 'Badge text. 1-2 words.' },
+    variant: { control: 'inline-radio', options: ['neutral', 'brand', 'danger'] },
+  },
 } satisfies Meta<typeof Badge>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Neutral: Story = { args: { variant: 'neutral' } };
-export const Brand: Story = { args: { variant: 'brand', children: 'New' } };
-export const Danger: Story = { args: { variant: 'danger', children: 'Failed' } };
+/** Use the controls to try every variant. */
+export const Default: Story = {};

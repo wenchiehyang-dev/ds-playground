@@ -38,7 +38,12 @@ const preview: Preview = {
   ],
   parameters: {
     layout: 'padded',
-    controls: { matchers: { color: /(background|color)$/i, date: /Date$/i } },
+    controls: {
+      expanded: true, // show prop descriptions next to each control
+      sort: 'requiredFirst',
+      exclude: ['className', 'style', 'id'],
+      matchers: { color: /(background|color)$/i, date: /Date$/i },
+    },
     // Accessibility violations fail the story's test, not just show a warning.
     a11y: { test: 'error' },
     options: {
