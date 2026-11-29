@@ -1,0 +1,80 @@
+{
+  "color": {
+    "action": {
+      "primary": {
+        "$type": "color",
+        "$value": "{color.violet.600}",
+        "$description": "Background of the main call-to-action. Max one per view. Not for links or text."
+      },
+      "primary-hover": {
+        "$type": "color",
+        "$value": "{color.violet.700}",
+        "$description": "Hover state of color/action/primary. Only use together with it."
+      },
+      "primary-pressed": {
+        "$type": "color",
+        "$value": "{color.violet.800}",
+        "$description": "Pressed state of color/action/primary. Only use together with it."
+      }
+    },
+    "text": {
+      "default": {
+        "$type": "color",
+        "$value": "{color.neutral.900}",
+        "$description": "Body and heading text on light surfaces."
+      },
+      "subtle": {
+        "$type": "color",
+        "$value": "{color.neutral.600}",
+        "$description": "Secondary text such as helper text and metadata. Not for disabled text."
+      },
+      "on-action": {
+        "$type": "color",
+        "$value": "{color.neutral.0}",
+        "$description": "Text and icons placed on color/action backgrounds."
+      }
+    },
+    "surface": {
+      "default": {
+        "$type": "color",
+        "$value": "{color.neutral.0}",
+        "$description": "Default page and card background."
+      }
+    },
+    "border": {
+      "default": {
+        "$type": "color",
+        "$value": "{color.neutral.300}",
+        "$description": "Default border for inputs, cards and dividers."
+      }
+    },
+    "status": {
+      "danger": {
+        "$type": "color",
+        "$value": "{color.red.600}",
+        "$description": "Errors and destructive actions only. Never decorative."
+      }
+    }
+  },
+  "radius": {
+    "control": {
+      "$type": "dimension",
+      "$value": "{radius.4}",
+      "$description": "Corner radius for interactive controls: buttons, inputs, checkboxes."
+    }
+  },
+  "space": {
+    "control": {
+      "x": {
+        "$type": "dimension",
+        "$value": "{space.16}",
+        "$description": "Horizontal padding inside controls."
+      },
+      "y": {
+        "$type": "dimension",
+        "$value": "{space.8}",
+        "$description": "Vertical padding inside controls."
+      }
+    }
+  }
+}
