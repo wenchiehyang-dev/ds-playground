@@ -44,4 +44,17 @@
   --radius-4: 4px;
   --radius-8: 8px;
   --radius-9999: 9999px;
+  --font-family-sans: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --font-size-12: 12px;
+  --font-size-14: 14px;
+  --font-size-16: 16px;
+  --font-size-20: 20px;
+  --font-size-24: 24px;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-line-height-tight: 1.25;
+  --font-line-height-normal: 1.5;
+  --border-width-default: 1px;
+  --border-width-focus: 2px;
 }
