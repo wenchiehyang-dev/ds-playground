@@ -1,0 +1,301 @@
+/* Layout only. Tokens only: no hex, rgb, px or rem. Percentages, fr and vh are layout units. */
+
+/* --- Page: 75% dashboard, 25% chat ------------------------------------- */
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+  gap: var(--space-24);
+  box-sizing: border-box;
+  min-height: 100vh;
+  padding: var(--space-24);
+  font-family: var(--font-family-sans);
+  color: var(--color-text-default);
+  background: var(--color-surface-default);
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+  min-width: 0;
+}
+
+.aside {
+  position: sticky;
+  top: var(--space-24);
+  display: grid;
+  height: calc(100vh - 2 * var(--space-24));
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.heading {
+  margin: 0;
+  font-size: var(--font-size-24);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--font-line-height-tight);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: var(--space-24);
+}
+
+/* --- Shared text ------------------------------------------------------- */
+.subtle {
+  margin: 0;
+  font-size: var(--font-size-14);
+  color: var(--color-text-subtle);
+}
+
+.number { font-variant-numeric: tabular-nums; }
+
+.stateText {
+  margin: 0;
+  font-size: var(--font-size-14);
+  color: var(--color-text-subtle);
+}
+
+.stateError {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-8);
+}
+
+/* --- KPI tiles --------------------------------------------------------- */
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-16);
+}
+
+.kpiRate {
+  margin: 0;
+  font-size: var(--font-size-24);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--font-line-height-tight);
+  font-variant-numeric: tabular-nums;
+}
+
+.kpiChange {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-12);
+  margin: var(--space-4) 0;
+  font-size: var(--font-size-14);
+}
+
+/* --- Line chart -------------------------------------------------------- */
+.chart { margin: 0; }
+
+.readout {
+  margin: 0 0 var(--space-12);
+  font-size: var(--font-size-16);
+}
+
+.chartGrid {
+  display: grid;
+  grid-template-columns: calc(var(--space-32) * 2) minmax(0, 1fr);
+  grid-template-rows: calc(var(--space-32) * 7) auto;
+  column-gap: var(--space-8);
+  row-gap: var(--space-8);
+}
+
+.yAxis { position: relative; }
+
+.yLabel {
+  position: absolute;
+  right: 0;
+  transform: translateY(-50%);
+  font-size: var(--font-size-12);
+  color: var(--color-text-subtle);
+  font-variant-numeric: tabular-nums;
+}
+
+.plot {
+  position: relative;
+  cursor: crosshair;
+}
+
+.plot:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-action-primary);
+  outline-offset: var(--space-4);
+}
+
+.gridline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: var(--border-width-default) solid var(--color-border-default);
+}
+
+.svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.line {
+  fill: none;
+  stroke: var(--color-action-primary);
+  stroke-width: var(--border-width-focus);
+  stroke-linejoin: round;
+}
+
+.area {
+  fill: var(--color-action-primary);
+  opacity: 0.08;
+}
+
+.crosshair {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-left: var(--border-width-default) solid var(--color-text-subtle);
+}
+
+.marker {
+  position: absolute;
+  width: var(--space-8);
+  height: var(--space-8);
+  transform: translate(-50%, -50%);
+  border-radius: var(--radius-9999);
+  background: var(--color-action-primary);
+  border: var(--border-width-focus) solid var(--color-surface-default);
+}
+
+.xAxis {
+  grid-column: 2;
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--font-size-12);
+  color: var(--color-text-subtle);
+}
+
+/* --- Table ------------------------------------------------------------- */
+.currency {
+  display: inline-flex;
+  gap: var(--space-8);
+  align-items: baseline;
+  white-space: nowrap;
+}
+
+/* --- Sparklines -------------------------------------------------------- */
+.sparkList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sparkItem {
+  display: grid;
+  grid-template-columns: calc(var(--space-32) * 1.5) minmax(0, 1fr) calc(var(--space-32) * 2.5);
+  align-items: center;
+  gap: var(--space-12);
+  font-size: var(--font-size-14);
+}
+
+.sparkItem > :last-child { justify-self: end; }
+
+.sparkCode { font-weight: var(--font-weight-semibold); }
+
+.sparkline {
+  width: 100%;
+  height: var(--space-24);
+  overflow: visible;
+}
+
+.sparkline path {
+  fill: none;
+  stroke-width: var(--border-width-focus);
+  stroke-linejoin: round;
+}
+
+.sparkUp path { stroke: var(--color-status-positive); }
+.sparkDown path { stroke: var(--color-status-danger); }
+.sparkFlat path { stroke: var(--color-text-subtle); }
+
+/* --- Converter --------------------------------------------------------- */
+.converter {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.converterPair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: end;
+  gap: var(--space-8);
+}
+
+.converterResult {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding-top: var(--space-16);
+  border-top: var(--border-width-default) solid var(--color-border-default);
+}
+
+/* --- Chat -------------------------------------------------------------- */
+.chatTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.messages {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.message {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-width: 85%;
+  padding: var(--space-8) var(--space-12);
+  border-radius: var(--radius-control);
+  font-size: var(--font-size-14);
+  line-height: var(--font-line-height-normal);
+}
+
+.messageUser {
+  align-self: flex-end;
+  color: var(--color-text-on-action);
+  background: var(--color-action-primary);
+}
+
+.messageAssistant {
+  align-self: flex-start;
+  border: var(--border-width-default) solid var(--color-border-default);
+}
+
+.messageRole {
+  font-size: var(--font-size-12);
+  font-weight: var(--font-weight-semibold);
+}
+
+.chatForm {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-8);
+  width: 100%;
+}
