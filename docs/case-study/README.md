@@ -2,6 +2,8 @@
 
 Raw material for the case study: every prototype version, the prompt that produced it, what the
 AI got wrong and what changed. Each version has a git tag, so the code can always be opened again.
+The tags are created once with `sh docs/case-study/create-tags.sh` (run it on your own machine:
+the cloud session that wrote this log isn't allowed to push tags).
 
 All screenshots in `img/` use the same fixed mock data (a random walk, not real rates), so versions
 compare like for like. `03-dashboard-dense-pass-real-data.png` is the one exception: my own
