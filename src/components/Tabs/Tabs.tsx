@@ -9,6 +9,7 @@ export type TabItem = {
 };
 
 export type TabsProps = {
+  /** The tabs, in order. Each has a unique `value`, a short `label` and the `content` shown when it is open. */
   items: TabItem[];
   /** Which tab is open first. Defaults to the first item. */
   defaultValue?: string;

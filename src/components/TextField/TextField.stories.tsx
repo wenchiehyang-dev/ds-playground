@@ -8,8 +8,6 @@ const meta = {
   args: {
     label: 'Email',
     placeholder: 'name@example.com',
-    helperText: '',
-    error: '',
     disabled: false,
     onChange: fn(),
   },
@@ -21,10 +19,6 @@ const meta = {
     disabled: { control: 'boolean' },
     onChange: { table: { category: 'Events' } },
   },
-  // Empty strings from the controls mean "not set".
-  render: ({ helperText, error, ...args }) => (
-    <TextField {...args} helperText={helperText || undefined} error={error || undefined} />
-  ),
 } satisfies Meta<typeof TextField>;
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -35,16 +29,16 @@ type Story = StoryObj<typeof meta>;
  */
 export const Default: Story = {};
 
-// Interaction tests: hidden from the sidebar and docs, kept for the test runner.
+// Interaction tests: hidden from the sidebar, docs and the MCP manifest; kept for the test runner.
 export const TypingTest: Story = {
-  tags: ['!dev', '!autodocs', 'test'],
+  tags: ['!dev', '!autodocs', '!manifest'],
   play: async ({ args, canvas, userEvent }) => {
     await userEvent.type(canvas.getByLabelText('Email'), 'wen');
     await expect(args.onChange).toHaveBeenCalled();
   },
 };
 export const ErrorTest: Story = {
-  tags: ['!dev', '!autodocs', 'test'],
+  tags: ['!dev', '!autodocs', '!manifest'],
   args: { error: 'Enter a full email address.' },
   play: async ({ canvas }) => {
     const input = canvas.getByLabelText('Email');

@@ -2,6 +2,7 @@ import { useId, type InputHTMLAttributes } from 'react';
 import styles from './TextField.module.css';
 
 export type TextFieldProps = InputHTMLAttributes<HTMLInputElement> & {
+  /** Visible label above the field. Required: never use placeholder instead of a label. */
   label: string;
   /** Shown under the field. Hidden while there is an error. */
   helperText?: string;
@@ -12,6 +13,7 @@ export type TextFieldProps = InputHTMLAttributes<HTMLInputElement> & {
 /**
  * Single-line text input with a visible label. Always pass `label`; use `error` for validation messages.
  * Grows to fill its container up to `--size-field-max-width`.
+ * Also accepts every standard `<input>` attribute: `type`, `placeholder`, `value`, `defaultValue`, `disabled`, `required`, `onChange`, etc.
  */
 export function TextField({ label, helperText, error, id, className, ...rest }: TextFieldProps) {
   const autoId = useId();

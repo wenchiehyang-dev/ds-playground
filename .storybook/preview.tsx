@@ -47,7 +47,7 @@ const preview: Preview = {
     // Accessibility violations fail the story's test, not just show a warning.
     a11y: { test: 'error' },
     options: {
-      storySort: { order: ['Introduction', 'Foundations', ['Colors', 'Typography', 'Spacing and sizes'], 'Components', 'Overview'] },
+      storySort: { order: ['Introduction', 'Foundations', ['Colors', 'Typography', 'Spacing and sizes'], 'Components', 'Prototypes', 'Overview'] },
     },
   },
 };

@@ -39,16 +39,16 @@ export const ButtonSet: Story = {
   ),
 };
 
-// Interaction tests: hidden from the sidebar and docs, kept for the test runner.
+// Interaction tests: hidden from the sidebar, docs and the MCP manifest; kept for the test runner.
 export const ClickTest: Story = {
-  tags: ['!dev', '!autodocs', 'test'],
+  tags: ['!dev', '!autodocs', '!manifest'],
   play: async ({ args, canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole('button'));
     await expect(args.onClick).toHaveBeenCalledOnce();
   },
 };
 export const DisabledTest: Story = {
-  tags: ['!dev', '!autodocs', 'test'],
+  tags: ['!dev', '!autodocs', '!manifest'],
   args: { disabled: true },
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('button')).toBeDisabled();

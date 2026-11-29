@@ -2,6 +2,7 @@ import type { HTMLAttributes, ReactNode } from 'react';
 import styles from './Card.module.css';
 
 export type CardProps = Omit<HTMLAttributes<HTMLElement>, 'title'> & {
+  /** Heading at the top of the card. */
   title?: ReactNode;
   /** Optional row under the content, e.g. actions. */
   footer?: ReactNode;

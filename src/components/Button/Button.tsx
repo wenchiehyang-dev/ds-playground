@@ -10,6 +10,7 @@ export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
 /**
  * Triggers an action. Use **one primary** button per view; everything else is secondary.
  * Danger is only for destructive actions (delete, remove).
+ * Also accepts every standard `<button>` attribute: `type` (defaults to "button"), `onClick`, `disabled`, etc.
  */
 export function Button({ variant = 'primary', size = 'md', className, type = 'button', ...rest }: ButtonProps) {
   const classes = [styles.button, styles[variant], styles[size], className].filter(Boolean).join(' ');
