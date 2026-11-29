@@ -1,0 +1,95 @@
+{
+  "$description": "Dark theme overrides shared by both brands. Built to [data-brand][data-theme=\"dark\"]. Hand-written, not in Figma.",
+  "color": {
+    "surface": {
+      "page": {
+        "$type": "color",
+        "$value": "{color.neutral.900}",
+        "$description": "Dark theme. Page background behind cards."
+      },
+      "default": {
+        "$type": "color",
+        "$value": "{color.neutral.800}",
+        "$description": "Dark theme. Card and control background."
+      },
+      "subtle": {
+        "$type": "color",
+        "$value": "{color.neutral.900}",
+        "$description": "Dark theme. Fills inside a card: table header, row hover."
+      }
+    },
+    "text": {
+      "default": {
+        "$type": "color",
+        "$value": "{color.neutral.100}",
+        "$description": "Dark theme. Body and heading text."
+      },
+      "subtle": {
+        "$type": "color",
+        "$value": "{color.neutral.400}",
+        "$description": "Dark theme. Helper text and metadata."
+      },
+      "on-action": {
+        "$type": "color",
+        "$value": "{color.neutral.0}",
+        "$description": "Dark theme. Text on action and danger backgrounds (they keep their light values)."
+      },
+      "danger": {
+        "$type": "color",
+        "$value": "{color.red.400}",
+        "$description": "Dark theme. Error text."
+      }
+    },
+    "border": {
+      "default": {
+        "$type": "color",
+        "$value": "{color.neutral.500}",
+        "$description": "Dark theme. Inputs, cards and dividers. neutral/500 so inputs keep 3:1 against the surface."
+      },
+      "subtle": {
+        "$type": "color",
+        "$value": "{color.neutral.700}",
+        "$description": "Dark theme. Dividers inside a card, table rows."
+      }
+    },
+    "change": {
+      "up": {
+        "$type": "color",
+        "$value": "{color.green.400}",
+        "$description": "Dark theme. Price change values only (up), with ▲ or +."
+      },
+      "down": {
+        "$type": "color",
+        "$value": "{color.red.400}",
+        "$description": "Dark theme. Price change values only (down), with ▼ or −."
+      }
+    },
+    "dataviz": {
+      "grid": {
+        "$type": "color",
+        "$value": "{color.neutral.700}",
+        "$description": "Dark theme. Chart gridlines."
+      },
+      "muted": {
+        "$type": "color",
+        "$value": "{color.neutral.500}",
+        "$description": "Dark theme. Secondary chart series."
+      }
+    }
+  },
+  "shadow": {
+    "raised": {
+      "$type": "shadow",
+      "$value": [
+        {
+          "color": "rgba(0,0,0,0.5)",
+          "offsetX": "0px",
+          "offsetY": "1px",
+          "blur": "3px",
+          "spread": "0px"
+        }
+      ],
+      "$description": "Dark theme. Cards on surface/page. Depth comes mainly from surface/page vs surface/default."
+    }
+  }
+}

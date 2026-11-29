@@ -1,4 +1,12 @@
-/* All design tokens. Import this once at the app root (and in Storybook). */
+/* All design tokens. Import this once at the app root (and in Storybook).
+   Put data-brand="a|b" and data-theme="light|dark" on the same element (usually <html>). */
 @import './primitives.css';
 @import './brand-a.css';
 @import './brand-b.css';
+/* Dark theme: data-theme="dark" next to data-brand (two-attribute selectors win over light). */
+@import './theme-dark.css';
+@import './theme-dark-brand-a.css';
+@import './theme-dark-brand-b.css';
+
+/* Light is the default theme; native controls follow it. */
+[data-brand] { color-scheme: light; }

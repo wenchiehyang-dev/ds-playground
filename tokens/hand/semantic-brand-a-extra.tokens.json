@@ -19,6 +19,13 @@
         "$value": "{color.blue.100}",
         "$description": "Selected row, active nav item, the user's own chat messages."
       }
+    },
+    "border": {
+      "focus": {
+        "$type": "color",
+        "$value": "{color.blue.600}",
+        "$description": "Focus rings, selected tab underline, secondary button hover border."
+      }
     }
   }
 }

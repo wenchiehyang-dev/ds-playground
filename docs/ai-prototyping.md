@@ -23,7 +23,10 @@ and gives Claude its component docs.
    > with helper text. Tabs at the top: "Alerts" and "Account". Save and Cancel buttons.
 
 5. Open the localhost:5173 link it gives you, or pick the prototype in the viewer's top bar
-   (http://localhost:5173 lists them all). Switch brands with the Brand picker in the top bar.
+   (http://localhost:5173 lists them all). Switch brands and light/dark with the Brand and Theme
+   pickers in the top bar, and check all four combinations. Some prototypes open in dark by
+   default (e.g. the market dashboard). In Storybook, the toolbar has the same Brand and Theme
+   switches.
    If the screen has states (loading, error, empty), the State picker shows them.
 6. Review it as a designer: wrong component? invented prop? raw values? missing component it
    should have flagged? Note it in LEARNINGS.md. That list becomes the comparison table.

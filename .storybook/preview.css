@@ -1,0 +1,14 @@
+/* The canvas follows data-brand / data-theme on <html> (set by the decorator),
+   so there are no white edges around stories in dark. */
+html,
+body,
+#storybook-root {
+  min-height: 100%;
+  background: var(--color-surface-default);
+  color: var(--color-text-default);
+}
+
+/* Docs pages: keep the docs chrome readable, but tint the story previews. */
+.docs-story {
+  background: var(--color-surface-default);
+}

@@ -3,25 +3,36 @@ import { Card } from 'ds-playground';
 import { prototypes, type Prototype } from './prototypes';
 import './App.css';
 
-// Prototype viewer: a top bar (prototype, variant, brand) and the selected screen.
+// Prototype viewer: a top bar (prototype, variant, brand, theme) and the selected screen.
 // Routes live in the hash so they work with the plain Vite dev server:
 //   #/                         index of all prototypes
 //   #/<slug>[/<variant>]       a prototype, optionally one of its variants
 //   ...?brand=b                Brand B (default: Brand A)
+//   ...?theme=dark|light       theme (default: the prototype's defaultTheme, else light)
+// data-brand and data-theme go on <html>, so the whole page (body background included) switches.
 
 type Brand = 'a' | 'b';
-type Route = { slug: string; variant: string; brand: Brand };
+type Theme = 'light' | 'dark';
+/** `theme` is only set when chosen explicitly; otherwise the prototype's default applies. */
+type Route = { slug: string; variant: string; brand: Brand; theme?: Theme };
 
 function parseHash(hash: string): Route {
   const [path, query = ''] = hash.replace(/^#\/?/, '').split('?');
   const [slug = '', variant = ''] = path.split('/').filter(Boolean);
-  const brand = new URLSearchParams(query).get('brand') === 'b' ? 'b' : 'a';
-  return { slug, variant, brand };
+  const params = new URLSearchParams(query);
+  const brand = params.get('brand') === 'b' ? 'b' : 'a';
+  const themeParam = params.get('theme');
+  const theme = themeParam === 'dark' || themeParam === 'light' ? themeParam : undefined;
+  return { slug, variant, brand, theme };
 }
 
-function toHash({ slug, variant, brand }: Route): string {
+function toHash({ slug, variant, brand, theme }: Route): string {
   const path = '#/' + [slug, variant].filter(Boolean).join('/');
-  return brand === 'b' ? `${path}?brand=b` : path;
+  const params = new URLSearchParams();
+  if (brand === 'b') params.set('brand', 'b');
+  if (theme) params.set('theme', theme);
+  const query = params.toString();
+  return query ? `${path}?${query}` : path;
 }
 
 function subscribe(onChange: () => void) {
@@ -42,10 +53,12 @@ export default function App() {
   const prototype = prototypes.find((p) => p.slug === route.slug);
   const variant = prototype?.variants?.find((v) => v.slug === route.variant);
   const Screen = variant?.component ?? prototype?.component;
+  const theme: Theme = route.theme ?? prototype?.defaultTheme ?? 'light';
 
   useEffect(() => {
     document.documentElement.dataset.brand = route.brand;
-  }, [route.brand]);
+    document.documentElement.dataset.theme = theme;
+  }, [route.brand, theme]);
 
   useEffect(() => {
     const parts = [variant?.name, prototype?.name ?? (route.slug ? 'Not found' : 'Prototypes'), 'DS Playground'];
@@ -57,14 +70,14 @@ export default function App() {
       {/* Viewer chrome: a slim neutral toolbar, visually separate from the prototype below.
           Native selects on purpose: the design system Select has no small/inline-label size yet. */}
       <header className="viewer-toolbar">
-        <a className="viewer-home" href={toHash({ ...route, slug: '', variant: '' })}>
+        <a className="viewer-home" href={toHash({ ...route, slug: '', variant: '', theme: undefined })}>
           DS Playground
         </a>
         <div className="viewer-controls">
           <ToolbarSelect
             label="Prototype"
             value={prototype?.slug ?? ''}
-            onChange={(value) => navigate({ ...route, slug: value, variant: '' })}
+            onChange={(value) => navigate({ ...route, slug: value, variant: '', theme: undefined })}
             options={[
               { value: '', label: 'All prototypes' },
               ...prototypes.map((p) => ({ value: p.slug, label: p.name })),
@@ -90,6 +103,15 @@ export default function App() {
               { value: 'b', label: 'Brand B' },
             ]}
           />
+          <ToolbarSelect
+            label="Theme"
+            value={theme}
+            onChange={(value) => navigate({ ...route, theme: value as Theme })}
+            options={[
+              { value: 'light', label: 'Light' },
+              { value: 'dark', label: 'Dark' },
+            ]}
+          />
         </div>
       </header>
 
@@ -104,7 +126,7 @@ export default function App() {
           <Message title="Prototype not found">
             No prototype is registered as “{route.slug}
             {route.variant && `/${route.variant}`}”.{' '}
-            <a href={toHash({ ...route, slug: '', variant: '' })}>See all prototypes</a>.
+            <a href={toHash({ ...route, slug: '', variant: '', theme: undefined })}>See all prototypes</a>.
           </Message>
         )}
       </div>

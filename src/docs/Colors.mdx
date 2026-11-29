@@ -1,43 +1,87 @@
-import { Meta, ColorPalette, ColorItem } from '@storybook/addon-docs/blocks';
+import { Meta } from '@storybook/addon-docs/blocks';
 
 <Meta title="Foundations/Colors" />
 
 # Colors
 
-Semantic color tokens, side by side for both brands. Components only use these, never the raw palette.
-The core set comes from the Figma variables. Tokens marked *hand-added* live in `tokens/hand/`
-and are not in Figma yet.
+Semantic color tokens for both brands, light and dark. Components only use these, never the raw palette,
+and never check the theme in code: dark mode is token-only.
 
-export const brands = ['a', 'b'];
+- The core set comes from the Figma variables. Tokens marked *hand-added* live in `tokens/hand/` and are not in Figma yet.
+- Dark values live in `tokens/hand/theme-dark*.tokens.json` and apply with `data-theme="dark"` next to `data-brand`.
+- Each swatch sits on that combination's `surface/default`. Text and change tokens show as a text sample.
+
+export const combos = [
+  ['a', 'light', 'A · light'],
+  ['a', 'dark', 'A · dark'],
+  ['b', 'light', 'B · light'],
+  ['b', 'dark', 'B · dark'],
+];
+
+export const isText = (name) => /^(text|change)\//.test(name);
+
+export const Swatch = ({ name, varName, brand, theme }) => (
+  <div
+    data-brand={brand}
+    data-theme={theme}
+    style={{
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      height: 40,
+      background: 'var(--color-surface-default)',
+      border: '1px solid var(--color-border-subtle)',
+      borderRadius: 4,
+    }}
+  >
+    {isText(name) ? (
+      <span style={{ color: `var(--color-${varName})`, fontWeight: 600, fontFamily: 'var(--font-family-sans)' }}>Aa 1.0957</span>
+    ) : (
+      <span style={{ width: 48, height: 24, borderRadius: 4, background: `var(--color-${varName})`, boxShadow: 'inset 0 0 0 1px rgba(127,127,127,.25)' }} />
+    )}
+  </div>
+);
 
 export const Palette = ({ tokens }) => (
-  <>
-    {brands.map((brand) => (
-      <div key={brand} data-brand={brand}>
-        <h3>Brand {brand.toUpperCase()}</h3>
-        <ColorPalette>
-          {tokens.map(([name, varName, description]) => (
-            <ColorItem
-              key={name}
-              title={`color/${name}`}
-              subtitle={description}
-              colors={{ [`--color-${varName}`]: `var(--color-${varName})` }}
-            />
+  <div style={{ overflowX: 'auto' }}>
+    <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13 }}>
+      <thead>
+        <tr>
+          <th style={{ textAlign: 'left', padding: 8 }}>Token</th>
+          {combos.map(([, , label]) => (
+            <th key={label} style={{ padding: 8, width: '14%' }}>{label}</th>
           ))}
-        </ColorPalette>
-      </div>
-    ))}
-  </>
+        </tr>
+      </thead>
+      <tbody>
+        {tokens.map(([name, varName, description]) => (
+          <tr key={name}>
+            <td style={{ padding: 8, verticalAlign: 'top' }}>
+              <code>color/{name}</code>
+              <div style={{ opacity: 0.7, marginTop: 4 }}>{description}</div>
+            </td>
+            {combos.map(([brand, theme, label]) => (
+              <td key={label} style={{ padding: 4 }}>
+                <Swatch name={name} varName={varName} brand={brand} theme={theme} />
+              </td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
 );
 
 export const core = [
-  ['action/primary', 'action-primary', 'Background of the main call-to-action. Max one per view.'],
+  ['action/primary', 'action-primary', 'Background of the main call-to-action. Max one per view. Same in dark.'],
   ['action/primary-hover', 'action-primary-hover', 'Hover state of action/primary.'],
   ['action/primary-pressed', 'action-primary-pressed', 'Pressed state of action/primary.'],
-  ['text/default', 'text-default', 'Body and heading text on light surfaces.'],
+  ['text/default', 'text-default', 'Body and heading text.'],
   ['text/subtle', 'text-subtle', 'Helper text and metadata. Not for disabled text.'],
-  ['text/on-action', 'text-on-action', 'Text and icons on action backgrounds.'],
-  ['status/danger', 'status-danger', 'Errors and destructive actions only.'],
+  ['text/on-action', 'text-on-action', 'Text and icons on action and danger backgrounds.'],
+  ['text/danger', 'text-danger', 'Hand-added. Error text. Light red/600, dark red/400.'],
+  ['status/danger', 'status-danger', 'Errors and destructive actions: backgrounds and borders only. Same in dark.'],
+  ['border/focus', 'border-focus', 'Hand-added, per brand. Focus rings, selected tab underline, secondary button hover border.'],
 ];
 
 export const surfaces = [
@@ -45,7 +89,7 @@ export const surfaces = [
   ['surface/page', 'surface-page', 'Hand-added. Page background behind cards.'],
   ['surface/subtle', 'surface-subtle', 'Hand-added. Fills inside a card: table header, row hover.'],
   ['surface/accent', 'surface-accent', "Hand-added, per brand. Selected row, active nav item, the user's own chat messages."],
-  ['border/default', 'border-default', 'Borders for inputs, cards and dividers.'],
+  ['border/default', 'border-default', 'Borders for inputs, cards and dividers. 3:1 against the surface.'],
   ['border/subtle', 'border-subtle', 'Hand-added. Dividers inside a card, table rows.'],
 ];
 
@@ -65,19 +109,24 @@ export const data = [
 ## Surfaces and elevation
 
 Pages sit on `surface/page`; cards sit on top in `surface/default`. Inside a card, `surface/subtle`
-and `border/subtle` separate parts without adding another card.
+and `border/subtle` separate parts without adding another card. In dark, depth comes mainly from
+`surface/page` (neutral/900) vs `surface/default` (neutral/800); the shadow is a light touch.
 
 <Palette tokens={surfaces} />
 
 ### Elevation
 
-| Token | Value | Used for |
-|---|---|---|
-| `--shadow-raised` | `0 1px 2px rgba(0,0,0,.06), 0 1px 3px rgba(0,0,0,.10)` | Hand-added. Cards on `surface/page` (`Card elevation="raised"`) |
+| Token | Light | Dark | Used for |
+|---|---|---|---|
+| `--shadow-raised` | `0 1px 2px rgba(0,0,0,.06), 0 1px 3px rgba(0,0,0,.10)` | `0 1px 3px rgba(0,0,0,.5)` | Hand-added. Cards on `surface/page` (`Card elevation="raised"`) |
 
-<div style={{ display: 'flex', gap: 24, padding: 24, background: 'var(--color-surface-page)' }}>
-  <div style={{ padding: 16, background: 'var(--color-surface-default)', border: '1px solid var(--color-border-default)', borderRadius: 8 }}>outline</div>
-  <div style={{ padding: 16, background: 'var(--color-surface-default)', boxShadow: 'var(--shadow-raised)', borderRadius: 8 }}>raised</div>
+<div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
+  {['light', 'dark'].map((theme) => (
+    <div key={theme} data-brand="a" data-theme={theme} style={{ display: 'flex', gap: 24, padding: 24, background: 'var(--color-surface-page)', color: 'var(--color-text-default)' }}>
+      <div style={{ padding: 16, background: 'var(--color-surface-default)', border: '1px solid var(--color-border-default)', borderRadius: 8 }}>outline</div>
+      <div style={{ padding: 16, background: 'var(--color-surface-default)', boxShadow: 'var(--shadow-raised)', borderRadius: 8 }}>raised</div>
+    </div>
+  ))}
 </div>
 
 ## Data colors

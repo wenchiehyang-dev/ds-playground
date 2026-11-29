@@ -8,7 +8,7 @@
 }
 
 .button:focus-visible {
-  outline: var(--border-width-focus) solid var(--color-action-primary);
+  outline: var(--border-width-focus) solid var(--color-border-focus);
   outline-offset: var(--border-width-focus);
 }
 
@@ -39,7 +39,7 @@
   color: var(--color-text-default);
   border-color: var(--color-border-default);
 }
-.secondary:hover:not(:disabled) { border-color: var(--color-action-primary); }
+.secondary:hover:not(:disabled) { border-color: var(--color-border-focus); }
 .secondary:active:not(:disabled) { border-color: var(--color-action-primary-pressed); }
 
 .danger {

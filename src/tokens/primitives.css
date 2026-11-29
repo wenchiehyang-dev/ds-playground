@@ -31,10 +31,12 @@
   --color-neutral-700: #404040;
   --color-neutral-800: #262626;
   --color-neutral-900: #171717;
+  --color-red-400: #f87171; /** Hand-added primitive, move to Figma later. Dark-theme danger text and change/down. */
   --color-red-500: #ef4444;
   --color-red-600: #dc2626;
   --color-red-700: #b91c1c;
   --color-green-100: #dcfce7; /** Hand-added primitive, move to Figma later. */
+  --color-green-400: #4ade80; /** Hand-added primitive, move to Figma later. Dark-theme change/up. */
   --color-green-700: #15803d; /** Hand-added primitive, move to Figma later. */
   --space-4: 4px;
   --space-8: 8px;
@@ -70,4 +72,5 @@
   --color-change-down: var(--color-red-600); /** Price change values only (down), always with ▼ or −. */
   --color-dataviz-grid: var(--color-neutral-200); /** Chart gridlines. */
   --color-dataviz-muted: var(--color-neutral-400); /** Secondary chart series. */
+  --color-text-danger: var(--color-red-600); /** Error text (field errors, messages). status/danger stays for backgrounds and borders. */
 }

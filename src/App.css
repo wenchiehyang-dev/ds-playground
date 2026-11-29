@@ -103,5 +103,6 @@
 
 .viewer-stage a,
 .viewer-list a {
-  color: var(--color-action-primary);
+  color: var(--color-text-default);
+  text-decoration: underline;
 }

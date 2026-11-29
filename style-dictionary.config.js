@@ -3,7 +3,12 @@
 //                                                   plus hand-added shared tokens from extra)
 //   src/tokens/brand-a.css     -> [data-brand="a"] (semantic tokens as var(--primitive))
 //   src/tokens/brand-b.css     -> [data-brand="b"]
+//   src/tokens/theme-dark.css          -> [data-brand][data-theme="dark"]      (shared dark overrides + color-scheme)
+//   src/tokens/theme-dark-brand-a.css  -> [data-brand="a"][data-theme="dark"]
+//   src/tokens/theme-dark-brand-b.css  -> [data-brand="b"][data-theme="dark"]
+// Dark selectors have two attributes, so they beat the light :root / [data-brand] values.
 // Run with: npm run tokens
+import fs from 'node:fs';
 import StyleDictionary from 'style-dictionary';
 
 const PRIMITIVES = 'tokens/normalized/primitives.tokens.json';
@@ -14,6 +19,13 @@ const EXTRA = 'tokens/hand/extra.tokens.json';
 const BRANDS = {
   a: ['tokens/normalized/semantic-brand-a.tokens.json', 'tokens/hand/semantic-brand-a-extra.tokens.json'],
   b: ['tokens/hand/semantic-brand-b.tokens.json'],
+};
+
+// Dark theme, hand-written: one shared file and one per brand. Light values stay where they are.
+const DARK = 'tokens/hand/theme-dark.tokens.json';
+const DARK_BRANDS = {
+  a: 'tokens/hand/theme-dark-brand-a.tokens.json',
+  b: 'tokens/hand/theme-dark-brand-b.tokens.json',
 };
 
 const fromFiles = (files) => (token) => files.includes(token.filePath);
@@ -56,4 +68,40 @@ for (const [brand, files] of Object.entries(BRANDS)) {
     },
   }).buildAllPlatforms();
 }
-console.log('built src/tokens/{primitives,brand-a,brand-b}.css');
+// Dark overrides. References resolve against the primitives (Figma + hand-added ones from
+// extra). Extra's semantic tokens are left out on purpose: Style Dictionary deep-merges values,
+// so a light multi-layer shadow would leak layers into the dark one. Only the dark file's own
+// tokens are written, as var() references.
+const extraPrimitives = (() => {
+  const { color } = JSON.parse(fs.readFileSync(EXTRA, 'utf8'));
+  return { color: { green: color.green, red: color.red } };
+})();
+const EXTRA_PRIMITIVES = 'tokens/normalized/extra-primitives.tokens.json';
+fs.writeFileSync(EXTRA_PRIMITIVES, JSON.stringify(extraPrimitives, null, 2) + '\n');
+
+async function buildDark(file, destination, selector) {
+  await new StyleDictionary({
+    source: [PRIMITIVES, EXTRA_PRIMITIVES, file],
+    log: { warnings: 'disabled', verbosity: 'silent' },
+    platforms: {
+      css: {
+        transformGroup: 'css',
+        buildPath: 'src/tokens/',
+        files: [{ destination, format: 'css/variables', filter: fromFiles([file]), options: { selector, outputReferences: true } }],
+      },
+    },
+  }).buildAllPlatforms();
+}
+
+await buildDark(DARK, 'theme-dark.css', '[data-brand][data-theme="dark"]');
+// Native controls (select, checkbox, scrollbars) follow the theme.
+const darkCss = 'src/tokens/theme-dark.css';
+fs.writeFileSync(
+  darkCss,
+  fs.readFileSync(darkCss, 'utf8').replace('[data-brand][data-theme="dark"] {\n', '[data-brand][data-theme="dark"] {\n  color-scheme: dark;\n'),
+);
+for (const [brand, file] of Object.entries(DARK_BRANDS)) {
+  await buildDark(file, `theme-dark-brand-${brand}.css`, `[data-brand="${brand}"][data-theme="dark"]`);
+}
+
+console.log('built src/tokens/{primitives,brand-a,brand-b,theme-dark,theme-dark-brand-a,theme-dark-brand-b}.css');

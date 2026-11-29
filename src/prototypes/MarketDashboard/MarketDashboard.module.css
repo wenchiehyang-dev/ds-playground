@@ -50,7 +50,7 @@
 .navItem:hover { color: var(--color-text-default); }
 
 .navItem:focus-visible {
-  outline: var(--border-width-focus) solid var(--color-action-primary);
+  outline: var(--border-width-focus) solid var(--color-border-focus);
   outline-offset: var(--border-width-default);
 }
 
@@ -194,7 +194,7 @@
 }
 
 .plot:focus-visible {
-  outline: var(--border-width-focus) solid var(--color-action-primary);
+  outline: var(--border-width-focus) solid var(--color-border-focus);
   outline-offset: var(--space-4);
 }
 

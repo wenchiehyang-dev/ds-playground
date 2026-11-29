@@ -26,11 +26,11 @@
 
 .trigger[data-state='active'] {
   color: var(--color-text-default);
-  border-bottom-color: var(--color-action-primary);
+  border-bottom-color: var(--color-border-focus);
 }
 
 .trigger:focus-visible {
-  outline: var(--border-width-focus) solid var(--color-action-primary);
+  outline: var(--border-width-focus) solid var(--color-border-focus);
   outline-offset: calc(-1 * var(--border-width-focus));
 }
 
@@ -48,5 +48,5 @@
 }
 
 .content:focus-visible {
-  outline: var(--border-width-focus) solid var(--color-action-primary);
+  outline: var(--border-width-focus) solid var(--color-border-focus);
 }

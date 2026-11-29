@@ -1,0 +1,21 @@
+/**
+ * Do not edit directly, this file was auto-generated.
+ */
+
+[data-brand][data-theme="dark"] {
+  color-scheme: dark;
+  --shadow-raised: 0px 1px 3px 0px rgba(0,0,0,0.5); /** Dark theme. Cards on surface/page. Depth comes mainly from surface/page vs surface/default. */
+  --color-surface-page: var(--color-neutral-900); /** Dark theme. Page background behind cards. */
+  --color-surface-default: var(--color-neutral-800); /** Dark theme. Card and control background. */
+  --color-surface-subtle: var(--color-neutral-900); /** Dark theme. Fills inside a card: table header, row hover. */
+  --color-text-default: var(--color-neutral-100); /** Dark theme. Body and heading text. */
+  --color-text-subtle: var(--color-neutral-400); /** Dark theme. Helper text and metadata. */
+  --color-text-on-action: var(--color-neutral-0); /** Dark theme. Text on action and danger backgrounds (they keep their light values). */
+  --color-text-danger: var(--color-red-400); /** Dark theme. Error text. */
+  --color-border-default: var(--color-neutral-500); /** Dark theme. Inputs, cards and dividers. neutral/500 so inputs keep 3:1 against the surface. */
+  --color-border-subtle: var(--color-neutral-700); /** Dark theme. Dividers inside a card, table rows. */
+  --color-change-up: var(--color-green-400); /** Dark theme. Price change values only (up), with ▲ or +. */
+  --color-change-down: var(--color-red-400); /** Dark theme. Price change values only (down), with ▼ or −. */
+  --color-dataviz-grid: var(--color-neutral-700); /** Dark theme. Chart gridlines. */
+  --color-dataviz-muted: var(--color-neutral-500); /** Dark theme. Secondary chart series. */
+}

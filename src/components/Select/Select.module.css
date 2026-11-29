@@ -44,9 +44,9 @@
 }
 
 .select:focus-visible {
-  outline: var(--border-width-focus) solid var(--color-action-primary);
+  outline: var(--border-width-focus) solid var(--color-border-focus);
   outline-offset: 0;
-  border-color: var(--color-action-primary);
+  border-color: var(--color-border-focus);
 }
 
 .select:disabled {
@@ -66,4 +66,4 @@
   font-size: var(--font-size-14);
 }
 .helper { color: var(--color-text-subtle); }
-.error { color: var(--color-status-danger); }
+.error { color: var(--color-text-danger); }

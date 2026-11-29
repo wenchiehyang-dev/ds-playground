@@ -5,17 +5,19 @@
   font-family: var(--font-family-sans);
 }
 
-/* Native checkbox: accessible by default, brand color via accent-color. */
+/* Native checkbox: accessible by default. accent-color uses border/focus (the selected-state
+   color): same as action/primary in light, but lighter in dark, so the checked box keeps 3:1
+   against a dark surface (action/primary is only ~2.7-2.9:1 there). */
 .input {
   width: var(--space-16);
   height: var(--space-16);
   margin: 0;
-  accent-color: var(--color-action-primary);
+  accent-color: var(--color-border-focus);
   cursor: pointer;
 }
 
 .input:focus-visible {
-  outline: var(--border-width-focus) solid var(--color-action-primary);
+  outline: var(--border-width-focus) solid var(--color-border-focus);
   outline-offset: var(--border-width-focus);
 }
 

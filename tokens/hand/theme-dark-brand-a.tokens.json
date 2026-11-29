@@ -1,0 +1,31 @@
+{
+  "$description": "Dark theme overrides for Brand A. Built to [data-brand=\"a\"][data-theme=\"dark\"]. Hand-written, not in Figma.",
+  "color": {
+    "dataviz": {
+      "primary": {
+        "$type": "color",
+        "$value": "{color.blue.400}",
+        "$description": "Dark theme. Main series of a chart. One per chart."
+      },
+      "primary-area": {
+        "$type": "color",
+        "$value": "{color.blue.900}",
+        "$description": "Dark theme. Area fill under the main series."
+      }
+    },
+    "surface": {
+      "accent": {
+        "$type": "color",
+        "$value": "{color.blue.900}",
+        "$description": "Dark theme. Selected row, active nav item, the user's own chat messages."
+      }
+    },
+    "border": {
+      "focus": {
+        "$type": "color",
+        "$value": "{color.blue.400}",
+        "$description": "Dark theme. Focus rings, selected tab underline, secondary button hover border."
+      }
+    }
+  }
+}

@@ -29,8 +29,12 @@ not in Storybook. Storybook only documents the design system.
    - **States worth reviewing** (loading, error, empty) go in `variants`, each a small component
      that renders the screen with a fixed state (see `src/prototypes/MarketDashboard/variants.tsx`).
    - **Full height:** the viewer's top bar takes space, so use `100cqh` (the viewer's stage), never `100vh`.
-7. **Both brands must work.** Never hard-code a brand color. The viewer's Brand picker (or
-   `?brand=b` in the URL) switches brands; check both.
+7. **All four combos (Brand A/B × light/dark) must work.** Never hard-code a brand or theme color,
+   and never check the theme in code: dark mode is token-only (`data-theme="dark"` next to
+   `data-brand` swaps the semantic tokens). The viewer's Brand and Theme pickers (or `?brand=b`,
+   `?theme=dark` in the URL) switch them; check all four. A screen meant to open in dark sets
+   `defaultTheme: 'dark'` in its registry entry. Use `--color-text-danger` for error text and
+   `--color-border-focus` for focus rings and selected states (not `--color-action-primary`).
 8. **When done,** the viewer must be running (`npm run dev`). Reply with the prototype's URL,
    `http://localhost:5173/#/<slug>`, plus `http://localhost:5173/#/<slug>/<variant>` for each variant.
    Call `stories-preview` only when you changed a design system component, token or Storybook doc,
