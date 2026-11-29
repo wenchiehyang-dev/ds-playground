@@ -233,7 +233,7 @@
           "alpha": 1,
           "hex": "#DC2626"
         },
-        "$description": "Errors and destructive actions only. Never decorative.",
+        "$description": "Errors, destructive actions and negative values (price down, losses). Never decorative.",
         "$extensions": {
           "com.figma.variableId": "VariableID:5:11",
           "com.figma.scopes": [
@@ -246,6 +246,32 @@
             "targetVariableId": "VariableID:5e82b7b8ff7dad47026a0c302eafd06cc14e4b2f/-1:-1",
             "targetVariableName": "color/red/600",
             "targetVariableSetId": "VariableCollectionId:0a663a15b06273a499b7fca29a9f1994078cf05f/-1:-1",
+            "targetVariableSetName": "Primitives"
+          }
+        }
+      },
+      "positive": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.08235294117647059,
+            0.5019607843137255,
+            0.23921568627450981
+          ],
+          "alpha": 1,
+          "hex": "#15803D"
+        },
+        "$description": "Positive values: price up, gains. Pair with a + sign or arrow, never color alone.",
+        "$extensions": {
+          "com.figma.scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL",
+            "TEXT_FILL",
+            "STROKE"
+          ],
+          "com.figma.aliasData": {
+            "targetVariableName": "color/green/700",
             "targetVariableSetName": "Primitives"
           }
         }

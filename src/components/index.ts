@@ -4,3 +4,6 @@ export * from './TextField/TextField';
 export * from './Checkbox/Checkbox';
 export * from './Tabs/Tabs';
 export * from './Card/Card';
+export * from './Delta/Delta';
+export * from './Select/Select';
+export * from './Table/Table';

@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Badge, Button, Card, Checkbox, Tabs, TextField } from './index';
+import { Badge, Button, Card, Checkbox, Delta, Select, Table, Tabs, TextField } from './index';
 
-// All six components, Brand A and Brand B side by side, for design QA.
+// All components, Brand A and Brand B side by side, for design QA.
 function AllComponents() {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-24)' }}>
@@ -24,6 +24,22 @@ function AllComponents() {
         items={[
           { value: 'profile', label: 'Profile', content: 'Name, email and photo.' },
           { value: 'alerts', label: 'Alerts', content: 'Price and news alerts.' },
+        ]}
+      />
+      <div style={{ display: 'flex', gap: 'var(--space-16)' }}>
+        <Delta value={0.42} />
+        <Delta value={-0.0021} format="number" />
+        <Delta value={0} />
+      </div>
+      <Select label="Currency" options={[{ value: 'EUR', label: 'EUR · Euro' }, { value: 'USD', label: 'USD · US Dollar' }]} />
+      <Table
+        caption="Rates"
+        getRowKey={(r) => r.code}
+        rows={[{ code: 'USD', rate: 1.0969, change: 0.12 }, { code: 'CHF', rate: 0.9312, change: -0.42 }]}
+        columns={[
+          { key: 'code', header: 'Currency', render: (r) => r.code, sortValue: (r) => r.code },
+          { key: 'rate', header: 'Rate', align: 'end', render: (r) => r.rate.toFixed(4), sortValue: (r) => r.rate },
+          { key: 'change', header: '1D', align: 'end', render: (r) => <Delta value={r.change} /> },
         ]}
       />
       <Card title="Watchlist" footer={<Button size="sm">Add instrument</Button>}>

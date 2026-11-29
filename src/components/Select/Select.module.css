@@ -1,0 +1,69 @@
+/* Mirrors TextField.module.css so the two line up side by side. */
+.field {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: var(--size-field-max-width);
+  gap: var(--space-4);
+  font-family: var(--font-family-sans);
+}
+
+.label {
+  font-size: var(--font-size-14);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-default);
+}
+
+.control { position: relative; }
+
+.select {
+  box-sizing: border-box;
+  width: 100%;
+  appearance: none;
+  font: inherit;
+  font-size: var(--font-size-16);
+  color: var(--color-text-default);
+  background: var(--color-surface-default);
+  padding: var(--space-control-y) calc(var(--space-control-x) * 2 + var(--space-8)) var(--space-control-y) var(--space-control-x);
+  border: var(--border-width-default) solid var(--color-border-default);
+  border-radius: var(--radius-control);
+  cursor: pointer;
+}
+
+/* Chevron drawn with borders so it uses the text token in both brands. */
+.chevron {
+  position: absolute;
+  top: 50%;
+  right: var(--space-control-x);
+  width: var(--space-8);
+  height: var(--space-8);
+  border-right: var(--border-width-focus) solid var(--color-text-subtle);
+  border-bottom: var(--border-width-focus) solid var(--color-text-subtle);
+  transform: translateY(-75%) rotate(45deg);
+  pointer-events: none;
+}
+
+.select:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-action-primary);
+  outline-offset: 0;
+  border-color: var(--color-action-primary);
+}
+
+.select:disabled {
+  cursor: not-allowed;
+  opacity: 0.5; /* gap: no disabled tokens in Figma yet */
+}
+
+.invalid,
+.invalid:focus-visible {
+  border-color: var(--color-status-danger);
+  outline-color: var(--color-status-danger);
+}
+
+.helper,
+.error {
+  margin: 0;
+  font-size: var(--font-size-14);
+}
+.helper { color: var(--color-text-subtle); }
+.error { color: var(--color-status-danger); }

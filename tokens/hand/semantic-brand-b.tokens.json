@@ -52,7 +52,12 @@
       "danger": {
         "$type": "color",
         "$value": "{color.red.600}",
-        "$description": "Errors and destructive actions only. Never decorative."
+        "$description": "Errors, destructive actions and negative values (price down, losses). Never decorative."
+      },
+      "positive": {
+        "$type": "color",
+        "$value": "{color.green.700}",
+        "$description": "Positive values: price up, gains. Pair with a + sign or arrow, never color alone."
       }
     }
   },

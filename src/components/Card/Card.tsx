@@ -6,15 +6,21 @@ export type CardProps = Omit<HTMLAttributes<HTMLElement>, 'title'> & {
   title?: ReactNode;
   /** Optional row under the content, e.g. actions. */
   footer?: ReactNode;
+  /** Drop the max width and fill the container. For dashboards and data-dense layouts (charts, tables). */
+  fullWidth?: boolean;
 };
 
 /**
  * Groups related content on a surface. Optional `title` and `footer` (for actions).
- * Grows to fill its container up to `--size-card-max-width`.
+ * Grows to fill its container up to `--size-card-max-width`; pass `fullWidth` to drop that limit.
+ * When the card is taller than its content (e.g. stretched in a grid), the footer stays at the bottom.
  */
-export function Card({ title, footer, children, className, ...rest }: CardProps) {
+export function Card({ title, footer, fullWidth = false, children, className, ...rest }: CardProps) {
   return (
-    <section className={[styles.card, className].filter(Boolean).join(' ')} {...rest}>
+    <section
+      className={[styles.card, fullWidth ? styles.fullWidth : '', className].filter(Boolean).join(' ')}
+      {...rest}
+    >
       {title && <h3 className={styles.title}>{title}</h3>}
       <div className={styles.body}>{children}</div>
       {footer && <div className={styles.footer}>{footer}</div>}

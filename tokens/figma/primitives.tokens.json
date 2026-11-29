@@ -503,6 +503,47 @@
           "com.figma.variableId": "VariableID:3:33"
         }
       }
+    },
+    "green": {
+      "500": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.13333333333333333,
+            0.7725490196078432,
+            0.3686274509803922
+          ],
+          "alpha": 1,
+          "hex": "#22C55E"
+        }
+      },
+      "600": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.08627450980392157,
+            0.6392156862745098,
+            0.2901960784313726
+          ],
+          "alpha": 1,
+          "hex": "#16A34A"
+        }
+      },
+      "700": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.08235294117647059,
+            0.5019607843137255,
+            0.23921568627450981
+          ],
+          "alpha": 1,
+          "hex": "#15803D"
+        }
+      }
     }
   },
   "space": {

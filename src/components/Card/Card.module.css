@@ -13,6 +13,8 @@
   border-radius: var(--radius-8); /* gap: radius/control is for controls; no semantic card radius yet */
 }
 
+.fullWidth { max-width: none; }
+
 .title {
   margin: 0;
   font-size: var(--font-size-20);
@@ -21,6 +23,8 @@
 }
 
 .body {
+  flex: 1 1 auto;
+  min-height: 0;
   font-size: var(--font-size-16);
   line-height: var(--font-line-height-normal);
 }

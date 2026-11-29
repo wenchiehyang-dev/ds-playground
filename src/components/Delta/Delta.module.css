@@ -1,0 +1,15 @@
+.delta {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-4);
+  font-family: var(--font-family-sans);
+  font-weight: var(--font-weight-medium);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.arrow { font-size: 0.75em; } /* relative to the surrounding text size */
+
+.up { color: var(--color-status-positive); }
+.down { color: var(--color-status-danger); }
+.flat { color: var(--color-text-subtle); }
