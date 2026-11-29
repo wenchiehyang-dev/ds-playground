@@ -1,26 +1,56 @@
+// Fixes two things Figma's native "Export variables" breaks, so Style Dictionary
+// can build clean CSS:
+//   1. Aliases: Figma resolves cross-collection aliases to raw values and only keeps
+//      the link in $extensions["com.figma.aliasData"].targetVariableName ("color/blue/600").
+//      We restore it as a DTCG reference: "{color.blue.600}".
+//   2. Units: space/radius export as unitless numbers ($type "number").
+//      Path rule: any token under a top-level "space" or "radius" group becomes
+//      $type "dimension" with a { value, unit: "px" } object.
+//
+// Input:  tokens/figma/*.tokens.json   (raw exports, never edited by hand)
+// Output: tokens/normalized/*.tokens.json (generated, in .gitignore)
+
 import fs from 'node:fs';
+import path from 'node:path';
 
-const raw = fs.readFileSync('tokens/figma/semantic-brand-a.tokens.json', 'utf8');
-const tokens = JSON.parse(raw);
+const INPUT_DIR = 'tokens/figma';
+const OUTPUT_DIR = 'tokens/normalized';
+const DIMENSION_GROUPS = ['space', 'radius'];
 
-const aliasName = 
-    tokens.space.control.x. $extensions['com.figma.aliasData'].targetVariableName;   // 4b 的結果：'space/16'
+function normalizeToken(token, tokenPath) {
+  const aliasName = token.$extensions?.['com.figma.aliasData']?.targetVariableName;
+  if (aliasName) {
+    token.$value = '{' + aliasName.replaceAll('/', '.') + '}';
+  }
 
-console.log(aliasName);
+  if (DIMENSION_GROUPS.includes(tokenPath[0])) {
+    token.$type = 'dimension';
+    if (typeof token.$value === 'number') {
+      token.$value = { value: token.$value, unit: 'px' };
+    }
+  }
+}
 
-const dotted = aliasName.replaceAll("/", ".");   // 想要 'space.16'
-const reference = '{' + dotted + '}';            // 想要 '{space.16}'
-console.log(reference);
+// Visits every token at any depth. A token is an object with $value; anything else is a group.
+function walk(group, groupPath = []) {
+  for (const key in group) {
+    if (key.startsWith('$')) continue; // $extensions, $description etc. on groups/root
+    const item = group[key];
+    const itemPath = [...groupPath, key];
+    if ('$value' in item) {
+      normalizeToken(item, itemPath);
+    } else {
+      walk(item, itemPath);
+    }
+  }
+}
 
-const token = tokens.space.control.x;   // 給這個 token 取個短名字
+fs.mkdirSync(OUTPUT_DIR, { recursive: true });
 
-token.$value = reference;   // 放進你算好的 '{space.16}'（提示：你已經有一個盒子裝著它）
-token.$type = 'dimension';    // 放進 'dimension'
-
-console.log(token);
-
-const group = tokens.space.control;
-
-for (const name in group) {
-  console.log(name);
+for (const file of fs.readdirSync(INPUT_DIR)) {
+  if (!file.endsWith('.tokens.json')) continue;
+  const tokens = JSON.parse(fs.readFileSync(path.join(INPUT_DIR, file), 'utf8'));
+  walk(tokens);
+  fs.writeFileSync(path.join(OUTPUT_DIR, file), JSON.stringify(tokens, null, 2) + '\n');
+  console.log(`normalized ${file}`);
 }

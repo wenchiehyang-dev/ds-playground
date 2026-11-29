@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Token preview</title>
+  <!-- Open with `npm run dev`, then http://localhost:5173/tokens-preview.html -->
+  <link rel="stylesheet" href="/src/tokens/primitives.css" />
+  <link rel="stylesheet" href="/src/tokens/brand-a.css" />
+  <link rel="stylesheet" href="/src/tokens/brand-b.css" />
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; padding: 24px; background: var(--color-surface-default); color: var(--color-text-default); }
+    .row { display: flex; gap: 12px; flex-wrap: wrap; margin: 16px 0; }
+    .swatch { width: 140px; border: 1px solid var(--color-border-default); border-radius: var(--radius-control); overflow: hidden; font-size: 12px; }
+    .swatch div { height: 56px; }
+    .swatch p { margin: 0; padding: 6px 8px; color: var(--color-text-subtle); }
+    button.demo { background: var(--color-action-primary); color: var(--color-text-on-action); border: 0; border-radius: var(--radius-control); padding: var(--space-control-y) var(--space-control-x); font: inherit; cursor: pointer; }
+    button.demo:hover { background: var(--color-action-primary-hover); }
+    button.demo:active { background: var(--color-action-primary-pressed); }
+  </style>
+</head>
+<body data-brand="a">
+  <h1>Token preview</h1>
+  <label>Brand
+    <select id="brand"><option value="a">Brand A</option><option value="b">Brand B</option></select>
+  </label>
+  <div class="row" id="swatches"></div>
+  <p><button class="demo">Primary action</button></p>
+  <script>
+    const names = ['action-primary','action-primary-hover','action-primary-pressed','text-default','text-subtle','text-on-action','surface-default','border-default','status-danger'];
+    const box = document.getElementById('swatches');
+    for (const n of names) {
+      box.insertAdjacentHTML('beforeend', `<div class="swatch"><div style="background:var(--color-${n})"></div><p>color/${n.replace('-', '/')}</p></div>`);
+    }
+    document.getElementById('brand').addEventListener('change', (e) => { document.body.dataset.brand = e.target.value; });
+  </script>
+</body>
+</html>
