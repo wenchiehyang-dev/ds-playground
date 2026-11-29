@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect } from 'storybook/test';
 import { Tabs } from './Tabs';
 
 const meta = {
@@ -16,5 +17,13 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {};
+export const Default: Story = {
+  play: async ({ canvas, userEvent }) => {
+    // Keyboard: focus the first tab, arrow right opens the second.
+    await userEvent.click(canvas.getByRole('tab', { name: 'Profile' }));
+    await userEvent.keyboard('{ArrowRight}');
+    await expect(canvas.getByRole('tab', { name: 'Alerts' })).toHaveAttribute('aria-selected', 'true');
+    await expect(canvas.getByText('Price and news alerts.')).toBeVisible();
+  },
+};
 export const SecondTabOpen: Story = { args: { defaultValue: 'alerts' } };

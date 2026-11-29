@@ -1,0 +1,25 @@
+import { Meta, Typeset } from '@storybook/addon-docs/blocks';
+
+<Meta title="Foundations/Typography" />
+
+# Typography
+
+Shared by both brands. These tokens are hand-written in `tokens/hand/base.tokens.json`
+because Figma doesn't have typography variables yet.
+
+| Token | Value | Used for |
+|---|---|---|
+| `--font-size-12` | 12px | Badge |
+| `--font-size-14` | 14px | Labels, helper text, small buttons |
+| `--font-size-16` | 16px | Body, inputs, buttons |
+| `--font-size-20` | 20px | Card title |
+| `--font-size-24` | 24px | Page heading |
+| `--font-weight-regular / medium / semibold` | 400 / 500 / 600 | Body / controls / titles |
+| `--font-line-height-tight / normal` | 1.25 / 1.5 | Controls and titles / body text |
+
+<Typeset
+  fontFamily="var(--font-family-sans)"
+  fontSizes={['12px', '14px', '16px', '20px', '24px']}
+  fontWeight={500}
+  sampleText="Track up to 20 instruments"
+/>

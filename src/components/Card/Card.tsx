@@ -7,6 +7,10 @@ export type CardProps = Omit<HTMLAttributes<HTMLElement>, 'title'> & {
   footer?: ReactNode;
 };
 
+/**
+ * Groups related content on a surface. Optional `title` and `footer` (for actions).
+ * Grows to fill its container up to `--size-card-max-width`.
+ */
 export function Card({ title, footer, children, className, ...rest }: CardProps) {
   return (
     <section className={[styles.card, className].filter(Boolean).join(' ')} {...rest}>

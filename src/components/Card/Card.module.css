@@ -1,6 +1,9 @@
 .card {
   display: flex;
   flex-direction: column;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--size-card-max-width);
   gap: var(--space-12);
   padding: var(--space-24);
   font-family: var(--font-family-sans);

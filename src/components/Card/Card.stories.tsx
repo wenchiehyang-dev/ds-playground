@@ -25,3 +25,8 @@ export const WithFooter: Story = {
 export const WithBadgeInTitle: Story = {
   args: { title: <>Watchlist <Badge variant="brand">New</Badge></> },
 };
+/** In a wide container the card stops at `--size-card-max-width` (480px). */
+export const MaxWidth: Story = {
+  parameters: { layout: 'fullscreen' },
+  args: { children: 'This container is full width; the card stops at 480px so lines stay readable.' },
+};

@@ -16,7 +16,12 @@ export type TabsProps = {
   'aria-label'?: string;
 };
 
-// Radix handles the hard parts: arrow-key navigation, focus, and ARIA roles.
+/**
+ * Switches between views in the same context. Arrow keys move between tabs.
+ * Use for 2-5 short labels; more than that needs a different pattern.
+ *
+ * Built on Radix, which handles arrow-key navigation, focus and ARIA roles.
+ */
 export function Tabs({ items, defaultValue, 'aria-label': ariaLabel }: TabsProps) {
   return (
     <RadixTabs.Root className={styles.root} defaultValue={defaultValue ?? items[0]?.value}>

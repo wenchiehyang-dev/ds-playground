@@ -5,6 +5,9 @@ export type CheckboxProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> 
   label: string;
 };
 
+/**
+ * On/off choice with a clickable label. For one of several options, use radio buttons (not built yet).
+ */
 export function Checkbox({ label, id, className, ...rest }: CheckboxProps) {
   const autoId = useId();
   const inputId = id ?? autoId;

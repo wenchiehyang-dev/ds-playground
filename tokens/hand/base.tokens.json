@@ -4,30 +4,114 @@
     "family": {
       "sans": {
         "$type": "fontFamily",
-        "$value": ["system-ui", "Segoe UI", "Roboto", "sans-serif"]
+        "$value": [
+          "system-ui",
+          "Segoe UI",
+          "Roboto",
+          "sans-serif"
+        ]
       }
     },
     "size": {
-      "12": { "$type": "dimension", "$value": { "value": 12, "unit": "px" } },
-      "14": { "$type": "dimension", "$value": { "value": 14, "unit": "px" } },
-      "16": { "$type": "dimension", "$value": { "value": 16, "unit": "px" } },
-      "20": { "$type": "dimension", "$value": { "value": 20, "unit": "px" } },
-      "24": { "$type": "dimension", "$value": { "value": 24, "unit": "px" } }
+      "12": {
+        "$type": "dimension",
+        "$value": {
+          "value": 12,
+          "unit": "px"
+        }
+      },
+      "14": {
+        "$type": "dimension",
+        "$value": {
+          "value": 14,
+          "unit": "px"
+        }
+      },
+      "16": {
+        "$type": "dimension",
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        }
+      },
+      "20": {
+        "$type": "dimension",
+        "$value": {
+          "value": 20,
+          "unit": "px"
+        }
+      },
+      "24": {
+        "$type": "dimension",
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        }
+      }
     },
     "weight": {
-      "regular": { "$type": "fontWeight", "$value": 400 },
-      "medium": { "$type": "fontWeight", "$value": 500 },
-      "semibold": { "$type": "fontWeight", "$value": 600 }
+      "regular": {
+        "$type": "fontWeight",
+        "$value": 400
+      },
+      "medium": {
+        "$type": "fontWeight",
+        "$value": 500
+      },
+      "semibold": {
+        "$type": "fontWeight",
+        "$value": 600
+      }
     },
     "line-height": {
-      "tight": { "$type": "number", "$value": 1.25 },
-      "normal": { "$type": "number", "$value": 1.5 }
+      "tight": {
+        "$type": "number",
+        "$value": 1.25
+      },
+      "normal": {
+        "$type": "number",
+        "$value": 1.5
+      }
     }
   },
   "border": {
     "width": {
-      "default": { "$type": "dimension", "$value": { "value": 1, "unit": "px" } },
-      "focus": { "$type": "dimension", "$value": { "value": 2, "unit": "px" } }
+      "default": {
+        "$type": "dimension",
+        "$value": {
+          "value": 1,
+          "unit": "px"
+        }
+      },
+      "focus": {
+        "$type": "dimension",
+        "$value": {
+          "value": 2,
+          "unit": "px"
+        }
+      }
+    }
+  },
+  "size": {
+    "field": {
+      "max-width": {
+        "$type": "dimension",
+        "$value": {
+          "value": 400,
+          "unit": "px"
+        },
+        "$description": "Max width of a text field. Long enough for an email address, short enough to scan."
+      }
+    },
+    "card": {
+      "max-width": {
+        "$type": "dimension",
+        "$value": {
+          "value": 480,
+          "unit": "px"
+        },
+        "$description": "Max width of a card, so text lines stay readable (~60-70 characters)."
+      }
     }
   }
 }

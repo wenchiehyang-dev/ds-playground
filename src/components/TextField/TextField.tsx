@@ -9,6 +9,10 @@ export type TextFieldProps = InputHTMLAttributes<HTMLInputElement> & {
   error?: string;
 };
 
+/**
+ * Single-line text input with a visible label. Always pass `label`; use `error` for validation messages.
+ * Grows to fill its container up to `--size-field-max-width`.
+ */
 export function TextField({ label, helperText, error, id, className, ...rest }: TextFieldProps) {
   const autoId = useId();
   const inputId = id ?? autoId;

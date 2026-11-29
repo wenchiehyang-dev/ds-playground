@@ -2,6 +2,9 @@ import type { Preview } from '@storybook/react-vite';
 import '../src/tokens/index.css';
 
 const preview: Preview = {
+  // Every component gets an auto-generated Docs page (props table + all stories).
+  tags: ['autodocs'],
+
   // Brand switcher in the toolbar. Every story renders inside [data-brand="a|b"],
   // so the semantic tokens resolve to that brand.
   globalTypes: {
@@ -27,7 +30,6 @@ const preview: Preview = {
           fontFamily: 'var(--font-family-sans)',
           color: 'var(--color-text-default)',
           background: 'var(--color-surface-default)',
-          padding: 'var(--space-16)',
         }}
       >
         <Story />
@@ -35,8 +37,13 @@ const preview: Preview = {
     ),
   ],
   parameters: {
+    layout: 'padded',
     controls: { matchers: { color: /(background|color)$/i, date: /Date$/i } },
+    // Accessibility violations fail the story's test, not just show a warning.
     a11y: { test: 'error' },
+    options: {
+      storySort: { order: ['Introduction', 'Foundations', ['Colors', 'Typography', 'Spacing and sizes'], 'Components', 'Overview'] },
+    },
   },
 };
 
