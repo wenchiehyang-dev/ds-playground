@@ -37,3 +37,9 @@ See `CLAUDE.md`. In short: only design system components and tokens; screens go 
 `src/prototypes/<ScreenName>/` and are registered in `src/prototypes/index.ts`; no Storybook
 stories for prototypes. For the January comparison, the "no rules" run is done with `CLAUDE.md`
 renamed and the MCP server turned off.
+
+## Case study log
+
+Every prototype version, its prompt, screenshots and what the AI got wrong:
+`docs/case-study/README.md`. Each version has a git tag (`proto-01-…`, `proto-02-…`), so old
+versions can always be opened again.
