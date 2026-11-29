@@ -67,11 +67,13 @@ const meta = {
 export default meta;
 
 export const SideBySide: StoryObj = {
-  render: () => (
+  // Each column sets its own data-brand, so it also needs data-theme: dark tokens only apply
+  // when both attributes sit on the same element.
+  render: (_, { globals }) => (
     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--space-32)' }}>
       {(['a', 'b'] as const).map((brand) => (
-        <div key={brand} data-brand={brand} style={{ padding: 'var(--space-24)', background: 'var(--color-surface-default)' }}>
-          <h2 style={{ marginTop: 0 }}>Brand {brand.toUpperCase()}</h2>
+        <div key={brand} data-brand={brand} data-theme={globals.theme} style={{ padding: 'var(--space-24)', background: 'var(--color-surface-default)' }}>
+          <h2 style={{ marginTop: 0, color: 'var(--color-text-default)' }}>Brand {brand.toUpperCase()}</h2>
           <AllComponents />
         </div>
       ))}
