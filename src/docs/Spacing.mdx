@@ -1,0 +1,36 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Foundations/Spacing and sizes" />
+
+# Spacing and sizes
+
+export const Bar = ({ token }) => (
+  <div style={{ display: 'flex', alignItems: 'center', gap: 16, margin: '8px 0' }}>
+    <code style={{ width: 200 }}>{token}</code>
+    <div style={{ width: `var(${token})`, height: 16, background: 'var(--color-blue-300)' }} />
+  </div>
+);
+
+## Space
+
+<Bar token="--space-4" />
+<Bar token="--space-8" />
+<Bar token="--space-12" />
+<Bar token="--space-16" />
+<Bar token="--space-24" />
+<Bar token="--space-32" />
+
+Semantic: `--space-control-x` (16) and `--space-control-y` (8) are the padding inside buttons, inputs and tabs.
+
+## Radius
+
+`--radius-control` is 8px in Brand A and 4px in Brand B. Primitives: `--radius-0`, `-4`, `-8`, `-9999` (pill).
+
+## Max widths
+
+| Token | Value | Why |
+|---|---|---|
+| `--size-field-max-width` | 400px | Long enough for an email address, short enough to scan |
+| `--size-card-max-width` | 480px | Keeps text lines at a readable length |
+
+TextField and Card fill their container up to these widths.

@@ -1,0 +1,27 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Introduction" />
+
+# DS Playground
+
+A made-up design system with **two brands** (A and B), built from Figma variables to React components.
+Switch brands with the paintbrush in the toolbar.
+
+## How it fits together
+
+1. **Figma variables** are exported as DTCG JSON into `tokens/figma/`.
+2. `npm run tokens` restores the alias links, adds units and builds CSS custom properties into `src/tokens/`.
+3. **Components** in `src/components/` use only those CSS variables, so one attribute (`data-brand="a"` or `"b"`) re-themes everything.
+
+## Rules for using the components
+
+- Import from `src/components` only. Don't copy component markup.
+- Style with tokens (`var(--color-…)`, `var(--space-…)`). Never hex, rgb or px values.
+- One primary Button per view.
+- If no component fits, say what is missing instead of inventing one.
+
+## Sections
+
+- **Foundations**: colors, typography, spacing and sizes for both brands.
+- **Components**: one page per component, with props, usage notes and every variant.
+- **Overview**: all components in both brands side by side, for design QA.

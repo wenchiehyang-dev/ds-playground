@@ -1,0 +1,32 @@
+.wrapper {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  font-family: var(--font-family-sans);
+}
+
+/* Native checkbox: accessible by default, brand color via accent-color. */
+.input {
+  width: var(--space-16);
+  height: var(--space-16);
+  margin: 0;
+  accent-color: var(--color-action-primary);
+  cursor: pointer;
+}
+
+.input:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-action-primary);
+  outline-offset: var(--border-width-focus);
+}
+
+.input:disabled,
+.input:disabled + .label {
+  cursor: not-allowed;
+  opacity: 0.5; /* gap: no disabled tokens in Figma yet */
+}
+
+.label {
+  font-size: var(--font-size-16);
+  color: var(--color-text-default);
+  cursor: pointer;
+}

@@ -23,3 +23,5 @@ dist-ssr
 *.sln
 *.sw?
 tokens/normalized/
+*storybook.log
+storybook-static

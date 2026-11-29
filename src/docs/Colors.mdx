@@ -1,0 +1,36 @@
+import { Meta, ColorPalette, ColorItem } from '@storybook/addon-docs/blocks';
+
+<Meta title="Foundations/Colors" />
+
+# Colors
+
+Semantic color tokens, side by side for both brands. Components only use these, never the raw palette.
+Descriptions come from the Figma variables.
+
+export const semantic = [
+  ['action/primary', 'action-primary', 'Background of the main call-to-action. Max one per view.'],
+  ['action/primary-hover', 'action-primary-hover', 'Hover state of action/primary.'],
+  ['action/primary-pressed', 'action-primary-pressed', 'Pressed state of action/primary.'],
+  ['text/default', 'text-default', 'Body and heading text on light surfaces.'],
+  ['text/subtle', 'text-subtle', 'Helper text and metadata. Not for disabled text.'],
+  ['text/on-action', 'text-on-action', 'Text and icons on action backgrounds.'],
+  ['surface/default', 'surface-default', 'Default page and card background.'],
+  ['border/default', 'border-default', 'Borders for inputs, cards and dividers.'],
+  ['status/danger', 'status-danger', 'Errors and destructive actions only.'],
+];
+
+{['a', 'b'].map((brand) => (
+  <div key={brand} data-brand={brand}>
+    <h2>Brand {brand.toUpperCase()}</h2>
+    <ColorPalette>
+      {semantic.map(([name, varName, description]) => (
+        <ColorItem
+          key={name}
+          title={`color/${name}`}
+          subtitle={description}
+          colors={{ [`--color-${varName}`]: `var(--color-${varName})` }}
+        />
+      ))}
+    </ColorPalette>
+  </div>
+))}
