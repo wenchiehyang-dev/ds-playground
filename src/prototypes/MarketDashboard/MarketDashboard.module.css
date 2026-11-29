@@ -97,6 +97,7 @@
 /* A cell spans N columns; its card stretches so every widget in a row has equal height. */
 .cell {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   scroll-margin-top: var(--space-16);
 }
 .span3 { grid-column: span 3; }

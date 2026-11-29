@@ -80,7 +80,7 @@
   --color-border-subtle: var(--color-neutral-200); /** Dividers inside a card, table rows. */
   --color-text-danger: var(--color-red-600); /** Error text (field errors, messages). status/danger stays for backgrounds and borders. */
   --color-change-up: var(--color-green-700); /** Price change values only (up), always with ▲ or +. */
-  --color-change-down: var(--color-red-600); /** Price change values only (down), always with ▼ or −. */
+  --color-change-down: var(--color-red-700); /** Price change values only (down), always with ▼ or −. */
   --color-dataviz-grid: var(--color-neutral-200); /** Chart gridlines. */
   --color-dataviz-muted: var(--color-neutral-400); /** Secondary chart series. */
 }

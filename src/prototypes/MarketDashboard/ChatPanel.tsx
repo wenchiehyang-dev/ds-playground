@@ -73,8 +73,8 @@ export function ChatPanel({ state, answer, onRetry }: ChatPanelProps) {
         {({ suggestions }) => (
           <div className={styles.chatBody}>
             {/* Scrolls; the list is pushed to the bottom so messages stack up from the input. */}
-            <div ref={scroller} className={styles.chatScroll}>
-              <ol className={styles.messages} role="log" aria-label="Conversation">
+            <div ref={scroller} className={styles.chatScroll} role="log" aria-label="Conversation">
+              <ol className={styles.messages}>
                 {messages.map((message) =>
                   message.role === 'user' ? (
                     <li key={message.id} className={styles.messageUser}>

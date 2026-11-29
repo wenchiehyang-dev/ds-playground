@@ -3,6 +3,7 @@
   flex-direction: column;
   box-sizing: border-box;
   width: 100%;
+  min-width: 0; /* never wider than its grid/flex track; wide content (tables) scrolls inside */
   max-width: var(--size-card-max-width);
   gap: var(--space-12);
   padding: var(--space-24);

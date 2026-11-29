@@ -219,7 +219,7 @@ export function kpiChange(kpi: Kpi): { value: string; direction: 'up' | 'down' |
   const pct = Number(Math.abs(kpi.changePct).toFixed(2));
   const sign = pct === 0 ? '' : kpi.changePct > 0 ? '+' : '\u2212';
   return {
-    value: `${Math.abs(kpi.change).toFixed(4)} (${sign}${pct.toFixed(2)}%)`,
+    value: `${Math.abs(kpi.change).toFixed(rateDecimals(kpi.rate))} (${sign}${pct.toFixed(2)}%)`,
     direction: trendTone(kpi.changePct),
   };
 }
@@ -328,12 +328,16 @@ export function widget<T>(state: MarketState, pick: (model: DashboardModel) => T
 // ---------------------------------------------------------------------------
 // Formatting: 4 decimals for rates, 2 for % and amounts.
 
-const rateFormat = new Intl.NumberFormat('en-US', { minimumFractionDigits: 4, maximumFractionDigits: 4 });
+// The ECB publishes most rates with 4 decimals but JPY (and anything >= 100) with 2.
+// Padding 174.81 to 174.8100 shows precision the data doesn't have.
+export const rateDecimals = (n: number) => (Math.abs(n) >= 100 ? 2 : 4);
+const rateFormats = { 2: new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }),
+  4: new Intl.NumberFormat('en-US', { minimumFractionDigits: 4, maximumFractionDigits: 4 }) };
 const amountFormat = new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const dateFormat = new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });
 const longDateFormat = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 
-export const formatRate = (n: number) => rateFormat.format(n);
+export const formatRate = (n: number) => rateFormats[rateDecimals(n)].format(n);
 export const formatAmount = (n: number) => amountFormat.format(n);
 export const formatDate = (iso: string) => dateFormat.format(new Date(`${iso}T00:00:00Z`));
 export const formatLongDate = (iso: string) => longDateFormat.format(new Date(`${iso}T00:00:00Z`));

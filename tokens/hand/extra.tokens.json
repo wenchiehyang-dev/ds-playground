@@ -83,7 +83,7 @@
       },
       "down": {
         "$type": "color",
-        "$value": "{color.red.600}",
+        "$value": "{color.red.700}",
         "$description": "Price change values only (down), always with ▼ or −."
       }
     },
