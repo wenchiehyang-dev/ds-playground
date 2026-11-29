@@ -15,6 +15,7 @@
     "moduleDetection": "force",
     "noEmit": true,
     "jsx": "react-jsx",
+    "paths": { "ds-playground": ["./src/components/index.ts"] },
 
     /* Linting */
     "noUnusedLocals": true,

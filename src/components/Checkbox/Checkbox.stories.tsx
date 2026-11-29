@@ -35,9 +35,9 @@ type Story = StoryObj<typeof meta>;
 /** Use the controls for checked and disabled. */
 export const Default: Story = {};
 
-// Interaction test: hidden from the sidebar and docs, kept for the test runner.
+// Interaction test: hidden from the sidebar, docs and the MCP manifest; kept for the test runner.
 export const LabelClickTest: Story = {
-  tags: ['!dev', '!autodocs', 'test'],
+  tags: ['!dev', '!autodocs', '!manifest'],
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByText('Email me about price alerts'));
     await expect(canvas.getByRole('checkbox')).toBeChecked();

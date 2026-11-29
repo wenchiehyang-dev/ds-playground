@@ -1,0 +1,12 @@
+/* Layout only. Tokens only: no hex, rgb or px. */
+.page {
+  display: flex;
+  justify-content: center;
+  padding: var(--space-32) var(--space-16);
+}
+
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}

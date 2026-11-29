@@ -35,7 +35,7 @@ function AllComponents() {
 
 const meta = {
   title: 'Overview/Both brands',
-  tags: ['!autodocs'],
+  tags: ['!autodocs', '!manifest'],
   parameters: { layout: 'fullscreen' },
 } satisfies Meta;
 export default meta;

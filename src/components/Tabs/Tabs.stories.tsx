@@ -27,9 +27,9 @@ type Story = StoryObj<typeof meta>;
 /** Use the controls to change which tab is open or edit the tab labels. */
 export const Default: Story = {};
 
-// Interaction test: hidden from the sidebar and docs, kept for the test runner.
+// Interaction test: hidden from the sidebar, docs and the MCP manifest; kept for the test runner.
 export const KeyboardTest: Story = {
-  tags: ['!dev', '!autodocs', 'test'],
+  tags: ['!dev', '!autodocs', '!manifest'],
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole('tab', { name: 'Profile' }));
     await userEvent.keyboard('{ArrowRight}');
