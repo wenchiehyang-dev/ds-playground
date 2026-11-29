@@ -1,122 +1,173 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { Component, useEffect, useSyncExternalStore, type ReactNode } from 'react';
+import { Card, Select } from 'ds-playground';
+import { prototypes, type Prototype } from './prototypes';
+import './App.css';
 
-function App() {
-  const [count, setCount] = useState(0)
+// Prototype viewer: a top bar (prototype, variant, brand) and the selected screen.
+// Routes live in the hash so they work with the plain Vite dev server:
+//   #/                         index of all prototypes
+//   #/<slug>[/<variant>]       a prototype, optionally one of its variants
+//   ...?brand=b                Brand B (default: Brand A)
 
-  return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>DS Playground</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+type Brand = 'a' | 'b';
+type Route = { slug: string; variant: string; brand: Brand };
 
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+function parseHash(hash: string): Route {
+  const [path, query = ''] = hash.replace(/^#\/?/, '').split('?');
+  const [slug = '', variant = ''] = path.split('/').filter(Boolean);
+  const brand = new URLSearchParams(query).get('brand') === 'b' ? 'b' : 'a';
+  return { slug, variant, brand };
 }
 
-export default App
+function toHash({ slug, variant, brand }: Route): string {
+  const path = '#/' + [slug, variant].filter(Boolean).join('/');
+  return brand === 'b' ? `${path}?brand=b` : path;
+}
+
+function subscribe(onChange: () => void) {
+  window.addEventListener('hashchange', onChange);
+  return () => window.removeEventListener('hashchange', onChange);
+}
+
+function useRoute(): [Route, (route: Route) => void] {
+  const hash = useSyncExternalStore(subscribe, () => window.location.hash);
+  const navigate = (route: Route) => {
+    window.location.hash = toHash(route);
+  };
+  return [parseHash(hash), navigate];
+}
+
+export default function App() {
+  const [route, navigate] = useRoute();
+  const prototype = prototypes.find((p) => p.slug === route.slug);
+  const variant = prototype?.variants?.find((v) => v.slug === route.variant);
+  const Screen = variant?.component ?? prototype?.component;
+
+  useEffect(() => {
+    document.documentElement.dataset.brand = route.brand;
+  }, [route.brand]);
+
+  useEffect(() => {
+    const parts = [variant?.name, prototype?.name ?? (route.slug ? 'Not found' : 'Prototypes'), 'DS Playground'];
+    document.title = parts.filter(Boolean).join(' · ');
+  }, [prototype, variant, route.slug]);
+
+  return (
+    <div className="viewer">
+      <header className="viewer-bar">
+        <a className="viewer-home" href={toHash({ ...route, slug: '', variant: '' })}>
+          DS Playground
+        </a>
+        <div className="viewer-controls">
+          <div className="viewer-control">
+            <Select
+              label="Prototype"
+              value={prototype?.slug ?? ''}
+              onChange={(e) => navigate({ ...route, slug: e.target.value, variant: '' })}
+              options={[
+                { value: '', label: 'All prototypes' },
+                ...prototypes.map((p) => ({ value: p.slug, label: p.name })),
+              ]}
+            />
+          </div>
+          {prototype?.variants && (
+            <div className="viewer-control">
+              <Select
+                label="State"
+                value={variant?.slug ?? ''}
+                onChange={(e) => navigate({ ...route, variant: e.target.value })}
+                options={[
+                  { value: '', label: 'Default' },
+                  ...prototype.variants.map((v) => ({ value: v.slug, label: v.name })),
+                ]}
+              />
+            </div>
+          )}
+          <div className="viewer-control-narrow">
+            <Select
+              label="Brand"
+              value={route.brand}
+              onChange={(e) => navigate({ ...route, brand: e.target.value as Brand })}
+              options={[
+                { value: 'a', label: 'Brand A' },
+                { value: 'b', label: 'Brand B' },
+              ]}
+            />
+          </div>
+        </div>
+      </header>
+
+      <div className="viewer-stage">
+        {!route.slug ? (
+          <PrototypeIndex brand={route.brand} />
+        ) : Screen ? (
+          <ErrorBoundary key={toHash(route)}>
+            <Screen />
+          </ErrorBoundary>
+        ) : (
+          <Message title="Prototype not found">
+            No prototype is registered as “{route.slug}
+            {route.variant && `/${route.variant}`}”.{' '}
+            <a href={toHash({ ...route, slug: '', variant: '' })}>See all prototypes</a>.
+          </Message>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function PrototypeIndex({ brand }: { brand: Brand }) {
+  return (
+    <main className="viewer-index">
+      <h1 className="viewer-heading">Prototypes</h1>
+      <ul className="viewer-list">
+        {prototypes.map((p: Prototype) => (
+          <li key={p.slug}>
+            <Card title={<a href={toHash({ slug: p.slug, variant: '', brand })}>{p.name}</a>}>
+              <p className="viewer-description">{p.description}</p>
+              {p.variants && (
+                <p className="viewer-variants">
+                  States:{' '}
+                  {p.variants.map((v, i) => (
+                    <span key={v.slug}>
+                      {i > 0 && ', '}
+                      <a href={toHash({ slug: p.slug, variant: v.slug, brand })}>{v.name}</a>
+                    </span>
+                  ))}
+                </p>
+              )}
+            </Card>
+          </li>
+        ))}
+      </ul>
+    </main>
+  );
+}
+
+function Message({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <main className="viewer-message">
+      <Card title={title}>{children}</Card>
+    </main>
+  );
+}
+
+/** Keeps the viewer usable when one prototype throws while rendering. */
+class ErrorBoundary extends Component<{ children: ReactNode }, { error: Error | null }> {
+  state: { error: Error | null } = { error: null };
+
+  static getDerivedStateFromError(error: Error) {
+    return { error };
+  }
+
+  render() {
+    if (this.state.error) {
+      return (
+        <Message title="This prototype crashed">
+          <code>{this.state.error.message}</code> See the browser console for details.
+        </Message>
+      );
+    }
+    return this.props.children;
+  }
+}

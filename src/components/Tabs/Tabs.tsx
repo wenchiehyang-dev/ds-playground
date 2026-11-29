@@ -15,17 +15,20 @@ export type TabsProps = {
   defaultValue?: string;
   /** Screen-reader name for the tab list, e.g. "Account settings". */
   'aria-label'?: string;
+  /** sm = dense layouts, e.g. a chart range switch in a dashboard widget. */
+  size?: 'sm' | 'md';
 };
 
 /**
  * Switches between views in the same context. Arrow keys move between tabs.
  * Use for 2-5 short labels; more than that needs a different pattern.
+ * Use `size="sm"` inside dense widgets.
  *
  * Built on Radix, which handles arrow-key navigation, focus and ARIA roles.
  */
-export function Tabs({ items, defaultValue, 'aria-label': ariaLabel }: TabsProps) {
+export function Tabs({ items, defaultValue, size = 'md', 'aria-label': ariaLabel }: TabsProps) {
   return (
-    <RadixTabs.Root className={styles.root} defaultValue={defaultValue ?? items[0]?.value}>
+    <RadixTabs.Root className={[styles.root, size === 'sm' ? styles.sm : ''].join(' ')} defaultValue={defaultValue ?? items[0]?.value}>
       <RadixTabs.List className={styles.list} aria-label={ariaLabel}>
         {items.map((item) => (
           <RadixTabs.Trigger key={item.value} value={item.value} className={styles.trigger}>

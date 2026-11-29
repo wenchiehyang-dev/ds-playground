@@ -1,10 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Badge, Button, Card, Checkbox, Delta, Select, Table, Tabs, TextField } from './index';
+import { Badge, Button, Card, Checkbox, Delta, Heading, Select, Table, Tabs, TextField } from './index';
 
 // All components, Brand A and Brand B side by side, for design QA.
 function AllComponents() {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-24)' }}>
+      <Heading>Page title</Heading>
       <div style={{ display: 'flex', gap: 'var(--space-8)', flexWrap: 'wrap' }}>
         <Button>Primary</Button>
         <Button variant="secondary">Secondary</Button>
@@ -42,6 +43,15 @@ function AllComponents() {
           { key: 'change', header: '1D', align: 'end', render: (r) => <Delta value={r.change} /> },
         ]}
       />
+      <Tabs
+        size="sm"
+        aria-label="Range"
+        items={[
+          { value: '30', label: '30 days', content: 'Small tabs.' },
+          { value: '90', label: '90 days', content: '90 days.' },
+        ]}
+      />
+      <Card title="Compact card" density="compact">Dashboard widget density.</Card>
       <Card title="Watchlist" footer={<Button size="sm">Add instrument</Button>}>
         Track up to 20 instruments.
       </Card>

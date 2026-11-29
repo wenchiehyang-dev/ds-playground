@@ -15,6 +15,19 @@
 
 .fullWidth { max-width: none; }
 
+.compact {
+  gap: var(--space-8);
+  padding: var(--space-12) var(--space-16);
+}
+
+.compact .title {
+  font-size: var(--font-size-16);
+}
+
+.compact .body {
+  font-size: var(--font-size-14);
+}
+
 .title {
   margin: 0;
   font-size: var(--font-size-20);

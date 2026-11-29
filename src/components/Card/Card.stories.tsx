@@ -5,11 +5,12 @@ import { Button } from '../Button/Button';
 const meta = {
   title: 'Components/Card',
   component: Card,
-  args: { title: 'Watchlist', children: 'Track up to 20 instruments and get alerts when prices move.', fullWidth: false },
+  args: { title: 'Watchlist', children: 'Track up to 20 instruments and get alerts when prices move.', fullWidth: false, density: 'default' },
   argTypes: {
     title: { control: 'text' },
     children: { control: 'text', description: 'Card content.' },
     footer: { control: false },
+    density: { control: 'inline-radio', options: ['default', 'compact'], description: 'compact: dashboards and dense screens.' },
     fullWidth: { control: 'boolean', description: 'Fill the container instead of stopping at 480px.' },
   },
 } satisfies Meta<typeof Card>;
@@ -19,6 +20,7 @@ type Story = StoryObj<typeof meta>;
 /**
  * Use the controls for title and content.
  * The card fills its container up to `--size-card-max-width` (480px). Turn on `fullWidth` to drop the limit.
+ * Switch `density` to compact for dashboards: 12/16 padding, 16px title, 14px body.
  */
 export const Default: Story = {};
 

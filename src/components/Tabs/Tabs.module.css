@@ -38,6 +38,15 @@
   padding: var(--space-16) 0;
 }
 
+.sm .trigger {
+  font-size: var(--font-size-14);
+  padding: var(--space-4) var(--space-12);
+}
+
+.sm .content {
+  padding: var(--space-12) 0 0;
+}
+
 .content:focus-visible {
   outline: var(--border-width-focus) solid var(--color-action-primary);
 }

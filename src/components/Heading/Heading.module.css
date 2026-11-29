@@ -1,0 +1,10 @@
+.heading {
+  margin: 0;
+  font-family: var(--font-family-sans);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--font-line-height-tight);
+  color: var(--color-text-default);
+}
+
+.level1 { font-size: var(--font-size-24); }
+.level2 { font-size: var(--font-size-20); }

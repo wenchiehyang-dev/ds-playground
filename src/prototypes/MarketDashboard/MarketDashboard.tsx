@@ -1,7 +1,10 @@
+import { Heading } from 'ds-playground';
 import { answerQuestion, formatLongDate, useMarketData, widget, type MarketState } from './data';
 import { ChatPanel } from './ChatPanel';
-import { Converter, KpiTiles, RateChart, RatesTable, Sparklines } from './widgets';
+import { Cell, Converter, KpiTiles, RateChart, RatesTable, Sparklines } from './widgets';
 import styles from './MarketDashboard.module.css';
+
+// The job: "How is the euro moving today?" The hero number (EUR/USD today) sits top-left.
 
 /** Live screen: the only place that fetches. Everything below gets props. */
 export function MarketDashboard() {
@@ -19,24 +22,28 @@ export function MarketDashboardView({ state, onRetry }: ViewProps) {
     <div className={styles.page}>
       <main className={styles.main}>
         <header className={styles.header}>
-          <h1 className={styles.heading}>Market data</h1>
-          <p className={styles.subtle}>
-            ECB euro reference rates via Frankfurter
-            {model && ` · as of ${formatLongDate(model.asOf)}, 1-day changes vs. ${formatLongDate(model.previous)}`}
+          <Heading>Euro today</Heading>
+          <p className={styles.secondary}>
+            ECB reference rates via Frankfurter
+            {model && ` · ${formatLongDate(model.asOf)}, changes vs. ${formatLongDate(model.previous)}`}
           </p>
         </header>
 
         <KpiTiles state={widget(state, (m) => m.kpis)} previous={model?.previous} onRetry={onRetry} />
 
-        <div className={styles.row}>
+        <Cell span={6}>
           <RateChart state={widget(state, (m) => m.chart)} onRetry={onRetry} />
+        </Cell>
+        <Cell span={3}>
           <Converter state={widget(state, (m) => m.converter)} onRetry={onRetry} />
-        </div>
+        </Cell>
 
-        <div className={styles.row}>
+        <Cell span={6}>
           <RatesTable state={widget(state, (m) => m.rows)} onRetry={onRetry} />
+        </Cell>
+        <Cell span={3}>
           <Sparklines state={widget(state, (m) => m.sparklines)} onRetry={onRetry} />
-        </div>
+        </Cell>
       </main>
 
       <aside className={styles.aside} aria-label="Market assistant">

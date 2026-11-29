@@ -103,3 +103,9 @@ Figma 匯出時把 semantic 的 alias detach 成實際顏色，原本的連結�
 - `'$value' in item` tells a token from a group. I use `$value` (DTCG rule), not `com.figma.variableId`, because hand-written Brand B won't have Figma extensions.
 - A function's parameter is an empty box, filled each time the function is called (like a component instance's props).
 - `walk(group)` calls itself on every group, so it reaches tokens at any depth. Tracing it step by step in a table helped.
+
+
+## 28 Nov 2026 – AI prototype
+- Need to investigate Figma code connect, otherwise AI generated component library drift aport from Figma one very fast
+- Learn what is API and how it works
+- How AI prototyping works with a 3 party component library, like charting. 

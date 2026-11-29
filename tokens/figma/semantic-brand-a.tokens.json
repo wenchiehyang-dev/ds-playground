@@ -190,6 +190,31 @@
             "targetVariableSetName": "Primitives"
           }
         }
+      },
+      "subtle": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9607843137254902,
+            0.9607843137254902,
+            0.9607843137254902
+          ],
+          "alpha": 1,
+          "hex": "#F5F5F5"
+        },
+        "$description": "Page background behind widgets, so cards on surface/default read as groups.",
+        "$extensions": {
+          "com.figma.scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL",
+            "STROKE"
+          ],
+          "com.figma.aliasData": {
+            "targetVariableName": "color/neutral/100",
+            "targetVariableSetName": "Primitives"
+          }
+        }
       }
     },
     "border": {
@@ -272,6 +297,58 @@
           ],
           "com.figma.aliasData": {
             "targetVariableName": "color/green/700",
+            "targetVariableSetName": "Primitives"
+          }
+        }
+      }
+    },
+    "chart": {
+      "neutral": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.6392156862745098,
+            0.6392156862745098,
+            0.6392156862745098
+          ],
+          "alpha": 1,
+          "hex": "#A3A3A3"
+        },
+        "$description": "Chart context: secondary lines and sparklines. Gridlines use border/default.",
+        "$extensions": {
+          "com.figma.scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL",
+            "STROKE"
+          ],
+          "com.figma.aliasData": {
+            "targetVariableName": "color/neutral/400",
+            "targetVariableSetName": "Primitives"
+          }
+        }
+      },
+      "accent": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.09019607843137255,
+            0.09019607843137255,
+            0.09019607843137255
+          ],
+          "alpha": 1,
+          "hex": "#171717"
+        },
+        "$description": "The one highlighted chart series and its hover marker. Not a brand color.",
+        "$extensions": {
+          "com.figma.scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL",
+            "STROKE"
+          ],
+          "com.figma.aliasData": {
+            "targetVariableName": "color/neutral/900",
             "targetVariableSetName": "Primitives"
           }
         }

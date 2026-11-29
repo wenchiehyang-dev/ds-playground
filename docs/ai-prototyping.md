@@ -1,6 +1,8 @@
 # Prototyping with AI
 
 Describe a screen in words; Claude Code builds it from the design system components.
+Prototypes open in the prototype viewer (the Vite app). Storybook documents the design system
+and gives Claude its component docs.
 
 ## One-time setup
 
@@ -9,20 +11,26 @@ Describe a screen in words; Claude Code builds it from the design system compone
 
 ## Every time
 
-1. Terminal tab 1: `npm run storybook` (keep it running; it also serves the MCP server)
-2. Terminal tab 2: `claude` in the repo folder. The first time, approve the `storybook` MCP server
+1. Terminal tab 1: `npm run storybook` (keep it running; it serves the component docs to Claude
+   through the MCP server)
+2. Terminal tab 2: `npm run dev` (keep it running; the prototype viewer on http://localhost:5173)
+3. Terminal tab 3: `claude` in the repo folder. The first time, approve the `storybook` MCP server
    from `.mcp.json`. Check with `/mcp` that it shows as connected.
-3. Describe the screen. Say what's on it and why, not how to code it. Example:
+4. Describe the screen. Say what's on it and why, not how to code it. Example:
 
    > Build a notification settings screen for a finance app. One card "Price alerts" with
    > checkboxes for email, push and weekly digest, and a text field "Alert threshold (%)"
    > with helper text. Tabs at the top: "Alerts" and "Account". Save and Cancel buttons.
 
-4. Open the preview link it gives you, or Storybook → Prototypes. Switch brands in the toolbar.
-5. Review it as a designer: wrong component? invented prop? raw values? missing component it
+5. Open the localhost:5173 link it gives you, or pick the prototype in the viewer's top bar
+   (http://localhost:5173 lists them all). Switch brands with the Brand picker in the top bar.
+   If the screen has states (loading, error, empty), the State picker shows them.
+6. Review it as a designer: wrong component? invented prop? raw values? missing component it
    should have flagged? Note it in LEARNINGS.md. That list becomes the comparison table.
 
 ## Rules the AI follows
 
-See `CLAUDE.md`. For the January comparison, the "no rules" run is done with `CLAUDE.md`
+See `CLAUDE.md`. In short: only design system components and tokens; screens go in
+`src/prototypes/<ScreenName>/` and are registered in `src/prototypes/index.ts`; no Storybook
+stories for prototypes. For the January comparison, the "no rules" run is done with `CLAUDE.md`
 renamed and the MCP server turned off.

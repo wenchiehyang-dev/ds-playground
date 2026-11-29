@@ -33,6 +33,7 @@ export function ChatPanel({ state, answer, onRetry }: ChatPanelProps) {
   return (
     <Card
       fullWidth
+      density="compact"
       title={
         <span className={styles.chatTitle}>
           Market assistant <Badge>Demo</Badge>

@@ -8,17 +8,20 @@ export type CardProps = Omit<HTMLAttributes<HTMLElement>, 'title'> & {
   footer?: ReactNode;
   /** Drop the max width and fill the container. For dashboards and data-dense layouts (charts, tables). */
   fullWidth?: boolean;
+  /** compact = dense layouts like dashboards: less padding, 16px title. */
+  density?: 'default' | 'compact';
 };
 
 /**
  * Groups related content on a surface. Optional `title` and `footer` (for actions).
  * Grows to fill its container up to `--size-card-max-width`; pass `fullWidth` to drop that limit.
+ * Use `density="compact"` in dashboards and other dense screens.
  * When the card is taller than its content (e.g. stretched in a grid), the footer stays at the bottom.
  */
-export function Card({ title, footer, fullWidth = false, children, className, ...rest }: CardProps) {
+export function Card({ title, footer, fullWidth = false, density = 'default', children, className, ...rest }: CardProps) {
   return (
     <section
-      className={[styles.card, fullWidth ? styles.fullWidth : '', className].filter(Boolean).join(' ')}
+      className={[styles.card, fullWidth ? styles.fullWidth : '', density === 'compact' ? styles.compact : '', className].filter(Boolean).join(' ')}
       {...rest}
     >
       {title && <h3 className={styles.title}>{title}</h3>}
