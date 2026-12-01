@@ -1,0 +1,74 @@
+- generic [ref=e3]:
+  - banner [ref=e4]:
+    - link "DS Playground" [ref=e5] [cursor=pointer]:
+      - /url: "#/?brand=b"
+    - generic [ref=e6]:
+      - generic [ref=e7]:
+        - generic [ref=e8]: Prototype
+        - combobox "Prototype" [ref=e9] [cursor=pointer]:
+          - option "All prototypes"
+          - option "Example sign-in"
+          - option "Notification settings"
+          - option "Market dashboard"
+          - option "FX dashboard" [selected]
+      - generic [ref=e10]:
+        - generic [ref=e11]: State
+        - combobox "State" [ref=e12] [cursor=pointer]:
+          - option "Default" [selected]
+          - option "Loading"
+          - option "Error"
+          - option "Empty"
+      - generic [ref=e13]:
+        - generic [ref=e14]: Brand
+        - combobox "Brand" [active] [ref=e15] [cursor=pointer]:
+          - option "Brand A"
+          - option "Brand B" [selected]
+      - generic [ref=e16]:
+        - generic [ref=e17]: Theme
+        - combobox "Theme" [ref=e18] [cursor=pointer]:
+          - option "Light"
+          - option "Dark" [selected]
+  - generic [ref=e723]:
+    - main [ref=e724]:
+      - generic [ref=e725]:
+        - heading "Euro FX rates" [level=1] [ref=e726]
+        - generic [ref=e727]: ECB reference rates, base EUR
+      - generic [ref=e731]:
+        - generic [ref=e732]: EUR/USD
+        - status [ref=e733]:
+          - generic [ref=e734]: Loading
+      - generic [ref=e740]:
+        - generic [ref=e741]: EUR/GBP
+        - status [ref=e742]:
+          - generic [ref=e743]: Loading
+      - generic [ref=e749]:
+        - generic [ref=e750]: EUR/CHF
+        - status [ref=e751]:
+          - generic [ref=e752]: Loading
+      - generic [ref=e758]:
+        - generic [ref=e759]: EUR/JPY
+        - status [ref=e760]:
+          - generic [ref=e761]: Loading
+      - generic [ref=e765]:
+        - heading "EUR/USD" [level=3] [ref=e767]
+        - status [ref=e769]:
+          - generic [ref=e770]: Loading chart
+      - generic [ref=e773]:
+        - heading "Converter" [level=3] [ref=e775]
+        - status [ref=e777]:
+          - generic [ref=e778]: Loading converter
+      - generic [ref=e784]:
+        - heading "Euro rates" [level=3] [ref=e786]
+        - status [ref=e788]:
+          - generic [ref=e789]: Loading rates
+      - generic [ref=e799]:
+        - heading "30-day trend" [level=3] [ref=e801]
+        - status [ref=e803]:
+          - generic [ref=e804]: Loading trends
+    - complementary "Assistant" [ref=e813]:
+      - generic [ref=e814]:
+        - generic [ref=e815]:
+          - heading "Assistant" [level=3] [ref=e816]
+          - generic [ref=e817]: Mock
+        - status [ref=e820]:
+          - generic [ref=e821]: Loading assistant

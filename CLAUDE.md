@@ -39,11 +39,17 @@ not in Storybook. Storybook only documents the design system.
    `?theme=dark` in the URL) switch them; check all four. A screen meant to open in dark sets
    `defaultTheme: 'dark'` in its registry entry. Use `--color-text-danger` for error text and
    `--color-border-focus` for focus rings and selected states (not `--color-action-primary`).
-8. **When done,** the viewer must be running (`npm run dev`). Reply with the prototype's URL,
+8. **Look at it before you say it's done.** After building or changing a screen, open it in the
+   prototype viewer with the Playwright MCP and take a screenshot in each of the four combos
+   (Brand A light, Brand A dark, Brand B light, Brand B dark). Look for visual defects: text or
+   icons that are unreadable or invisible, overflow, clipping, overlap, misalignment, broken layout,
+   colors that didn't switch with the brand or theme. Fix every defect, screenshot again, and don't
+   report the screen as done until all four are clean.
+9. **When done,** the viewer must be running (`npm run dev`). Reply with the prototype's URL,
    `http://localhost:5173/#/<slug>`, plus `http://localhost:5173/#/<slug>/<variant>` for each variant.
    Call `stories-preview` only when you changed a design system component, token or Storybook doc,
    and include those preview links too.
-9. Don't change `src/components`, `tokens/` or `.storybook/` unless asked.
+10. Don't change `src/components`, `tokens/` or `.storybook/` unless asked.
 
 ## Screen design guidelines
 
@@ -69,12 +75,12 @@ the rules above describe *what* it may be built from.
    gridlines `--color-dataviz-grid`.
 8. **Charts.** Minimal axes and gridlines. Label lines directly instead of using a legend.
 9. **States.** Every widget has loading, empty and error states.
-10. **Self-check.** After building, take screenshots at 1440px wide in both brands with the
-    Playwright MCP, review them against this list, fix what's off, and repeat (max 3 rounds).
+10. **Self-check.** Take the rule 8 screenshots at 1440px wide (all four combos), review them
+    against this list, fix what's off, and repeat (max 3 rounds).
     Report what changed each round and show the final screenshots.
 
 If a guideline needs a token or component that doesn't exist, list it and ask before adding it
-(rule 5 and rule 9 still apply).
+(rule 5 and rule 10 still apply).
 
 ## Project commands
 

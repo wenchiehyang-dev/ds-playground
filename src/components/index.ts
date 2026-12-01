@@ -11,3 +11,7 @@ export * from './Heading/Heading';
 export * from './Stat/Stat';
 export * from './SideNav/SideNav';
 export * from './icons';
+export * from './LineChart/LineChart';
+export * from './LineChart/Sparkline';
+export * from './Skeleton/Skeleton';
+export * from './StateMessage/StateMessage';

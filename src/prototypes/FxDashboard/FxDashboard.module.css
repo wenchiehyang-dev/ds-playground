@@ -1,0 +1,190 @@
+/* Layout only. Tokens only: no hex, rgb, px or rem. */
+
+/* Page: dashboard (~75%) + chat (~25%), full height of the viewer stage. */
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+  gap: var(--space-16);
+  box-sizing: border-box;
+  height: 100cqh;
+  padding: var(--space-16);
+  background: var(--color-surface-page);
+  color: var(--color-text-default);
+  font-family: var(--font-family-sans);
+}
+
+/* 12-column grid, one gap for every widget. Scrolls on its own so the chat stays full height. */
+.main {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--space-16);
+  align-content: start;
+  min-height: 0;
+  overflow: auto;
+}
+
+.header {
+  grid-column: span 12;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-16);
+}
+
+/* A grid cell stretches its card to the row's height, so widgets in a row are equal height. */
+.cell {
+  display: grid;
+  min-width: 0;
+}
+
+.span3 { grid-column: span 3; }
+.span4 { grid-column: span 4; }
+.span8 { grid-column: span 8; }
+
+.aside {
+  display: grid;
+  min-height: 0;
+}
+
+.subtle {
+  font-size: var(--font-size-12);
+  color: var(--color-text-subtle);
+}
+
+.num { font-variant-numeric: tabular-nums; }
+
+/* KPI tile */
+.kpi {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+/* Chart */
+.chartBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.rangeStats {
+  display: flex;
+  gap: var(--space-24);
+  margin: 0;
+  font-size: var(--font-size-13);
+  font-variant-numeric: tabular-nums;
+}
+
+.rangeStats div {
+  display: flex;
+  gap: var(--space-8);
+  align-items: baseline;
+}
+
+.rangeStats dt { color: var(--color-text-subtle); }
+.rangeStats dd { margin: 0; }
+
+/* Table */
+.currency { text-decoration: none; }
+
+/* Sparklines */
+.sparkList {
+  display: grid;
+  grid-template-columns: var(--space-32) minmax(0, 1fr) auto auto;
+  column-gap: var(--space-12);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sparkRow {
+  /* subgrid: every row shares the list's columns, so sparklines and numbers line up */
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: center;
+  padding: var(--space-8) 0;
+  font-size: var(--font-size-14);
+  border-bottom: var(--border-width-default) solid var(--color-border-subtle);
+}
+
+.sparkRow:last-child { border-bottom: none; }
+.sparkRow > :nth-child(n + 3) { justify-self: end; }
+
+/* Converter */
+.converter {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+.pairRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: end;
+  gap: var(--space-8);
+}
+
+.result {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-12);
+  border-radius: var(--radius-control);
+  background: var(--color-surface-subtle);
+}
+
+/* Chat */
+.chat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  height: 100%;
+}
+
+.messages {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  flex: 1 1 auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  list-style: none;
+}
+
+.message {
+  max-width: 85%;
+  padding: var(--space-8) var(--space-12);
+  border-radius: var(--radius-control);
+  font-size: var(--font-size-14);
+  line-height: var(--font-line-height-normal);
+  font-variant-numeric: tabular-nums;
+}
+
+.fromUser {
+  align-self: flex-end;
+  background: var(--color-surface-accent);
+}
+
+.fromAssistant {
+  align-self: flex-start;
+  background: var(--color-surface-subtle);
+}
+
+.composer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: var(--space-8);
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: var(--border-width-default);
+  height: var(--border-width-default);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

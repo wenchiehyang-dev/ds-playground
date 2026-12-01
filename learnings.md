@@ -123,3 +123,8 @@ Found 29 Nov 2026 while extending the design system for the market dashboard red
   - Why it's a violation: `scripts/normalize-tokens.js` says `tokens/figma` is "raw exports, never edited by hand". The next Figma export silently deletes these and breaks the UI.
   - Fixed: `tokens/figma` restored to the export on `main`; the tokens now live in `tokens/hand/extra.tokens.json` and `tokens/hand/semantic-brand-a-extra.tokens.json` as `change/up`, `change/down`, `dataviz/*`, `surface/*`.
 - **Grey areas (not colors):** non-token sizes in design system CSS: `0.75em` for the arrow in `Delta` and `Table`, `1px` in Table's visually-hidden caption, and `calc(var(--space-32) * 7)` style multiples for chart heights in the dashboard. They're relative or derived from tokens, but no token says "chart height".
+
+
+## Dec 1 2027
+- what is local host, what to do to publish it
+- Very often I will restyle design compontns while prototyping, how to keep it synced with Figma (or is Figma still needed)

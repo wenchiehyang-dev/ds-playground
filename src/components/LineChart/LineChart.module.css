@@ -1,0 +1,39 @@
+.root {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+.svg {
+  display: block;
+  overflow: visible;
+  font-family: var(--font-family-sans);
+}
+
+.stop { stop-color: var(--color-dataviz-primary); }
+
+.grid {
+  stroke: var(--color-dataviz-grid);
+  shape-rendering: crispEdges;
+}
+
+.axis {
+  font-size: var(--font-size-11);
+  font-variant-numeric: tabular-nums;
+  fill: var(--color-text-subtle);
+}
+
+.line { stroke: var(--color-dataviz-primary); }
+.dot { fill: var(--color-dataviz-primary); }
+
+.endName {
+  font-size: var(--font-size-11);
+  fill: var(--color-text-subtle);
+}
+
+.endValue {
+  font-size: var(--font-size-12);
+  font-weight: var(--font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+  fill: var(--color-text-default);
+}
