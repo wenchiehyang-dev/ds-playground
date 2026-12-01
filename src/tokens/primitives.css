@@ -53,6 +53,8 @@
   --radius-12: 12px; /** Hand-added primitive, move to Figma later. Large card corner (Brand A). */
   --radius-9999: 9999px;
   --font-family-sans: 'Inter Variable', system-ui, sans-serif; /** Inter (variable, self-hosted via @fontsource-variable/inter, imported once in the app entry and Storybook preview), falling back to the system UI font. */
+  --font-family-display: 'Archivo Variable', 'Arial Narrow', sans-serif; /** Archivo (variable, width axis 62-125%, self-hosted via @fontsource-variable/archivo/wdth.css) for Display styles only. Always used with font.stretch.display. */
+  --font-family-mono: 'Roboto Mono Variable', ui-monospace, monospace; /** Roboto Mono (variable, self-hosted via @fontsource-variable/roboto-mono) for Data styles: every displayed number. */
   --font-size-11: 11px; /** Micro text: axis ticks, badges in dense lists. */
   --font-size-12: 12px;
   --font-size-13: 13px; /** Dense UI text: nav items, segmented tabs, stat labels. */
@@ -62,13 +64,49 @@
   --font-size-24: 24px;
   --font-size-32: 32px; /** Page title and hero numbers. */
   --font-size-40: 40px; /** Hero stat values (Stat size lg). Use with letter-spacing/tight. */
+  --font-weight-light: 300; /** Body, Label and Data styles. */
   --font-weight-regular: 400;
-  --font-weight-medium: 500;
-  --font-weight-semibold: 600;
+  --font-weight-medium: 500; /** Only on buttons, tabs and nav items (on top of a Label style). */
+  --font-weight-semibold: 600; /** Display styles only. */
   --font-line-height-tight: 1.25;
   --font-line-height-normal: 1.5;
+  --font-stretch-display: 80%; /** Archivo width for Display styles: slightly narrower than Roboto Condensed. */
   --font-letter-spacing-tight: -0.02em; /** Numbers and headings at 24px and up. */
   --font-letter-spacing-normal: 0em; /** Everything else. */
+  --typography-display-xl-line-height: 44px;
+  --typography-display-xl-letter-spacing: -0.02em;
+  --typography-display-l-line-height: 36px;
+  --typography-display-l-letter-spacing: -0.02em;
+  --typography-display-m-line-height: 28px;
+  --typography-display-m-letter-spacing: -0.015em;
+  --typography-display-s-line-height: 24px;
+  --typography-display-s-letter-spacing: -0.01em;
+  --typography-display-xs-line-height: 20px;
+  --typography-display-xs-letter-spacing: -0.005em;
+  --typography-body-l-line-height: 24px;
+  --typography-body-l-letter-spacing: 0em;
+  --typography-body-m-line-height: 20px;
+  --typography-body-m-letter-spacing: 0em;
+  --typography-body-s-line-height: 18px;
+  --typography-body-s-letter-spacing: 0em;
+  --typography-body-xs-line-height: 16px;
+  --typography-body-xs-letter-spacing: 0em;
+  --typography-label-l-line-height: 20px;
+  --typography-label-l-letter-spacing: 0em;
+  --typography-label-m-line-height: 18px;
+  --typography-label-m-letter-spacing: 0em;
+  --typography-label-s-line-height: 16px;
+  --typography-label-s-letter-spacing: 0em;
+  --typography-label-xs-line-height: 14px;
+  --typography-label-xs-letter-spacing: 0.005em;
+  --typography-data-l-line-height: 44px;
+  --typography-data-l-letter-spacing: -0.02em;
+  --typography-data-m-line-height: 28px;
+  --typography-data-m-letter-spacing: -0.01em;
+  --typography-data-s-line-height: 20px;
+  --typography-data-s-letter-spacing: 0em;
+  --typography-data-xs-line-height: 16px;
+  --typography-data-xs-letter-spacing: 0em;
   --border-width-default: 1px;
   --border-width-focus: 2px;
   --size-field-max-width: 400px; /** Max width of a text field. Long enough for an email address, short enough to scan. */
@@ -83,4 +121,60 @@
   --color-change-down: var(--color-red-700); /** Price change values only (down), always with ▼ or −. */
   --color-dataviz-grid: var(--color-neutral-200); /** Chart gridlines. */
   --color-dataviz-muted: var(--color-neutral-400); /** Secondary chart series. */
+  --typography-display-xl-font-family: var(--font-family-display);
+  --typography-display-xl-font-size: var(--font-size-40);
+  --typography-display-xl-font-weight: var(--font-weight-semibold);
+  --typography-display-xl-font-stretch: var(--font-stretch-display);
+  --typography-display-l-font-family: var(--font-family-display);
+  --typography-display-l-font-size: var(--font-size-32);
+  --typography-display-l-font-weight: var(--font-weight-semibold);
+  --typography-display-l-font-stretch: var(--font-stretch-display);
+  --typography-display-m-font-family: var(--font-family-display);
+  --typography-display-m-font-size: var(--font-size-24);
+  --typography-display-m-font-weight: var(--font-weight-semibold);
+  --typography-display-m-font-stretch: var(--font-stretch-display);
+  --typography-display-s-font-family: var(--font-family-display);
+  --typography-display-s-font-size: var(--font-size-20);
+  --typography-display-s-font-weight: var(--font-weight-semibold);
+  --typography-display-s-font-stretch: var(--font-stretch-display);
+  --typography-display-xs-font-family: var(--font-family-display);
+  --typography-display-xs-font-size: var(--font-size-16);
+  --typography-display-xs-font-weight: var(--font-weight-semibold);
+  --typography-display-xs-font-stretch: var(--font-stretch-display);
+  --typography-body-l-font-family: var(--font-family-sans);
+  --typography-body-l-font-size: var(--font-size-16);
+  --typography-body-l-font-weight: var(--font-weight-light);
+  --typography-body-m-font-family: var(--font-family-sans);
+  --typography-body-m-font-size: var(--font-size-14);
+  --typography-body-m-font-weight: var(--font-weight-light);
+  --typography-body-s-font-family: var(--font-family-sans);
+  --typography-body-s-font-size: var(--font-size-13);
+  --typography-body-s-font-weight: var(--font-weight-light);
+  --typography-body-xs-font-family: var(--font-family-sans);
+  --typography-body-xs-font-size: var(--font-size-12);
+  --typography-body-xs-font-weight: var(--font-weight-light);
+  --typography-label-l-font-family: var(--font-family-sans);
+  --typography-label-l-font-size: var(--font-size-16);
+  --typography-label-l-font-weight: var(--font-weight-light);
+  --typography-label-m-font-family: var(--font-family-sans);
+  --typography-label-m-font-size: var(--font-size-14);
+  --typography-label-m-font-weight: var(--font-weight-light);
+  --typography-label-s-font-family: var(--font-family-sans);
+  --typography-label-s-font-size: var(--font-size-13);
+  --typography-label-s-font-weight: var(--font-weight-light);
+  --typography-label-xs-font-family: var(--font-family-sans);
+  --typography-label-xs-font-size: var(--font-size-11);
+  --typography-label-xs-font-weight: var(--font-weight-light);
+  --typography-data-l-font-family: var(--font-family-mono);
+  --typography-data-l-font-size: var(--font-size-40);
+  --typography-data-l-font-weight: var(--font-weight-light);
+  --typography-data-m-font-family: var(--font-family-mono);
+  --typography-data-m-font-size: var(--font-size-24);
+  --typography-data-m-font-weight: var(--font-weight-light);
+  --typography-data-s-font-family: var(--font-family-mono);
+  --typography-data-s-font-size: var(--font-size-14);
+  --typography-data-s-font-weight: var(--font-weight-light);
+  --typography-data-xs-font-family: var(--font-family-mono);
+  --typography-data-xs-font-size: var(--font-size-12);
+  --typography-data-xs-font-weight: var(--font-weight-light);
 }

@@ -23,6 +23,7 @@ screenshot with live Frankfurter data.
 | 4 | Redesign: depth, app chrome, data colors | `proto-04-redesign` | 29 Nov | [04](prompts/04-redesign.md) | [04](img/04-dashboard-redesign.png) |
 | 5 | Dark mode (brand × light/dark) | `proto-05-dark-mode` | 29 Nov | [05](prompts/05-dark-mode.md) | [05](img/05-dashboard-dark-mode.png) |
 | 6 | Restyle: "fintech terminal" look + review fixes | `proto-06-restyle` | 29 Nov | [06](prompts/06-restyle.md) | [dark](img/06-dashboard-restyle-dark.png), [Brand B light](img/06-dashboard-restyle-brand-b-light.png) |
+| 7 | Typography: Archivo 80%, Inter Light, Roboto Mono, 17 styles | `ds-04-typography` (after merge) | 1 Dec | n/a (chat previews first, then code) | [07](img/07-dashboard-typography.png), [Brand B dark](img/07-dashboard-typography-brand-b-dark.png) |
 
 ## Versions
 
@@ -100,6 +101,19 @@ Result: 0 axe violations on 26 stories and the dashboard.
 Still open:
 - The light-mode input border is 1.48:1, below WCAG's 3:1 (`border/default` in Figma).
 - The table scrolls sideways below 1920px.
+
+### 7. Typography
+
+Not a Claude Code prompt: decided in chat with an HTML preview page first, then written into the
+system. Display = Archivo at 80% width, 600. Body and Label = Inter Light (300); buttons, tabs and
+nav items stay at 500. Data = Roboto Mono Light for every number. 17 styles in 4 groups (Display
+XL–XS, Body L–XS, Label L–XS, Data L–XS), each a set of tokens `--typography-<group>-<size>-*`.
+
+Decisions along the way:
+- Inter 400 looked too heavy next to the new display font, so 300.
+- Roboto Condensed → Archivo. Measured "Market overview" at 32px: Archivo 90% was about 5% wider
+  than Roboto Condensed, 80% is narrower, which is what "slightly more condensed" asked for.
+- Data L (40px) added so the hero KPI number keeps its size.
 
 ## Observations so far (draft: rewrite in my own words)
 

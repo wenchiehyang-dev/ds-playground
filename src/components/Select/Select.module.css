@@ -9,8 +9,11 @@
 }
 
 .label {
-  font-size: var(--font-size-14);
-  font-weight: var(--font-weight-medium);
+  font-family: var(--typography-label-m-font-family);
+  font-size: var(--typography-label-m-font-size);
+  line-height: var(--typography-label-m-line-height);
+  font-weight: var(--typography-label-m-font-weight);
+  letter-spacing: var(--typography-label-m-letter-spacing);
   color: var(--color-text-default);
 }
 
@@ -21,7 +24,11 @@
   width: 100%;
   appearance: none;
   font: inherit;
-  font-size: var(--font-size-16);
+  font-family: var(--typography-body-l-font-family);
+  font-size: var(--typography-body-l-font-size);
+  line-height: var(--typography-body-l-line-height);
+  font-weight: var(--typography-body-l-font-weight);
+  letter-spacing: var(--typography-body-l-letter-spacing);
   color: var(--color-text-default);
   background: var(--color-surface-default);
   padding: var(--space-control-y) calc(var(--space-control-x) * 2 + var(--space-8)) var(--space-control-y) var(--space-control-x);
@@ -63,7 +70,11 @@
 .helper,
 .error {
   margin: 0;
-  font-size: var(--font-size-14);
+  font-family: var(--typography-body-s-font-family);
+  font-size: var(--typography-body-s-font-size);
+  line-height: var(--typography-body-s-line-height);
+  font-weight: var(--typography-body-s-font-weight);
+  letter-spacing: var(--typography-body-s-letter-spacing);
 }
 .helper { color: var(--color-text-subtle); }
 .error { color: var(--color-text-danger); }

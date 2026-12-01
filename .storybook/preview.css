@@ -6,6 +6,11 @@ body,
   min-height: 100%;
   background: var(--color-surface-default);
   color: var(--color-text-default);
+  font-family: var(--typography-body-l-font-family);
+  font-size: var(--typography-body-l-font-size);
+  line-height: var(--typography-body-l-line-height);
+  font-weight: var(--typography-body-l-font-weight);
+  letter-spacing: var(--typography-body-l-letter-spacing);
   font-variant-numeric: tabular-nums;
 }
 

@@ -1,10 +1,11 @@
 .badge {
   display: inline-flex;
   align-items: center;
-  font-family: var(--font-family-sans);
-  font-size: var(--font-size-12);
-  font-weight: var(--font-weight-medium);
-  line-height: var(--font-line-height-normal);
+  font-family: var(--typography-label-s-font-family);
+  font-size: var(--typography-label-s-font-size);
+  line-height: var(--typography-label-s-line-height);
+  font-weight: var(--typography-label-s-font-weight);
+  letter-spacing: var(--typography-label-s-letter-spacing);
   padding: 0 var(--space-8);
   border: var(--border-width-default) solid transparent;
   border-radius: var(--radius-9999); /* gap: no semantic radius for pills */
