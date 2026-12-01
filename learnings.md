@@ -108,18 +108,6 @@ Figma 匯出時把 semantic 的 alias detach 成實際顏色，原本的連結�
 ## 28 Nov 2026 – AI prototype
 - Need to investigate Figma code connect, otherwise AI generated component library drift aport from Figma one very fast
 - Learn what is API and how it works
-- How AI prototyping works with a 3 party component library, like charting. 
-
-## Rule violations
-
-Found 29 Nov 2026 while extending the design system for the market dashboard redesign (commit `4306b13`).
-
-- **No hex/rgb/named colors in the dashboard code** (`src/prototypes/MarketDashboard/*.tsx`, `*.module.css`): every color was a `var(--color-*)`.
-- **The green was hard-coded upstream, in the Figma export.** Claude typed colors by hand into files that should only ever come from Figma:
-  - `tokens/figma/primitives.tokens.json:507-544`: `color/green/500, 600, 700` (`#22C55E`, `#16A34A`, `#15803D`)
-  - `tokens/figma/semantic-brand-a.tokens.json:278-288`: `status/positive` = `#15803D` (the dashboard's green, via `--color-status-positive` in `Delta`)
-  - `tokens/figma/semantic-brand-a.tokens.json:194-204, 305-341`: `surface/subtle` (`#F5F5F5`), `chart/neutral` (`#A3A3A3`), `chart/accent` (`#171717`)
-  - Same tokens hand-written in `tokens/hand/semantic-brand-b.tokens.json` (`status.positive`, `surface.subtle`, `chart.*`)
-  - Why it's a violation: `scripts/normalize-tokens.js` says `tokens/figma` is "raw exports, never edited by hand". The next Figma export silently deletes these and breaks the UI.
-  - Fixed: `tokens/figma` restored to the export on `main`; the tokens now live in `tokens/hand/extra.tokens.json` and `tokens/hand/semantic-brand-a-extra.tokens.json` as `change/up`, `change/down`, `dataviz/*`, `surface/*`.
-- **Grey areas (not colors):** non-token sizes in design system CSS: `0.75em` for the arrow in `Delta` and `Table`, `1px` in Table's visually-hidden caption, and `calc(var(--space-32) * 7)` style multiples for chart heights in the dashboard. They're relative or derived from tokens, but no token says "chart height".
+- Learn How AI prototyping works with a 3 party component library, like charting.
+- Need to add screen design guidelines 
+- Idea: create an AI prototyping agent, so others dont need to do the try and error. 
