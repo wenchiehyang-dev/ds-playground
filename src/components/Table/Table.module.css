@@ -1,0 +1,82 @@
+.wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-14);
+  line-height: var(--font-line-height-tight);
+  color: var(--color-text-default);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Visually hidden, still read by screen readers. */
+.caption {
+  position: absolute;
+  width: 1px; /* gap: standard visually-hidden pattern, not a design value */
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.th,
+.td {
+  padding: var(--space-8) var(--space-12);
+  text-align: start;
+  border-bottom: var(--border-width-default) solid var(--color-border-subtle);
+}
+
+.th {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-subtle);
+  white-space: nowrap;
+  background: var(--color-surface-subtle);
+}
+
+.end { text-align: end; }
+
+.row:last-child .td { border-bottom: none; }
+
+.row:hover .td { background: var(--color-surface-subtle); }
+
+/* Icon after the label, hanging into the cell padding so labels stay flush with the numbers below. */
+.sortButton {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.sortButton:hover { color: var(--color-text-default); }
+
+.sortButton:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--space-4);
+  border-radius: var(--radius-4);
+}
+
+.sortIcon {
+  position: absolute;
+  left: 100%;
+  margin-left: var(--space-4);
+  font-size: 0.75em; /* relative to the header text */
+  opacity: 0;
+}
+
+.sortIconActive,
+.th:hover .sortIcon,
+.sortButton:focus-visible .sortIcon { opacity: 1; }
+
+.th:hover .sortIcon:not(.sortIconActive),
+.sortButton:focus-visible .sortIcon:not(.sortIconActive) { color: var(--color-text-subtle); }
+
+[aria-sort] .sortButton { color: var(--color-text-default); }

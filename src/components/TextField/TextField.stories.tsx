@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn } from 'storybook/test';
+import { Search } from 'lucide-react';
 import { TextField } from './TextField';
 
 const meta = {
@@ -17,6 +18,8 @@ const meta = {
     helperText: { control: 'text', description: 'Hint under the field. Hidden while there is an error.' },
     error: { control: 'text', description: 'Type a message to show the error state.' },
     disabled: { control: 'boolean' },
+    hideLabel: { control: 'boolean', description: 'Label for screen readers only. Only with an obvious icon, e.g. search.' },
+    icon: { control: 'select', options: ['none', 'Search'], mapping: { none: undefined, Search }, description: 'Leading lucide-react icon.' },
     onChange: { table: { category: 'Events' } },
   },
 } satisfies Meta<typeof TextField>;

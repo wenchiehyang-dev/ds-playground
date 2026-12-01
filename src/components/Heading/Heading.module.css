@@ -1,0 +1,12 @@
+.heading {
+  margin: 0;
+  font-family: var(--font-family-sans);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--font-line-height-tight);
+  color: var(--color-text-default);
+}
+
+/* 24px and up: tight letter-spacing. */
+.lg { font-size: var(--font-size-32); letter-spacing: var(--font-letter-spacing-tight); }
+.md { font-size: var(--font-size-24); letter-spacing: var(--font-letter-spacing-tight); }
+.sm { font-size: var(--font-size-20); letter-spacing: var(--font-letter-spacing-normal); }

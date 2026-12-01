@@ -2,11 +2,14 @@
 
 A made-up two-brand design system (Brand A, Brand B). Tokens come from Figma variables;
 components live in `src/components` and are documented in Storybook.
+Prototypes (screens built from the components) live in the Vite app, the prototype viewer,
+not in Storybook. Storybook only documents the design system.
 
 ## Building screens (prototypes)
 
-1. **Read the docs first.** Storybook must be running (`npm run storybook`). Use the Storybook MCP
-   server: call `docs-list` once, then `docs-show` for every component you plan to use.
+1. **Read the docs first.** Storybook must be running (`npm run storybook`): it serves the docs
+   through the Storybook MCP server. Call `docs-list` once, then `docs-show` for every component
+   you plan to use.
 2. **Use only design system components**, imported from `'ds-playground'`:
    `import { Button, TextField } from 'ds-playground';`
    Never re-create a button, input, checkbox, tabs, card or badge, and never use raw `<button>`
@@ -16,18 +19,66 @@ components live in `src/components` and are documented in Storybook.
    padding, max-width. Values must be CSS variables: `var(--space-*)`, `var(--color-*)`,
    `var(--font-*)`, `var(--size-*)`. No hex, rgb, named colors, px or rem (0 is fine).
    Prefer semantic colors (`--color-text-subtle`) over the raw palette (`--color-blue-600`).
+   **Icons:** lucide-react only. Size 16, `strokeWidth` 1.75, `currentColor`, `aria-hidden` when next
+   to a text label. Pass the icon component to design system props (`icon={Search}`); for an icon placed
+   directly in a screen use `<Bell {...iconProps} />` (`iconProps` from `'ds-playground'`). An icon without
+   a label needs an accessible name (`<Button icon={X} iconOnly aria-label="Close" />`). No decorative icons.
 5. **If no component fits, stop.** Do not build a stand-in. Reply with
    `Missing component: <name>, needed for <purpose>` and ask how to proceed.
-6. **Where screens go:** `src/prototypes/<ScreenName>/` with `<ScreenName>.tsx`,
-   `<ScreenName>.module.css` and `<ScreenName>.stories.tsx`. Story title `Prototypes/<Screen name>`,
-   `tags: ['!autodocs', '!manifest']`, `parameters: { layout: 'fullscreen' }`.
+6. **Where screens go:** `src/prototypes/<ScreenName>/` with `<ScreenName>.tsx` and
+   `<ScreenName>.module.css`. No `.stories.tsx`: prototypes are not in Storybook.
    Follow `src/prototypes/ExampleSignIn` as the pattern.
-7. **Both brands must work.** Never hard-code a brand color; the toolbar switches brands.
-8. **When done,** call `stories-preview` and include the preview link in your reply.
+   - **Register it** in `src/prototypes/index.ts`: a kebab-case `slug` (used in the URL), a `name`,
+     a one-line `description` and the `component`.
+   - **States worth reviewing** (loading, error, empty) go in `variants`, each a small component
+     that renders the screen with a fixed state (see `src/prototypes/MarketDashboard/variants.tsx`).
+   - **Full height:** the viewer's top bar takes space, so use `100cqh` (the viewer's stage), never `100vh`.
+7. **All four combos (Brand A/B × light/dark) must work.** Never hard-code a brand or theme color,
+   and never check the theme in code: dark mode is token-only (`data-theme="dark"` next to
+   `data-brand` swaps the semantic tokens). The viewer's Brand and Theme pickers (or `?brand=b`,
+   `?theme=dark` in the URL) switch them; check all four. A screen meant to open in dark sets
+   `defaultTheme: 'dark'` in its registry entry. Use `--color-text-danger` for error text and
+   `--color-border-focus` for focus rings and selected states (not `--color-action-primary`).
+8. **When done,** the viewer must be running (`npm run dev`). Reply with the prototype's URL,
+   `http://localhost:5173/#/<slug>`, plus `http://localhost:5173/#/<slug>/<variant>` for each variant.
+   Call `stories-preview` only when you changed a design system component, token or Storybook doc,
+   and include those preview links too.
 9. Don't change `src/components`, `tokens/` or `.storybook/` unless asked.
+
+## Screen design guidelines
+
+Apply these to every screen, on top of the rules above. They describe *how* a screen should look;
+the rules above describe *what* it may be built from.
+
+1. **Start from the job.** Name the one question the screen answers. The most important number
+   goes top-left and is the largest thing on the screen.
+2. **Hierarchy: max 3 text levels**: page title, widget title, labels/values. Everything else is
+   secondary (subtle color, smaller), not a fourth level.
+3. **Grid.** 12-column grid, one gap value for all widgets. Widgets in a row have equal height;
+   edges align.
+4. **Density.** Dashboards are dense: small buttons (`size="sm"`), 14px text in tables, widget
+   padding `--space-12`/`--space-16`, not `--space-24`.
+5. **Surfaces.** The page background differs from the widget background, so widgets read as groups:
+   page on `--color-surface-page`, widgets as `Card elevation="raised"`. Inside a card, use
+   `--color-surface-subtle` and `--color-border-subtle`; selected/active items use `--color-surface-accent`.
+6. **Numbers.** Tabular figures; right-aligned in tables; fixed decimals (4 for FX rates, 2 for %);
+   an explicit + or − sign on changes. Up/down color (`--color-change-up/down`) goes **only** on
+   change values (use `Delta`), never on the value itself.
+7. **Color.** The brand color (`--color-action-*`) is only for the primary action and the selected
+   state. Charts: one `--color-dataviz-primary` series (+ `-area` fill), the rest `--color-dataviz-muted`,
+   gridlines `--color-dataviz-grid`.
+8. **Charts.** Minimal axes and gridlines. Label lines directly instead of using a legend.
+9. **States.** Every widget has loading, empty and error states.
+10. **Self-check.** After building, take screenshots at 1440px wide in both brands with the
+    Playwright MCP, review them against this list, fix what's off, and repeat (max 3 rounds).
+    Report what changed each round and show the final screenshots.
+
+If a guideline needs a token or component that doesn't exist, list it and ask before adding it
+(rule 5 and rule 9 still apply).
 
 ## Project commands
 
+- `npm run dev`: prototype viewer on http://localhost:5173 (`#/` lists every registered prototype)
 - `npm run storybook`: Storybook on http://localhost:6006 (also serves the MCP server at `/mcp`)
 - `npm run tokens`: rebuild CSS from `tokens/` after a Figma export
 - `npm run lint`, `npx tsc -b`: checks to run before finishing

@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn } from 'storybook/test';
+import { Download, Plus, Search } from 'lucide-react';
 import { Button } from './Button';
 
 const meta = {
@@ -11,6 +12,7 @@ const meta = {
     variant: 'primary',
     size: 'md',
     disabled: false,
+    iconOnly: false,
     onClick: fn(),
   },
   argTypes: {
@@ -18,6 +20,14 @@ const meta = {
     variant: { control: 'inline-radio', options: ['primary', 'secondary', 'danger'] },
     size: { control: 'inline-radio', options: ['sm', 'md'] },
     disabled: { control: 'boolean' },
+    icon: {
+      control: 'select',
+      options: ['none', 'Download', 'Plus', 'Search'],
+      mapping: { none: undefined, Download, Plus, Search },
+      description: 'Leading lucide-react icon component.',
+    },
+    iconOnly: { control: 'boolean', description: 'Icon only. Requires aria-label (set to the label text here).' },
+    'aria-label': { control: 'text' },
     type: { control: false },
     onClick: { table: { category: 'Events' } },
   },
@@ -25,7 +35,10 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** Use the controls to try every variant, size and the disabled state. */
+/**
+ * Use the controls to try every variant, size, icon and the disabled state.
+ * For `iconOnly`, also fill in `aria-label`.
+ */
 export const Default: Story = {};
 
 /** A primary and a secondary action together, as in a form footer or dialog. */

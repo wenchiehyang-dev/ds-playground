@@ -5,11 +5,11 @@
       "sans": {
         "$type": "fontFamily",
         "$value": [
+          "Inter Variable",
           "system-ui",
-          "Segoe UI",
-          "Roboto",
           "sans-serif"
-        ]
+        ],
+        "$description": "Inter (variable, self-hosted via @fontsource-variable/inter, imported once in the app entry and Storybook preview), falling back to the system UI font."
       }
     },
     "size": {

@@ -39,6 +39,11 @@
         "$type": "color",
         "$value": "{color.neutral.0}",
         "$description": "Default page and card background."
+      },
+      "accent": {
+        "$type": "color",
+        "$value": "{color.violet.100}",
+        "$description": "Selected row, active nav item, the user's own chat messages."
       }
     },
     "border": {
@@ -46,6 +51,11 @@
         "$type": "color",
         "$value": "{color.neutral.300}",
         "$description": "Default border for inputs, cards and dividers."
+      },
+      "focus": {
+        "$type": "color",
+        "$value": "{color.violet.600}",
+        "$description": "Focus rings, selected tab underline, secondary button hover border."
       }
     },
     "status": {
@@ -54,6 +64,18 @@
         "$value": "{color.red.600}",
         "$description": "Errors and destructive actions only. Never decorative."
       }
+    },
+    "dataviz": {
+      "primary": {
+        "$type": "color",
+        "$value": "{color.violet.600}",
+        "$description": "Main series of a chart. One per chart."
+      },
+      "primary-area": {
+        "$type": "color",
+        "$value": "{color.violet.100}",
+        "$description": "Area fill under the main series."
+      }
     }
   },
   "radius": {
@@ -61,6 +83,11 @@
       "$type": "dimension",
       "$value": "{radius.4}",
       "$description": "Corner radius for interactive controls: buttons, inputs, checkboxes."
+    },
+    "card": {
+      "$type": "dimension",
+      "$value": "{radius.4}",
+      "$description": "Card corner radius. Brand B: sharp 4px."
     }
   },
   "space": {

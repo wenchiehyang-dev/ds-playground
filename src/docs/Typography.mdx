@@ -4,22 +4,51 @@ import { Meta, Typeset } from '@storybook/addon-docs/blocks';
 
 # Typography
 
-Shared by both brands. These tokens are hand-written in `tokens/hand/base.tokens.json`
+Shared by both brands. Hand-written in `tokens/hand/base.tokens.json` and `tokens/hand/extra.tokens.json`,
 because Figma doesn't have typography variables yet.
+
+## Font
+
+`--font-family-sans` = `'Inter Variable', system-ui, sans-serif`. Inter is self-hosted with
+`@fontsource-variable/inter`, imported once in the app entry (`src/main.tsx`) and in `.storybook/preview.tsx`.
+
+## Sizes
 
 | Token | Value | Used for |
 |---|---|---|
-| `--font-size-12` | 12px | Badge |
-| `--font-size-14` | 14px | Labels, helper text, small buttons |
+| `--font-size-11` | 11px | Micro text: axis ticks, nav badges |
+| `--font-size-12` | 12px | Badge, secondary metadata |
+| `--font-size-13` | 13px | Dense UI: nav items, segmented tabs, stat labels |
+| `--font-size-14` | 14px | Labels, helper text, small buttons, tables, compact card titles |
 | `--font-size-16` | 16px | Body, inputs, buttons |
-| `--font-size-20` | 20px | Card title |
-| `--font-size-24` | 24px | Page heading |
+| `--font-size-20` | 20px | Card title (default density) |
+| `--font-size-24` | 24px | Section heading (`Heading level={2}`), `Stat size="md"` |
+| `--font-size-32` | 32px | Page title (`Heading`) |
+| `--font-size-40` | 40px | Headline numbers (`Stat size="lg"`) |
 | `--font-weight-regular / medium / semibold` | 400 / 500 / 600 | Body / controls / titles |
 | `--font-line-height-tight / normal` | 1.25 / 1.5 | Controls and titles / body text |
 
 <Typeset
   fontFamily="var(--font-family-sans)"
-  fontSizes={['12px', '14px', '16px', '20px', '24px']}
+  fontSizes={['11px', '13px', '14px', '16px', '20px', '24px', '32px', '40px']}
   fontWeight={500}
-  sampleText="Track up to 20 instruments"
+  sampleText="EUR/USD 1.0957"
 />
+
+## Letter-spacing
+
+| Token | Value | Used for |
+|---|---|---|
+| `--font-letter-spacing-tight` | -0.02em | Numbers and headings at 24px and up (`Heading`, `Stat`) |
+| `--font-letter-spacing-normal` | 0 | Everything else |
+
+## Numbers
+
+Every displayed number uses tabular figures (`font-variant-numeric: tabular-nums`) so digits line up
+in columns and don't jump when values update. The app and Storybook set it on `body`; components that
+show numbers (`Stat`, `Delta`, `Table`) also set it themselves. Fixed decimals: 4 for FX rates, 2 for %.
+
+<div style={{ fontFamily: 'var(--font-family-sans)', fontSize: 24, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
+  <div style={{ fontVariantNumeric: 'proportional-nums' }}>Proportional<br />1.1111<br />0.8350</div>
+  <div style={{ fontVariantNumeric: 'tabular-nums' }}>Tabular<br />1.1111<br />0.8350</div>
+</div>

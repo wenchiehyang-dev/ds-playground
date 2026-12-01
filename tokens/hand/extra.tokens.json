@@ -1,0 +1,189 @@
+{
+  "$description": "Hand-added tokens shared by both brands (built to :root). Not in Figma yet: move them there later.",
+  "color": {
+    "neutral": {
+      "950": {
+        "$type": "color",
+        "$value": "#0a0a0a",
+        "$description": "Hand-added primitive, move to Figma later. Darkest neutral: dark-theme page."
+      }
+    },
+    "alpha": {
+      "white-6": {
+        "$type": "color",
+        "$value": "#ffffff0f",
+        "$description": "Hand-added primitive, move to Figma later. White at 6%: hairlines on dark surfaces."
+      },
+      "white-10": {
+        "$type": "color",
+        "$value": "#ffffff1a",
+        "$description": "Hand-added primitive, move to Figma later. White at 10%: stronger hairlines on dark surfaces."
+      }
+    },
+    "green": {
+      "100": {
+        "$type": "color",
+        "$value": "#dcfce7",
+        "$description": "Hand-added primitive, move to Figma later."
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#4ade80",
+        "$description": "Hand-added primitive, move to Figma later. Dark-theme change/up."
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#15803d",
+        "$description": "Hand-added primitive, move to Figma later."
+      }
+    },
+    "red": {
+      "400": {
+        "$type": "color",
+        "$value": "#f87171",
+        "$description": "Hand-added primitive, move to Figma later. Dark-theme danger text and change/down."
+      }
+    },
+    "surface": {
+      "page": {
+        "$type": "color",
+        "$value": "{color.neutral.100}",
+        "$description": "Page background behind cards."
+      },
+      "subtle": {
+        "$type": "color",
+        "$value": "{color.neutral.100}",
+        "$description": "Fills inside a card: table header, row hover."
+      },
+      "raised": {
+        "$type": "color",
+        "$value": "{color.neutral.0}",
+        "$description": "Tooltips, popovers, active nav item, selected segment. Light: white, lifted by shadow/raised."
+      }
+    },
+    "border": {
+      "subtle": {
+        "$type": "color",
+        "$value": "{color.neutral.200}",
+        "$description": "Dividers inside a card, table rows."
+      }
+    },
+    "text": {
+      "danger": {
+        "$type": "color",
+        "$value": "{color.red.600}",
+        "$description": "Error text (field errors, messages). status/danger stays for backgrounds and borders."
+      }
+    },
+    "change": {
+      "up": {
+        "$type": "color",
+        "$value": "{color.green.700}",
+        "$description": "Price change values only (up), always with ▲ or +."
+      },
+      "down": {
+        "$type": "color",
+        "$value": "{color.red.700}",
+        "$description": "Price change values only (down), always with ▼ or −."
+      }
+    },
+    "dataviz": {
+      "grid": {
+        "$type": "color",
+        "$value": "{color.neutral.200}",
+        "$description": "Chart gridlines."
+      },
+      "muted": {
+        "$type": "color",
+        "$value": "{color.neutral.400}",
+        "$description": "Secondary chart series."
+      }
+    }
+  },
+  "shadow": {
+    "raised": {
+      "$type": "shadow",
+      "$value": [
+        {
+          "color": "rgba(0,0,0,0.06)",
+          "offsetX": "0px",
+          "offsetY": "1px",
+          "blur": "2px",
+          "spread": "0px"
+        },
+        {
+          "color": "rgba(0,0,0,0.10)",
+          "offsetX": "0px",
+          "offsetY": "1px",
+          "blur": "3px",
+          "spread": "0px"
+        }
+      ],
+      "$description": "Cards on surface/page."
+    }
+  },
+  "font": {
+    "size": {
+      "11": {
+        "$type": "dimension",
+        "$value": {
+          "value": 11,
+          "unit": "px"
+        },
+        "$description": "Micro text: axis ticks, badges in dense lists."
+      },
+      "13": {
+        "$type": "dimension",
+        "$value": {
+          "value": 13,
+          "unit": "px"
+        },
+        "$description": "Dense UI text: nav items, segmented tabs, stat labels."
+      },
+      "32": {
+        "$type": "dimension",
+        "$value": {
+          "value": 32,
+          "unit": "px"
+        },
+        "$description": "Page title and hero numbers."
+      },
+      "40": {
+        "$type": "dimension",
+        "$value": {
+          "value": 40,
+          "unit": "px"
+        },
+        "$description": "Hero stat values (Stat size lg). Use with letter-spacing/tight."
+      }
+    },
+    "letter-spacing": {
+      "tight": {
+        "$type": "dimension",
+        "$value": {
+          "value": -0.02,
+          "unit": "em"
+        },
+        "$description": "Numbers and headings at 24px and up."
+      },
+      "normal": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0,
+          "unit": "em"
+        },
+        "$description": "Everything else."
+      }
+    }
+  },
+  "radius": {
+    "12": {
+      "$type": "dimension",
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      },
+      "$description": "Hand-added primitive, move to Figma later. Large card corner (Brand A)."
+    }
+  }
+}

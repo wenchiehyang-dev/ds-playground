@@ -11,7 +11,7 @@ Switch brands with the paintbrush in the toolbar.
 
 1. **Figma variables** are exported as DTCG JSON into `tokens/figma/`.
 2. `npm run tokens` restores the alias links, adds units and builds CSS custom properties into `src/tokens/`.
-3. **Components** in `src/components/` use only those CSS variables, so one attribute (`data-brand="a"` or `"b"`) re-themes everything.
+3. **Components** in `src/components/` use only those CSS variables, so two attributes on the same element re-theme everything: `data-brand="a"` or `"b"`, and `data-theme="light"` or `"dark"`.
 
 ## Rules for using the components
 

@@ -8,6 +8,8 @@ const meta = {
   args: {
     'aria-label': 'Account settings',
     defaultValue: 'profile',
+    size: 'md',
+    variant: 'line',
     items: [
       { value: 'profile', label: 'Profile', content: 'Name, email and photo.' },
       { value: 'alerts', label: 'Alerts', content: 'Price and news alerts.' },
@@ -17,6 +19,8 @@ const meta = {
   argTypes: {
     defaultValue: { control: 'inline-radio', options: ['profile', 'alerts', 'billing'] },
     items: { control: 'object' },
+    variant: { control: 'inline-radio', options: ['line', 'segmented'], description: 'segmented: small pill group for ranges and filters.' },
+    size: { control: 'inline-radio', options: ['md', 'sm'], description: 'sm: dense widgets.' },
   },
   // Remount when the open tab changes in the controls, so the control always applies.
   render: (args) => <Tabs key={args.defaultValue} {...args} />,

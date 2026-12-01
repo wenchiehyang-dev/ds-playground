@@ -1,36 +1,177 @@
-import { Meta, ColorPalette, ColorItem } from '@storybook/addon-docs/blocks';
+import { Meta } from '@storybook/addon-docs/blocks';
 
 <Meta title="Foundations/Colors" />
 
 # Colors
 
-Semantic color tokens, side by side for both brands. Components only use these, never the raw palette.
-Descriptions come from the Figma variables.
+Semantic color tokens for both brands, light and dark. Components only use these, never the raw palette,
+and never check the theme in code: dark mode is token-only.
 
-export const semantic = [
-  ['action/primary', 'action-primary', 'Background of the main call-to-action. Max one per view.'],
-  ['action/primary-hover', 'action-primary-hover', 'Hover state of action/primary.'],
-  ['action/primary-pressed', 'action-primary-pressed', 'Pressed state of action/primary.'],
-  ['text/default', 'text-default', 'Body and heading text on light surfaces.'],
-  ['text/subtle', 'text-subtle', 'Helper text and metadata. Not for disabled text.'],
-  ['text/on-action', 'text-on-action', 'Text and icons on action backgrounds.'],
-  ['surface/default', 'surface-default', 'Default page and card background.'],
-  ['border/default', 'border-default', 'Borders for inputs, cards and dividers.'],
-  ['status/danger', 'status-danger', 'Errors and destructive actions only.'],
+- The core set comes from the Figma variables. Tokens marked *hand-added* live in `tokens/hand/` and are not in Figma yet.
+- Dark values live in `tokens/hand/theme-dark*.tokens.json` and apply with `data-theme="dark"` next to `data-brand`.
+- Each swatch sits on that combination's `surface/default`. Text and change tokens show as a text sample.
+
+export const combos = [
+  ['a', 'light', 'A · light'],
+  ['a', 'dark', 'A · dark'],
+  ['b', 'light', 'B · light'],
+  ['b', 'dark', 'B · dark'],
 ];
 
-{['a', 'b'].map((brand) => (
-  <div key={brand} data-brand={brand}>
-    <h2>Brand {brand.toUpperCase()}</h2>
-    <ColorPalette>
-      {semantic.map(([name, varName, description]) => (
-        <ColorItem
-          key={name}
-          title={`color/${name}`}
-          subtitle={description}
-          colors={{ [`--color-${varName}`]: `var(--color-${varName})` }}
-        />
-      ))}
-    </ColorPalette>
+export const isText = (name) => /^(text|change)\//.test(name);
+
+export const Swatch = ({ name, varName, brand, theme }) => (
+  <div
+    data-brand={brand}
+    data-theme={theme}
+    style={{
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      height: 40,
+      background: 'var(--color-surface-default)',
+      border: '1px solid var(--color-border-subtle)',
+      borderRadius: 4,
+    }}
+  >
+    {isText(name) ? (
+      <span style={{ color: `var(--color-${varName})`, fontWeight: 600, fontFamily: 'var(--font-family-sans)' }}>Aa 1.0957</span>
+    ) : (
+      <span style={{ width: 48, height: 24, borderRadius: 4, background: `var(--color-${varName})`, boxShadow: 'inset 0 0 0 1px rgba(127,127,127,.25)' }} />
+    )}
   </div>
-))}
+);
+
+export const Palette = ({ tokens }) => (
+  <div style={{ overflowX: 'auto' }}>
+    <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13 }}>
+      <thead>
+        <tr>
+          <th style={{ textAlign: 'left', padding: 8 }}>Token</th>
+          {combos.map(([, , label]) => (
+            <th key={label} style={{ padding: 8, width: '14%' }}>{label}</th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {tokens.map(([name, varName, description]) => (
+          <tr key={name}>
+            <td style={{ padding: 8, verticalAlign: 'top' }}>
+              <code>color/{name}</code>
+              <div style={{ opacity: 0.7, marginTop: 4 }}>{description}</div>
+            </td>
+            {combos.map(([brand, theme, label]) => (
+              <td key={label} style={{ padding: 4 }}>
+                <Swatch name={name} varName={varName} brand={brand} theme={theme} />
+              </td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+);
+
+export const core = [
+  ['action/primary', 'action-primary', 'Background of the main call-to-action. Max one per view. Same in dark.'],
+  ['action/primary-hover', 'action-primary-hover', 'Hover state of action/primary.'],
+  ['action/primary-pressed', 'action-primary-pressed', 'Pressed state of action/primary.'],
+  ['text/default', 'text-default', 'Body and heading text.'],
+  ['text/subtle', 'text-subtle', 'Helper text and metadata. Not for disabled text.'],
+  ['text/on-action', 'text-on-action', 'Text and icons on action and danger backgrounds.'],
+  ['text/danger', 'text-danger', 'Hand-added. Error text. Light red/600, dark red/400.'],
+  ['status/danger', 'status-danger', 'Errors and destructive actions: backgrounds and borders only. Same in dark.'],
+  ['border/focus', 'border-focus', 'Hand-added, per brand. Focus rings, selected tab underline, secondary button hover border.'],
+];
+
+export const surfaces = [
+  ['surface/default', 'surface-default', 'Card and control background.'],
+  ['surface/page', 'surface-page', 'Hand-added. Page background behind cards.'],
+  ['surface/subtle', 'surface-subtle', 'Hand-added. Fills inside a card: table header, row hover.'],
+  ['surface/raised', 'surface-raised', 'Hand-added. Tooltips, popovers, active nav item, selected segment. Light white, dark neutral/800.'],
+  ['surface/accent', 'surface-accent', "Hand-added, per brand. Selected row, active nav item, the user's own chat messages."],
+  ['border/default', 'border-default', 'Input borders. Dark stays neutral/500 so inputs keep 3:1 against the surface.'],
+  ['border/subtle', 'border-subtle', 'Hand-added. Card outlines and dividers. Dark: alpha/white-6, a 6% white hairline.'],
+];
+
+export const data = [
+  ['change/up', 'change-up', 'Hand-added. Price change values only, always with ▲ or +.'],
+  ['change/down', 'change-down', 'Hand-added. Price change values only, always with ▼ or −.'],
+  ['dataviz/primary', 'dataviz-primary', 'Hand-added, per brand. Main series of a chart. One per chart.'],
+  ['dataviz/primary-area', 'dataviz-primary-area', 'Hand-added, per brand. Flat area fill (legacy); charts now use the gradient below.'],
+  ['dataviz/grid', 'dataviz-grid', 'Hand-added. Chart gridlines.'],
+  ['dataviz/muted', 'dataviz-muted', 'Hand-added. Secondary chart series.'],
+];
+
+## Core
+
+<Palette tokens={core} />
+
+## Surfaces and elevation
+
+Pages sit on `surface/page`; cards sit on top in `surface/default`. Inside a card, `surface/subtle`
+and `border/subtle` separate parts without adding another card; `surface/raised` lifts small things
+(tooltip, active nav item, selected segment). In dark, depth comes from `surface/page` (neutral/950)
+vs `surface/default` (neutral/900) plus a 1px white-6% hairline: no glows, no blur.
+
+<Palette tokens={surfaces} />
+
+### Elevation
+
+| Token | Light | Dark | Used for |
+|---|---|---|---|
+| `--shadow-raised` | `0 1px 2px rgba(0,0,0,.06), 0 1px 3px rgba(0,0,0,.10)` | `0 0 0 1px` alpha/white-6 (hairline ring) | Hand-added. Raised cards, active nav item, selected segment |
+
+### Alpha primitives (hand-added)
+
+| Token | Value | Used for |
+|---|---|---|
+| `--color-alpha-white-6` | `#ffffff0f` | Dark hairlines: `border/subtle`, `shadow/raised` |
+| `--color-alpha-white-10` | `#ffffff1a` | Stronger dark hairline, when 6% is too faint |
+| `--color-neutral-950` | `#0a0a0a` | Dark `surface/page` and `surface/subtle` |
+
+<div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
+  {['light', 'dark'].map((theme) => (
+    <div key={theme} data-brand="a" data-theme={theme} style={{ display: 'flex', gap: 24, padding: 24, background: 'var(--color-surface-page)', color: 'var(--color-text-default)' }}>
+      <div style={{ padding: 16, background: 'var(--color-surface-default)', border: '1px solid var(--color-border-default)', borderRadius: 8 }}>outline</div>
+      <div style={{ padding: 16, background: 'var(--color-surface-default)', boxShadow: 'var(--shadow-raised)', borderRadius: 8 }}>raised</div>
+    </div>
+  ))}
+</div>
+
+## Data colors
+
+Up/down colors are only for price change values (use `Delta` or `Stat`), never for the value itself.
+Each chart has one `dataviz/primary` series; everything else is `dataviz/muted`.
+
+<Palette tokens={data} />
+
+### Area fill: vertical gradient
+
+Area charts fill under the main series with a vertical SVG gradient: `dataviz/primary` at 24% opacity at
+the top, fading to 0% at the baseline. No other gradients in the UI (no glows, no decorative fills).
+
+```html
+<linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0%" style="stop-color: var(--color-dataviz-primary); stop-opacity: 0.24" />
+  <stop offset="100%" style="stop-color: var(--color-dataviz-primary); stop-opacity: 0" />
+</linearGradient>
+```
+
+<div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 8 }}>
+  {combos.map(([brand, theme, label]) => (
+    <div key={label} data-brand={brand} data-theme={theme} style={{ background: 'var(--color-surface-default)', padding: 8, borderRadius: 4 }}>
+      <svg viewBox="0 0 100 40" style={{ width: '100%', height: 64, display: 'block' }} preserveAspectRatio="none">
+        <defs>
+          <linearGradient id={`doc-area-${brand}-${theme}`} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" style={{ stopColor: 'var(--color-dataviz-primary)', stopOpacity: 0.24 }} />
+            <stop offset="100%" style={{ stopColor: 'var(--color-dataviz-primary)', stopOpacity: 0 }} />
+          </linearGradient>
+        </defs>
+        <path d="M0,30 L20,22 L40,26 L60,12 L80,16 L100,6 L100,40 L0,40 Z" fill={`url(#doc-area-${brand}-${theme})`} />
+        <path d="M0,30 L20,22 L40,26 L60,12 L80,16 L100,6" fill="none" style={{ stroke: 'var(--color-dataviz-primary)' }} strokeWidth="2" vectorEffect="non-scaling-stroke" />
+      </svg>
+      <div style={{ fontSize: 11, color: 'var(--color-text-subtle)' }}>{label}</div>
+    </div>
+  ))}
+</div>

@@ -1,0 +1,10 @@
+/**
+ * Do not edit directly, this file was auto-generated.
+ */
+
+[data-brand="a"][data-theme="dark"] {
+  --color-dataviz-primary: var(--color-blue-400); /** Dark theme. Main series of a chart. One per chart. */
+  --color-dataviz-primary-area: var(--color-blue-900); /** Dark theme. Area fill under the main series. */
+  --color-surface-accent: var(--color-blue-900); /** Dark theme. Selected row, active nav item, the user's own chat messages. */
+  --color-border-focus: var(--color-blue-400); /** Dark theme. Focus rings, selected tab underline, secondary button hover border. */
+}
