@@ -128,3 +128,5 @@ Found 29 Nov 2026 while extending the design system for the market dashboard red
 ## Dec 1 2027
 - what is local host, what to do to publish it
 - Very often I will restyle design compontns while prototyping, how to keep it synced with Figma (or is Figma still needed)
+- What is Tailwind
+- How does dev team manage repostitory

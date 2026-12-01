@@ -91,6 +91,12 @@ All three are imported once in the app entry (`src/main.tsx`) and in `.storybook
 The older single tokens (`--font-size-*`, `--font-line-height-*`, `--font-letter-spacing-*`) still
 exist because the styles are built from them, but new CSS should use a style.
 
+## Compact density
+
+Screens with `data-density="compact"` on their root get a smaller scale of the same 17 styles
+(e.g. Data S 14/20 → 11/13, Display S 20/24 → 15/18). Use the same `--typography-*` tokens; they resolve
+to the compact values inside. Full table in Foundations/Spacing and sizes.
+
 ## Numbers
 
 Every displayed number uses a Data style (Roboto Mono) and tabular figures, so digits line up in

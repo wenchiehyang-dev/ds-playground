@@ -1,0 +1,57 @@
+/**
+ * Do not edit directly, this file was auto-generated.
+ */
+
+[data-density="compact"] {
+  --space-4: 2px;
+  --space-8: 4px;
+  --space-12: 6px;
+  --space-16: 8px;
+  --space-24: 12px;
+  --space-32: 16px;
+  --space-control-x: 8px; /** Compact: horizontal padding inside controls. */
+  --space-control-y: 3px; /** Compact: vertical padding inside controls. */
+  --font-size-11: 10px;
+  --font-size-12: 10px;
+  --font-size-13: 11px;
+  --font-size-14: 11px;
+  --font-size-16: 12px;
+  --font-size-20: 15px;
+  --font-size-24: 18px;
+  --font-size-32: 22px;
+  --font-size-40: 28px;
+  --typography-display-xl-font-size: 28px;
+  --typography-display-xl-line-height: 32px;
+  --typography-display-l-font-size: 22px;
+  --typography-display-l-line-height: 26px;
+  --typography-display-m-font-size: 18px;
+  --typography-display-m-line-height: 22px;
+  --typography-display-s-font-size: 15px;
+  --typography-display-s-line-height: 18px;
+  --typography-display-xs-font-size: 12px;
+  --typography-display-xs-line-height: 16px;
+  --typography-body-l-font-size: 12px;
+  --typography-body-l-line-height: 16px;
+  --typography-body-m-font-size: 11px;
+  --typography-body-m-line-height: 14px;
+  --typography-body-s-font-size: 11px;
+  --typography-body-s-line-height: 14px;
+  --typography-body-xs-font-size: 10px;
+  --typography-body-xs-line-height: 12px;
+  --typography-label-l-font-size: 12px;
+  --typography-label-l-line-height: 15px;
+  --typography-label-m-font-size: 11px;
+  --typography-label-m-line-height: 13px;
+  --typography-label-s-font-size: 10px;
+  --typography-label-s-line-height: 12px;
+  --typography-label-xs-font-size: 10px;
+  --typography-label-xs-line-height: 12px;
+  --typography-data-l-font-size: 28px;
+  --typography-data-l-line-height: 32px;
+  --typography-data-m-font-size: 18px;
+  --typography-data-m-line-height: 20px;
+  --typography-data-s-font-size: 11px;
+  --typography-data-s-line-height: 13px;
+  --typography-data-xs-font-size: 10px;
+  --typography-data-xs-line-height: 12px;
+}

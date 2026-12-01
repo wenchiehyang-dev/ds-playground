@@ -9,14 +9,16 @@
   min-height: calc(var(--space-32) * 2);
   padding: var(--space-16);
   text-align: center;
-  font-family: var(--font-family-sans);
-  font-size: var(--font-size-14);
-  line-height: var(--font-line-height-normal);
 }
 
 .title {
   margin: 0;
+  /* Label M, medium like other short UI text that needs emphasis */
+  font-family: var(--typography-label-m-font-family);
+  font-size: var(--typography-label-m-font-size);
+  line-height: var(--typography-label-m-line-height);
   font-weight: var(--font-weight-medium);
+  letter-spacing: var(--typography-label-m-letter-spacing);
   color: var(--color-text-default);
 }
 
@@ -24,7 +26,12 @@
 
 .description {
   margin: 0;
-  font-size: var(--font-size-13);
+  /* Body S: helper text */
+  font-family: var(--typography-body-s-font-family);
+  font-size: var(--typography-body-s-font-size);
+  line-height: var(--typography-body-s-line-height);
+  font-weight: var(--typography-body-s-font-weight);
+  letter-spacing: var(--typography-body-s-letter-spacing);
   color: var(--color-text-subtle);
 }
 

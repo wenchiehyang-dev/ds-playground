@@ -54,3 +54,43 @@ export const Corner = ({ brand }) => (
 | `--size-card-max-width` | 480px | Keeps text lines at a readable length |
 
 TextField and Card fill their container up to these widths.
+
+## Density: compact
+
+For terminal-style screens (trading, market data). A screen opts in by putting `data-density="compact"`
+on its root element; everything inside switches to the compact scale. Like dark mode it is token-only:
+components don't take a density prop and never check it in code.
+
+```tsx
+<div className={styles.page} data-density="compact">…</div>
+```
+
+Hand-written in `tokens/hand/density-compact.tokens.json`, built to `src/tokens/density-compact.css`
+(`[data-density="compact"]`, imported last so it wins). Only sizes change; colors, radius and fonts stay.
+
+| Token | Default | Compact |
+|---|---|---|
+| `--space-4 / 8 / 12 / 16 / 24 / 32` | 4 / 8 / 12 / 16 / 24 / 32 | 2 / 4 / 6 / 8 / 12 / 16 (½) |
+| `--space-control-x / -y` | 16 / 8 | 8 / 3 |
+| Display xl / l / m / s / xs | 40 / 32 / 24 / 20 / 16 | 28 / 22 / 18 / 15 / 12 |
+| Body l / m / s / xs | 16 / 14 / 13 / 12 | 12 / 11 / 11 / 10 |
+| Label l / m / s / xs | 16 / 14 / 13 / 11 | 12 / 11 / 10 / 10 |
+| Data l / m / s / xs | 40 / 24 / 14 / 12 | 28 / 18 / 11 / 10 |
+
+Line heights shrink with the sizes (e.g. Data S 20 → 13), so a table row is about 22px instead of 37px.
+Text stops at 10px so it stays readable; spacing halves. The derived tokens (`--typography-*`,
+`--space-control-*`) are redeclared in the compact file because a custom property resolves where it is
+declared, so overriding only `--font-size-14` would not reach them.
+
+export const DensitySample = ({ density }) => (
+  <div data-density={density} style={{ display: 'flex', gap: 'var(--space-8)', alignItems: 'baseline', padding: 'var(--space-12)', background: 'var(--color-surface-subtle)', borderRadius: 4 }}>
+    <span style={{ fontFamily: 'var(--typography-label-s-font-family)', fontSize: 'var(--typography-label-s-font-size)', color: 'var(--color-text-subtle)' }}>EUR/USD</span>
+    <span style={{ fontFamily: 'var(--typography-data-m-font-family)', fontSize: 'var(--typography-data-m-font-size)', color: 'var(--color-text-default)' }}>1.0894</span>
+    <span style={{ fontFamily: 'var(--typography-data-s-font-family)', fontSize: 'var(--typography-data-s-font-size)', color: 'var(--color-text-subtle)' }}>{density}</span>
+  </div>
+);
+
+<div style={{ display: 'flex', gap: 16, alignItems: 'flex-start' }}>
+  <DensitySample density="default" />
+  <DensitySample density="compact" />
+</div>

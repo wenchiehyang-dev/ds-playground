@@ -24,10 +24,10 @@ const utc = (iso: string) => new Date(`${iso}T00:00:00Z`);
 const monthFormat = new Intl.DateTimeFormat('en-GB', { month: 'short', timeZone: 'UTC' });
 const dayFormat = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
 
-/** 3–5 round values covering [min, max]. */
-function niceTicks(min: number, max: number) {
+/** Round values covering [min, max]: about `target` intervals, so the line uses most of the height. */
+function niceTicks(min: number, max: number, target: number) {
   const span = max - min || Math.abs(max) * 0.01 || 1;
-  const raw = span / 3;
+  const raw = span / target;
   const magnitude = 10 ** Math.floor(Math.log10(raw));
   const norm = raw / magnitude;
   const step = (norm <= 1 ? 1 : norm <= 2 ? 2 : norm <= 2.5 ? 2.5 : norm <= 5 ? 5 : 10) * magnitude;
@@ -71,9 +71,9 @@ function useWidth<T extends HTMLElement>() {
 
 /**
  * Line chart for one time series: `--color-dataviz-primary` line over a 24%→0% vertical gradient area,
- * 3–5 `--color-dataviz-grid` gridlines with y labels, month (or week) ticks, and the series labeled
+ * `--color-dataviz-grid` gridlines (about one per 32px of height) with y labels, month (or week) ticks, and the series labeled
  * directly at its end (name + last value) instead of a legend.
- * Fills its container's width; set `height` in px. Text uses `--font-size-11` in `--color-text-subtle`.
+ * Fills its container's width; set `height` in px. Axes and the end value use Data XS (Roboto Mono); the series name uses Label XS.
  */
 export function LineChart({ points, label, formatValue = fourDecimals, height = 240 }: LineChartProps) {
   const [ref, width] = useWidth<HTMLDivElement>();
@@ -82,7 +82,8 @@ export function LineChart({ points, label, formatValue = fourDecimals, height = 
   if (points.length < 2) return <div ref={ref} className={styles.root} style={{ height }} />;
 
   const values = points.map((p) => p.value);
-  const ticks = niceTicks(Math.min(...values), Math.max(...values));
+  // One gridline per ~32px of plot height (2–4 intervals), so labels never crowd in short charts.
+  const ticks = niceTicks(Math.min(...values), Math.max(...values), Math.min(4, Math.max(2, Math.floor((height - PAD.top - PAD.bottom) / 32))));
   const lo = ticks[0];
   const hi = ticks[ticks.length - 1];
   const plotW = Math.max(width - PAD.left - PAD.right, 0);
