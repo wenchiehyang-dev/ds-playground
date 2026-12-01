@@ -3,9 +3,6 @@
   align-items: center;
   justify-content: center;
   gap: var(--space-8);
-  font-family: var(--font-family-sans);
-  font-weight: var(--font-weight-medium);
-  line-height: var(--font-line-height-tight);
   border: var(--border-width-default) solid transparent;
   border-radius: var(--radius-control);
   cursor: pointer;
@@ -21,13 +18,22 @@
   opacity: 0.5; /* gap: no disabled tokens in Figma yet */
 }
 
+/* Label styles at medium weight: buttons are one of the few places that use 500. */
 .md {
-  font-size: var(--font-size-16);
+  font-family: var(--typography-label-l-font-family);
+  font-size: var(--typography-label-l-font-size);
+  line-height: var(--typography-label-l-line-height);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--typography-label-l-letter-spacing);
   padding: var(--space-control-y) var(--space-control-x);
 }
 
 .sm {
-  font-size: var(--font-size-14);
+  font-family: var(--typography-label-m-font-family);
+  font-size: var(--typography-label-m-font-size);
+  line-height: var(--typography-label-m-line-height);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--typography-label-m-letter-spacing);
   padding: var(--space-4) var(--space-12);
 }
 

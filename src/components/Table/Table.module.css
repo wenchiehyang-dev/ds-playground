@@ -6,9 +6,11 @@
 .table {
   width: 100%;
   border-collapse: collapse;
-  font-family: var(--font-family-sans);
-  font-size: var(--font-size-14);
-  line-height: var(--font-line-height-tight);
+  font-family: var(--typography-body-m-font-family);
+  font-size: var(--typography-body-m-font-size);
+  line-height: var(--typography-body-m-line-height);
+  font-weight: var(--typography-body-m-font-weight);
+  letter-spacing: var(--typography-body-m-letter-spacing);
   color: var(--color-text-default);
   font-variant-numeric: tabular-nums;
 }
@@ -31,13 +33,26 @@
 }
 
 .th {
-  font-weight: var(--font-weight-semibold);
+  font-family: var(--typography-label-s-font-family);
+  font-size: var(--typography-label-s-font-size);
+  line-height: var(--typography-label-s-line-height);
+  font-weight: var(--typography-label-s-font-weight);
+  letter-spacing: var(--typography-label-s-letter-spacing);
   color: var(--color-text-subtle);
   white-space: nowrap;
   background: var(--color-surface-subtle);
 }
 
 .end { text-align: end; }
+
+/* Number cells: Data S (Roboto Mono). Headers of number columns stay Label S. */
+.td.end {
+  font-family: var(--typography-data-s-font-family);
+  font-size: var(--typography-data-s-font-size);
+  line-height: var(--typography-data-s-line-height);
+  font-weight: var(--typography-data-s-font-weight);
+  letter-spacing: var(--typography-data-s-letter-spacing);
+}
 
 .row:last-child .td { border-bottom: none; }
 

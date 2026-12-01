@@ -4,8 +4,12 @@ import styles from './Heading.module.css';
 export type HeadingProps = HTMLAttributes<HTMLHeadingElement> & {
   /** 1 = page title (32px, one per screen). 2 = section title (24px). Widget titles come from Card's `title`. */
   level?: 1 | 2;
-  /** Visual size, independent of the level. Defaults to lg for level 1, md for level 2. sm (20px) fits a slim app top bar. */
-  size?: 'lg' | 'md' | 'sm';
+  /**
+   * Visual size, independent of the level: one Display style each (Archivo 80%, 600).
+   * xl = Display XL 40px (dashboard hero), lg = Display L 32px, md = Display M 24px,
+   * sm = Display S 20px (slim app top bar), xs = Display XS 16px. Defaults to lg for level 1, md for level 2.
+   */
+  size?: 'xl' | 'lg' | 'md' | 'sm' | 'xs';
 };
 
 /**
