@@ -1,5 +1,7 @@
 import type { Preview } from '@storybook/react-vite';
 import '@fontsource-variable/inter';
+import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource-variable/roboto-mono';
 import '../src/tokens/index.css';
 import './preview.css';
 

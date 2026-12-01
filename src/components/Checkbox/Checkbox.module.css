@@ -28,7 +28,11 @@
 }
 
 .label {
-  font-size: var(--font-size-16);
+  font-family: var(--typography-body-l-font-family);
+  font-size: var(--typography-body-l-font-size);
+  line-height: var(--typography-body-l-line-height);
+  font-weight: var(--typography-body-l-font-weight);
+  letter-spacing: var(--typography-body-l-letter-spacing);
   color: var(--color-text-default);
   cursor: pointer;
 }

@@ -3,13 +3,15 @@
   flex-direction: column;
   gap: var(--space-4);
   min-width: 0;
-  font-family: var(--font-family-sans);
   color: var(--color-text-default);
 }
 
 .label {
-  font-size: var(--font-size-13);
-  font-weight: var(--font-weight-medium);
+  font-family: var(--typography-label-s-font-family);
+  font-size: var(--typography-label-s-font-size);
+  line-height: var(--typography-label-s-line-height);
+  font-weight: var(--typography-label-s-font-weight);
+  letter-spacing: var(--typography-label-s-letter-spacing);
   color: var(--color-text-subtle);
 }
 
@@ -18,20 +20,32 @@
   align-items: baseline;
   gap: var(--space-4);
   margin: 0;
-  line-height: var(--font-line-height-tight);
 }
 
-.value {
-  font-weight: var(--font-weight-semibold);
-  font-variant-numeric: tabular-nums;
-  letter-spacing: var(--font-letter-spacing-tight);
-}
+.value { font-variant-numeric: tabular-nums; }
 
-.md .value { font-size: var(--font-size-24); }
-.lg .value { font-size: var(--font-size-40); }
+/* Data M in cards, Data L for the hero number. */
+.md .value {
+  font-family: var(--typography-data-m-font-family);
+  font-size: var(--typography-data-m-font-size);
+  line-height: var(--typography-data-m-line-height);
+  font-weight: var(--typography-data-m-font-weight);
+  letter-spacing: var(--typography-data-m-letter-spacing);
+}
+.lg .value {
+  font-family: var(--typography-data-l-font-family);
+  font-size: var(--typography-data-l-font-size);
+  line-height: var(--typography-data-l-line-height);
+  font-weight: var(--typography-data-l-font-weight);
+  letter-spacing: var(--typography-data-l-letter-spacing);
+}
 
 .unit {
-  font-size: var(--font-size-13);
+  font-family: var(--typography-label-s-font-family);
+  font-size: var(--typography-label-s-font-size);
+  line-height: var(--typography-label-s-line-height);
+  font-weight: var(--typography-label-s-font-weight);
+  letter-spacing: var(--typography-label-s-letter-spacing);
   color: var(--color-text-subtle);
 }
 
@@ -40,8 +54,11 @@
   align-items: baseline;
   gap: var(--space-4);
   margin: 0;
-  font-size: var(--font-size-13);
-  font-weight: var(--font-weight-medium);
+  font-family: var(--typography-data-xs-font-family);
+  font-size: var(--typography-data-xs-font-size);
+  line-height: var(--typography-data-xs-line-height);
+  font-weight: var(--typography-data-xs-font-weight);
+  letter-spacing: var(--typography-data-xs-letter-spacing);
   font-variant-numeric: tabular-nums;
 }
 

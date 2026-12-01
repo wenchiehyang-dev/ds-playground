@@ -2,8 +2,9 @@
   display: inline-flex;
   align-items: baseline;
   gap: var(--space-4);
-  font-family: var(--font-family-sans);
-  font-weight: var(--font-weight-medium);
+  /* Data family and weight; the size comes from the surrounding text (a Data style). */
+  font-family: var(--font-family-mono);
+  font-weight: var(--font-weight-light);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }

@@ -1,12 +1,46 @@
 .heading {
   margin: 0;
-  font-family: var(--font-family-sans);
-  font-weight: var(--font-weight-semibold);
-  line-height: var(--font-line-height-tight);
   color: var(--color-text-default);
 }
 
-/* 24px and up: tight letter-spacing. */
-.lg { font-size: var(--font-size-32); letter-spacing: var(--font-letter-spacing-tight); }
-.md { font-size: var(--font-size-24); letter-spacing: var(--font-letter-spacing-tight); }
-.sm { font-size: var(--font-size-20); letter-spacing: var(--font-letter-spacing-normal); }
+/* One Display style per size: Archivo 80% width, 600. */
+.xl {
+  font-family: var(--typography-display-xl-font-family);
+  font-size: var(--typography-display-xl-font-size);
+  line-height: var(--typography-display-xl-line-height);
+  font-weight: var(--typography-display-xl-font-weight);
+  letter-spacing: var(--typography-display-xl-letter-spacing);
+  font-stretch: var(--typography-display-xl-font-stretch);
+}
+.lg {
+  font-family: var(--typography-display-l-font-family);
+  font-size: var(--typography-display-l-font-size);
+  line-height: var(--typography-display-l-line-height);
+  font-weight: var(--typography-display-l-font-weight);
+  letter-spacing: var(--typography-display-l-letter-spacing);
+  font-stretch: var(--typography-display-l-font-stretch);
+}
+.md {
+  font-family: var(--typography-display-m-font-family);
+  font-size: var(--typography-display-m-font-size);
+  line-height: var(--typography-display-m-line-height);
+  font-weight: var(--typography-display-m-font-weight);
+  letter-spacing: var(--typography-display-m-letter-spacing);
+  font-stretch: var(--typography-display-m-font-stretch);
+}
+.sm {
+  font-family: var(--typography-display-s-font-family);
+  font-size: var(--typography-display-s-font-size);
+  line-height: var(--typography-display-s-line-height);
+  font-weight: var(--typography-display-s-font-weight);
+  letter-spacing: var(--typography-display-s-letter-spacing);
+  font-stretch: var(--typography-display-s-font-stretch);
+}
+.xs {
+  font-family: var(--typography-display-xs-font-family);
+  font-size: var(--typography-display-xs-font-size);
+  line-height: var(--typography-display-xs-line-height);
+  font-weight: var(--typography-display-xs-font-weight);
+  letter-spacing: var(--typography-display-xs-letter-spacing);
+  font-stretch: var(--typography-display-xs-font-stretch);
+}

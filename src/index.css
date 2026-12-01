@@ -8,9 +8,12 @@ body,
 
 body {
   margin: 0;
-  font-family: var(--font-family-sans);
-  font-size: var(--font-size-16);
-  line-height: var(--font-line-height-normal);
+  /* Body L: Inter Light 16/24. */
+  font-family: var(--typography-body-l-font-family);
+  font-size: var(--typography-body-l-font-size);
+  line-height: var(--typography-body-l-line-height);
+  font-weight: var(--typography-body-l-font-weight);
+  letter-spacing: var(--typography-body-l-letter-spacing);
   color: var(--color-text-default);
   background: var(--color-surface-default);
   -webkit-font-smoothing: antialiased;

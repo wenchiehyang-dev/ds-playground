@@ -8,7 +8,7 @@ const meta = {
   argTypes: {
     children: { control: 'text', description: 'Heading text.' },
     level: { control: 'inline-radio', options: [1, 2] },
-    size: { control: 'inline-radio', options: ['lg', 'md', 'sm'], description: 'Visual size only. Default: lg for level 1, md for level 2.' },
+    size: { control: 'inline-radio', options: ['xl', 'lg', 'md', 'sm', 'xs'], description: 'Visual size only, one Display style each (XL 40, L 32, M 24, S 20, XS 16). Default: lg for level 1, md for level 2.' },
   },
 } satisfies Meta<typeof Heading>;
 export default meta;

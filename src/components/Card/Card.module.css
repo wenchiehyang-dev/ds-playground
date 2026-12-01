@@ -7,7 +7,6 @@
   max-width: var(--size-card-max-width);
   gap: var(--space-12);
   padding: var(--space-24);
-  font-family: var(--font-family-sans);
   color: var(--color-text-default);
   background: var(--color-surface-default);
   border: var(--border-width-default) solid var(--color-border-subtle);
@@ -41,14 +40,6 @@
   margin-left: auto;
 }
 
-.title {
-  font-size: var(--font-size-14);
-}
-
-.compact .body {
-  font-size: var(--font-size-14);
-}
-
 .header {
   display: flex;
   align-items: center;
@@ -66,16 +57,40 @@
 
 .title {
   margin: 0;
-  font-size: var(--font-size-20);
-  font-weight: var(--font-weight-semibold);
-  line-height: var(--font-line-height-tight);
+  font-family: var(--typography-display-s-font-family);
+  font-size: var(--typography-display-s-font-size);
+  line-height: var(--typography-display-s-line-height);
+  font-weight: var(--typography-display-s-font-weight);
+  letter-spacing: var(--typography-display-s-letter-spacing);
+  font-stretch: var(--typography-display-s-font-stretch);
 }
 
 .body {
   flex: 1 1 auto;
   min-height: 0;
-  font-size: var(--font-size-16);
-  line-height: var(--font-line-height-normal);
+  font-family: var(--typography-body-l-font-family);
+  font-size: var(--typography-body-l-font-size);
+  line-height: var(--typography-body-l-line-height);
+  font-weight: var(--typography-body-l-font-weight);
+  letter-spacing: var(--typography-body-l-letter-spacing);
+}
+
+/* Compact density: smaller title and body. After the defaults so they win. */
+.compact .title {
+  font-family: var(--typography-display-xs-font-family);
+  font-size: var(--typography-display-xs-font-size);
+  line-height: var(--typography-display-xs-line-height);
+  font-weight: var(--typography-display-xs-font-weight);
+  letter-spacing: var(--typography-display-xs-letter-spacing);
+  font-stretch: var(--typography-display-xs-font-stretch);
+}
+
+.compact .body {
+  font-family: var(--typography-body-m-font-family);
+  font-size: var(--typography-body-m-font-size);
+  line-height: var(--typography-body-m-line-height);
+  font-weight: var(--typography-body-m-font-weight);
+  letter-spacing: var(--typography-body-m-letter-spacing);
 }
 
 .footer {

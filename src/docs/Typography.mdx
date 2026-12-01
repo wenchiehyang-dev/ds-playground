@@ -1,54 +1,97 @@
-import { Meta, Typeset } from '@storybook/addon-docs/blocks';
+import { Meta } from '@storybook/addon-docs/blocks';
 
 <Meta title="Foundations/Typography" />
 
+export const groups = [
+  { name: 'Display', note: 'Archivo, 80% width, 600. Titles and headings.', rows: [
+    ['xl', '40 / 44', '−2%', 'Market overview', 'Dashboard and page hero title (Heading size xl)'],
+    ['l', '32 / 36', '−2%', 'Price alerts', 'Page title (Heading level 1)'],
+    ['m', '24 / 28', '−1.5%', 'Biggest movers today', 'Section heading (Heading level 2)'],
+    ['s', '20 / 24', '−1%', 'Currency detail · EUR/GBP', 'Card title'],
+    ['xs', '16 / 20', '−0.5%', 'Notification settings', 'Compact card and panel title'],
+  ]},
+  { name: 'Body', note: 'Inter Light (300). Running text.', rows: [
+    ['l', '16 / 24', '0', 'Get notified when a euro exchange rate crosses the level you set.', 'Default body text, inputs'],
+    ['m', '14 / 20', '0', 'Rates are published by the ECB around 16:00 CET on business days.', 'Dense UI text, table text'],
+    ['s', '13 / 18', '0', 'Alerts check the rate every 15 minutes.', 'Helper and error text'],
+    ['xs', '12 / 16', '0', 'Last updated 1 Dec 2026, 11:42', 'Captions, timestamps'],
+  ]},
+  { name: 'Label', note: 'Inter Light (300). Buttons, tabs and nav items add font-weight medium (500).', rows: [
+    ['l', '16 / 20', '0', 'Create alert', 'Buttons and tabs (md)'],
+    ['m', '14 / 18', '0', 'Alert level', 'Form labels, small buttons and tabs'],
+    ['s', '13 / 16', '0', '30-day change', 'Table headers, badges, KPI labels, nav items'],
+    ['xs', '11 / 14', '+0.5%', 'Delayed · ECB', 'Tags, legends, tiny meta'],
+  ]},
+  { name: 'Data', note: 'Roboto Mono Light (300), tabular. Every displayed number.', rows: [
+    ['l', '40 / 44', '−2%', '1.0842', 'Hero KPI number (Stat size lg)'],
+    ['m', '24 / 28', '−1%', '1.0842  170.32', 'KPI values (Stat size md)'],
+    ['s', '14 / 20', '0', '0.8461  1,250,000.00', 'Table numbers (Table columns with align end), amounts'],
+    ['xs', '12 / 16', '0', '+0.21%  −0.0034', 'Changes, chart axes'],
+  ]},
+];
+
+export const sample = (group, size) => {
+  const p = `--typography-${group.toLowerCase()}-${size}`;
+  return {
+    fontFamily: `var(${p}-font-family)`,
+    fontSize: `var(${p}-font-size)`,
+    lineHeight: `var(${p}-line-height)`,
+    fontWeight: `var(${p}-font-weight)`,
+    letterSpacing: `var(${p}-letter-spacing)`,
+    fontStretch: group === 'Display' ? `var(${p}-font-stretch)` : undefined,
+    whiteSpace: 'pre-wrap',
+    color: 'var(--color-text-default)',
+  };
+};
+
 # Typography
 
-Shared by both brands. Hand-written in `tokens/hand/base.tokens.json` and `tokens/hand/extra.tokens.json`,
-because Figma doesn't have typography variables yet.
+Shared by both brands. Hand-written in `tokens/hand/base.tokens.json` (Figma's free plan can't export
+text styles), built to CSS variables in `src/tokens/primitives.css`.
 
-## Font
+**17 styles in 4 groups.** Each style is a set of tokens that always go together:
 
-`--font-family-sans` = `'Inter Variable', system-ui, sans-serif`. Inter is self-hosted with
-`@fontsource-variable/inter`, imported once in the app entry (`src/main.tsx`) and in `.storybook/preview.tsx`.
+```css
+font-family: var(--typography-body-m-font-family);
+font-size: var(--typography-body-m-font-size);
+line-height: var(--typography-body-m-line-height);
+font-weight: var(--typography-body-m-font-weight);
+letter-spacing: var(--typography-body-m-letter-spacing);
+/* Display styles add: font-stretch: var(--typography-display-m-font-stretch); */
+```
 
-## Sizes
+Don't mix sizes from one style with line heights from another. Components already set their own styles;
+screens only need these for text they style themselves.
 
-| Token | Value | Used for |
-|---|---|---|
-| `--font-size-11` | 11px | Micro text: axis ticks, nav badges |
-| `--font-size-12` | 12px | Badge, secondary metadata |
-| `--font-size-13` | 13px | Dense UI: nav items, segmented tabs, stat labels |
-| `--font-size-14` | 14px | Labels, helper text, small buttons, tables, compact card titles |
-| `--font-size-16` | 16px | Body, inputs, buttons |
-| `--font-size-20` | 20px | Card title (default density) |
-| `--font-size-24` | 24px | Section heading (`Heading level={2}`), `Stat size="md"` |
-| `--font-size-32` | 32px | Page title (`Heading`) |
-| `--font-size-40` | 40px | Headline numbers (`Stat size="lg"`) |
-| `--font-weight-regular / medium / semibold` | 400 / 500 / 600 | Body / controls / titles |
-| `--font-line-height-tight / normal` | 1.25 / 1.5 | Controls and titles / body text |
+<div style={{ display: 'grid', gap: 32, marginTop: 24 }}>
+  {groups.map((g) => (
+    <section key={g.name}>
+      <h2 style={{ margin: '0 0 4px' }}>{g.name}</h2>
+      <p style={{ margin: '0 0 12px' }}>{g.note}</p>
+      {g.rows.map(([size, metrics, tracking, text, use]) => (
+        <div key={size} style={{ display: 'grid', gridTemplateColumns: '7em minmax(0, 1fr) 16em', gap: 16, alignItems: 'baseline', padding: '12px 0', borderTop: '1px solid var(--color-border-subtle)' }}>
+          <code>{g.name.toLowerCase()}-{size}</code>
+          <span style={sample(g.name, size)}>{text}</span>
+          <span style={{ fontSize: 13 }}>{metrics} · {tracking}<br />{use}</span>
+        </div>
+      ))}
+    </section>
+  ))}
+</div>
 
-<Typeset
-  fontFamily="var(--font-family-sans)"
-  fontSizes={['11px', '13px', '14px', '16px', '20px', '24px', '32px', '40px']}
-  fontWeight={500}
-  sampleText="EUR/USD 1.0957"
-/>
+## Fonts
 
-## Letter-spacing
+- `--font-family-display`: `'Archivo Variable', 'Arial Narrow', sans-serif`, from `@fontsource-variable/archivo/wdth.css` (width axis 62–125%)
+- `--font-family-sans`: `'Inter Variable', system-ui, sans-serif`, from `@fontsource-variable/inter`
+- `--font-family-mono`: `'Roboto Mono Variable', ui-monospace, monospace`, from `@fontsource-variable/roboto-mono`
+- `--font-stretch-display`: `80%`, the Archivo width for every Display style
+- `--font-weight-light / medium / semibold`: 300 / 500 / 600 for Body, Label, Data / buttons, tabs, nav / Display
 
-| Token | Value | Used for |
-|---|---|---|
-| `--font-letter-spacing-tight` | -0.02em | Numbers and headings at 24px and up (`Heading`, `Stat`) |
-| `--font-letter-spacing-normal` | 0 | Everything else |
+All three are imported once in the app entry (`src/main.tsx`) and in `.storybook/preview.tsx`.
+The older single tokens (`--font-size-*`, `--font-line-height-*`, `--font-letter-spacing-*`) still
+exist because the styles are built from them, but new CSS should use a style.
 
 ## Numbers
 
-Every displayed number uses tabular figures (`font-variant-numeric: tabular-nums`) so digits line up
-in columns and don't jump when values update. The app and Storybook set it on `body`; components that
-show numbers (`Stat`, `Delta`, `Table`) also set it themselves. Fixed decimals: 4 for FX rates, 2 for %.
-
-<div style={{ fontFamily: 'var(--font-family-sans)', fontSize: 24, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
-  <div style={{ fontVariantNumeric: 'proportional-nums' }}>Proportional<br />1.1111<br />0.8350</div>
-  <div style={{ fontVariantNumeric: 'tabular-nums' }}>Tabular<br />1.1111<br />0.8350</div>
-</div>
+Every displayed number uses a Data style (Roboto Mono) and tabular figures, so digits line up in
+columns and don't jump when values update. Fixed decimals: 4 for FX rates, 2 for %.

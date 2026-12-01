@@ -17,7 +17,12 @@ not in Storybook. Storybook only documents the design system.
 3. **Use only documented props.** If a prop is not in the docs, it does not exist.
 4. **Tokens only.** Screen CSS (a CSS Module next to the screen) is for layout: flex/grid, gap,
    padding, max-width. Values must be CSS variables: `var(--space-*)`, `var(--color-*)`,
-   `var(--font-*)`, `var(--size-*)`. No hex, rgb, named colors, px or rem (0 is fine).
+   `var(--typography-*)`, `var(--font-*)`, `var(--size-*)`. No hex, rgb, named colors, px or rem (0 is fine).
+   **Text:** components already set their own text styles. For text a screen styles itself, use one of
+   the 17 styles (Foundations/Typography) and set all of its tokens together:
+   `font-family`, `font-size`, `line-height`, `font-weight`, `letter-spacing` from
+   `--typography-<group>-<size>-*` (Display also has `font-stretch`). Display (xl–xs) = titles,
+   Body (l–xs) = running text, Label (l–xs) = short UI text, Data (l–xs) = every number.
    Prefer semantic colors (`--color-text-subtle`) over the raw palette (`--color-blue-600`).
    **Icons:** lucide-react only. Size 16, `strokeWidth` 1.75, `currentColor`, `aria-hidden` when next
    to a text label. Pass the icon component to design system props (`icon={Search}`); for an icon placed
@@ -67,7 +72,7 @@ the rules above describe *what* it may be built from.
 5. **Surfaces.** The page background differs from the widget background, so widgets read as groups:
    page on `--color-surface-page`, widgets as `Card elevation="raised"`. Inside a card, use
    `--color-surface-subtle` and `--color-border-subtle`; selected/active items use `--color-surface-accent`.
-6. **Numbers.** Tabular figures; right-aligned in tables; fixed decimals (4 for FX rates, 2 for %);
+6. **Numbers.** A Data style (Roboto Mono); tabular figures; right-aligned in tables; fixed decimals (4 for FX rates, 2 for %);
    an explicit + or − sign on changes. Up/down color (`--color-change-up/down`) goes **only** on
    change values (use `Delta`), never on the value itself.
 7. **Color.** The brand color (`--color-action-*`) is only for the primary action and the selected

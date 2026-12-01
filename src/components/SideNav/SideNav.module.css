@@ -38,8 +38,11 @@
   height: var(--space-32);
   padding: 0 var(--space-8);
   font: inherit;
-  font-size: var(--font-size-13);
+  font-family: var(--typography-label-s-font-family);
+  font-size: var(--typography-label-s-font-size);
+  line-height: var(--typography-label-s-line-height);
   font-weight: var(--font-weight-medium);
+  letter-spacing: var(--typography-label-s-letter-spacing);
   color: var(--color-text-subtle);
   text-align: start;
   background: none;
@@ -79,7 +82,11 @@
   padding: 0 var(--space-4);
   min-width: var(--space-16);
   box-sizing: border-box;
-  font-size: var(--font-size-11);
+  font-family: var(--typography-label-xs-font-family);
+  font-size: var(--typography-label-xs-font-size);
+  line-height: var(--typography-label-xs-line-height);
+  font-weight: var(--typography-label-xs-font-weight);
+  letter-spacing: var(--typography-label-xs-letter-spacing);
   font-variant-numeric: tabular-nums;
   text-align: center;
   color: var(--color-text-subtle);
@@ -90,7 +97,11 @@
 .footer {
   margin-top: auto;
   padding-inline: var(--space-8);
-  font-size: var(--font-size-11);
+  font-family: var(--typography-label-xs-font-family);
+  font-size: var(--typography-label-xs-font-size);
+  line-height: var(--typography-label-xs-line-height);
+  font-weight: var(--typography-label-xs-font-weight);
+  letter-spacing: var(--typography-label-xs-letter-spacing);
   color: var(--color-text-subtle);
 }
 .collapsed .footer { display: none; }
