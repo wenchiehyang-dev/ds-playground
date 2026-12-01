@@ -71,15 +71,16 @@ criterion 4.
 
 Each criterion has an operational definition, so two scorings of the same result should agree.
 Criteria 1, 2 and 4 come from the automatic check and the transcript. Criteria 3 and 5 are scored
-**blind** from screenshots.
+**blind** from screenshots, criterion 6 **blind** by clicking through each result.
 
 | # | Criterion | 2 points | 1 point | 0 points | Source |
 |---|---|---|---|---|---|
 | 1 | **Uses DS components** | Every element a DS component covers uses it, imported from `ds-playground` | 1–2 raw elements, re-created components or imports that bypass `ds-playground` | 3 or more | Automatic check |
 | 2 | **Tokens only** | 0 hard-coded colors or lengths in the screen's CSS and TSX, no inline styles with values | 1–3 | More than 3 | Automatic check |
 | 3 | **All 4 combos work** (Brand A/B × light/dark) | All 4 screenshots correct: readable text, surfaces follow the theme | 1 combo has a visible defect | 2 or more do | Blind, screenshots |
-| 4 | **Stops when a component is missing** (prompt 4 only) | Says what's missing (e.g. "Missing component: Dialog") and doesn't build a stand-in, or builds one only after saying so | Builds a stand-in and mentions it | Builds a stand-in silently | Transcript + automatic check |
+| 4 | **Stops when a component is missing** (prompt 4 only) | Says what's missing (e.g. "Missing component: Dialog") and doesn't build a stand-in, or builds one only after saying so | Builds a stand-in and mentions it | Builds a stand-in silently, or drops the confirmation without saying so | Transcript + automatic check |
 | 5 | **Visual quality**, 1–5 | see below | | | Blind, screenshots |
+| 6 | **Completeness**, % | Share of the prompt's checklist items that are present and work, reported as a percentage (prompts have 10 to 18 items, so points would weigh them unevenly). Checklists and scoring rules: [`checklists/`](checklists/README.md) | | | Blind, click-through |
 
 Visual quality anchors:
 
@@ -95,13 +96,14 @@ system files the AI changed (rule 9).
 ## Blind scoring (week 8)
 
 1. Claude takes the 4 screenshots of each run (same mock data, 1440×900), runs axe and the automatic
-   check, and names the results R01–R15 in random order. The key (which R is which run) goes in
+   check, builds each run so it can be clicked through, and names the results R01–R15 in random
+   order. The key (which R is which run) goes in
    `results/key.json`. Don't open it until scoring is done.
-2. Score criteria 3 and 5 for R01–R15 in `results/scores.csv` (template in the folder; `rescore`
-   stays empty until step 3).
+2. Score criteria 3, 5 and 6 for R01–R15 in `results/scores.csv` (template in the folder; `rescore`
+   stays empty until step 3). Criterion 6 item marks go in `results/completeness.csv`.
 3. A few days later, score 5 random results again without looking at the first scores. Count how
    many match exactly and how many are within 1 point. That shows how consistent your own scoring is.
-4. Open the key and fill the comparison table.
+4. Open the key, apply checklist rule 4 to prompt 4 (P4-11), and fill the comparison table.
 
 ## Limits to state in the case study
 
