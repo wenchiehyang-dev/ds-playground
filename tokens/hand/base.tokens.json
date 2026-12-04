@@ -662,6 +662,14 @@
         },
         "$description": "Max width of a card, so text lines stay readable (~60-70 characters)."
       }
+    },
+    "icon": {
+      "$type": "dimension",
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      },
+      "$description": "Icon and checkbox size (lucide icons are 16). Not part of the density scale, so icons and checkboxes keep their size in compact screens."
     }
   }
 }

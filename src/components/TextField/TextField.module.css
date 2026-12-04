@@ -43,7 +43,7 @@
   border-radius: var(--radius-control);
 }
 
-.withIcon { padding-left: calc(var(--space-12) + var(--space-16) + var(--space-8)); }
+.withIcon { padding-left: calc(var(--space-12) + var(--size-icon) + var(--space-8)); }
 
 .visuallyHidden {
   position: absolute;

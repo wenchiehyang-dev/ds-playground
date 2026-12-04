@@ -9,8 +9,8 @@
    color): same as action/primary in light, but lighter in dark, so the checked box keeps 3:1
    against a dark surface (action/primary is only ~2.7-2.9:1 there). */
 .input {
-  width: var(--space-16);
-  height: var(--space-16);
+  width: var(--size-icon);
+  height: var(--size-icon);
   margin: 0;
   accent-color: var(--color-border-focus);
   cursor: pointer;
