@@ -24,6 +24,7 @@ screenshot with live Frankfurter data.
 | 5 | Dark mode (brand × light/dark) | `proto-05-dark-mode` | 29 Nov | [05](prompts/05-dark-mode.md) | [05](img/05-dashboard-dark-mode.png) |
 | 6 | Restyle: "fintech terminal" look + review fixes | `proto-06-restyle` | 29 Nov | [06](prompts/06-restyle.md) | [dark](img/06-dashboard-restyle-dark.png), [Brand B light](img/06-dashboard-restyle-brand-b-light.png) |
 | 7 | Typography: Archivo 80%, Inter Light, Roboto Mono, 17 styles | `ds-04-typography` (after merge) | 1 Dec | n/a (chat previews first, then code) | [07](img/07-dashboard-typography.png), [Brand B dark](img/07-dashboard-typography-brand-b-dark.png) |
+| 8 | FX dashboard, compact density on every screen, dark by default (before layout components) | `proto-07-fx-dashboard` (after merge) | 1 + 4 Dec | Not saved yet (1 Dec Mac session) | [FX](img/08-fx-dashboard.png), [market, compact](img/08-market-dashboard-compact.png) |
 
 ## Versions
 
@@ -115,6 +116,43 @@ Decisions along the way:
   than Roboto Condensed, 80% is narrower, which is what "slightly more condensed" asked for.
 - Data L (40px) added so the hero KPI number keeps its size.
 
+### 8. FX dashboard and compact density (before layout components)
+
+Workflow v1, screen 1. Built in a Claude Code session on my Mac on 1 Dec (about 10:00 to 14:07),
+finished on 4 Dec in a cloud session (PR #9). New in the design system: LineChart, Sparkline,
+Skeleton, StateMessage, and a compact density scale (`data-density="compact"`). On 4 Dec every
+screen switched to compact, and the viewer opens in dark.
+
+Review fixes on 4 Dec: widgets now fill the stage height in every state; table sparklines muted
+so the EUR/USD chart is the one primary series; a `--size-icon` token, because compact halved the
+checkbox and the search icon (both were sized with `--space-16`).
+
+**What the screens look like without layout components.** This version is the "before" for the
+next step. The design system has 16 components, all of them content (buttons, fields, cards,
+tables, charts); none for page layout. So each screen writes its own layout CSS, and the two
+dashboards solve the same problems differently (measured at 1440×900, Brand A dark, 4 Dec):
+
+| | FX dashboard | Market dashboard |
+|---|---|---|
+| Layout CSS | 283 lines | 473 lines |
+| Gap between widgets | 4px (`--space-8`) | 8px (`--space-16`) |
+| Page padding | 4px | 12px |
+| Side panel | 357px (¼ of the width), fixed | 326px (3 of 12 columns), fixed |
+| Close or resize the side panel | No | No |
+| Column edges line up across rows | No: KPI row is 6 × 2 columns, the body below splits 7 : 5 | No: converter and movers start at 784px, under no KPI edge |
+| Fills the height | Yes (after the 4 Dec fix) | No: empty band under the widgets |
+| Scrolling | At 1280×720 the main area scrolls with a hidden scrollbar | Main area scrolls on its own |
+
+Same tokens, same rules, two different answers to "page with widgets and a side panel".
+Guideline 3 ("edges align") was in CLAUDE.md and the AI ran its screenshot self-check, and the
+edges still don't align. The self-check only sees static screenshots, so it can't catch a panel
+that won't close or a scroll area that hides its scrollbar.
+
+Next (decided 4 Dec): add layout components (AppShell, SidePanel, WidgetGrid), then build the
+Watchlist with them, so this version and the Watchlist compare before and after.
+
+To do: save the 1 Dec prompt as `prompts/08-fx-dashboard.md`.
+
 ## Observations so far (draft: rewrite in my own words)
 
 1. The design system caps what the AI can make. With 12 tokens the screen looked like a
@@ -128,6 +166,9 @@ Decisions along the way:
    and contrast targets, and needed fewer rounds.
 5. Design decisions stay with me: what to emphasize, which reference to follow, and which
    trade-offs to accept (contrast vs. the reference's dim grays).
+6. Layout is the next cap. Content components made screens consistent; layout written per screen
+   is where spacing, alignment and interaction drift (version 8). A rule in text didn't fix it;
+   a component should.
 
 ## Open an old version
 
