@@ -45,8 +45,8 @@ not in Storybook. Storybook only documents the design system.
 7. **All four combos (Brand A/B × light/dark) must work.** Never hard-code a brand or theme color,
    and never check the theme in code: dark mode is token-only (`data-theme="dark"` next to
    `data-brand` swaps the semantic tokens). The viewer's Brand and Theme pickers (or `?brand=b`,
-   `?theme=dark` in the URL) switch them; check all four. A screen meant to open in dark sets
-   `defaultTheme: 'dark'` in its registry entry. Use `--color-text-danger` for error text and
+   `?theme=light` in the URL) switch them; check all four. The viewer opens every screen in dark;
+   a screen meant to open in light sets `defaultTheme: 'light'` in its registry entry. Use `--color-text-danger` for error text and
    `--color-border-focus` for focus rings and selected states (not `--color-action-primary`).
 8. **Look at it before you say it's done.** After building or changing a screen, open it in the
    prototype viewer with the Playwright MCP and take a screenshot in each of the four combos

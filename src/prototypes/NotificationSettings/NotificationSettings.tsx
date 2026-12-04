@@ -35,7 +35,7 @@ function PriceAlerts() {
 
 export function NotificationSettings() {
   return (
-    <main className={styles.page}>
+    <main className={styles.page} data-density="compact">
       <div className={styles.content}>
         <Tabs
           aria-label="Notification settings"

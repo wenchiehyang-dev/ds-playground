@@ -46,7 +46,7 @@ export function MarketDashboardView({ state, onRetry }: ViewProps) {
   const matches = (code: string, name: string) => !q || code.toLowerCase().includes(q) || name.toLowerCase().includes(q);
 
   return (
-    <div className={styles.app}>
+    <div className={styles.app} data-density="compact">
       <SideNav
         items={NAV}
         value={page}

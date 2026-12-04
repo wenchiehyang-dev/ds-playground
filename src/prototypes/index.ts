@@ -3,7 +3,7 @@
 //   #/<slug>             the prototype
 //   #/<slug>/<variant>   one of its variants (e.g. a loading or error state)
 //   ...?brand=b          the same, in Brand B
-//   ...?theme=dark       the same, in dark (overrides defaultTheme)
+//   ...?theme=light      the same, in light (overrides defaultTheme; screens open in dark by default)
 import type { ComponentType } from 'react';
 import { ExampleSignIn } from './ExampleSignIn/ExampleSignIn';
 import { FxDashboard } from './FxDashboard/FxDashboard';
@@ -26,7 +26,7 @@ export type Prototype = {
   /** One line, shown on the index page. */
   description: string;
   component: ComponentType;
-  /** Theme the viewer opens it in. Default: light. Both themes must still work. */
+  /** Theme the viewer opens it in. Default: dark. Both themes must still work. */
   defaultTheme?: 'light' | 'dark';
   /** Optional fixed states worth reviewing, e.g. loading, error, empty. */
   variants?: PrototypeVariant[];

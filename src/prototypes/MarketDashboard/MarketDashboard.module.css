@@ -356,7 +356,7 @@
 
 .moverItem {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto calc(var(--space-32) * 2.5);
+  grid-template-columns: minmax(0, 1fr) auto calc(var(--space-32) * 4);
   align-items: baseline;
   gap: var(--space-12);
   padding: var(--space-8) 0;

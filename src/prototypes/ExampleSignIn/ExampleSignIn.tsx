@@ -5,7 +5,7 @@ import styles from './ExampleSignIn.module.css';
 // Components come from 'ds-playground'; the CSS module only does layout, with tokens.
 export function ExampleSignIn() {
   return (
-    <main className={styles.page}>
+    <main className={styles.page} data-density="compact">
       <Card
         title="Sign in"
         footer={<Button>Sign in</Button>}
