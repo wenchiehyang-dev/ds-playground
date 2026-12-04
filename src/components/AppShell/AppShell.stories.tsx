@@ -16,6 +16,7 @@ const Widget = ({ title }: { title: string }) => (
 
 const nav = (
   <SideNav
+    collapsible
     value="overview"
     onChange={() => {}}
     header="Product name"

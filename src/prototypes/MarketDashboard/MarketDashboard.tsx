@@ -56,6 +56,7 @@ export function MarketDashboardView({ state, onRetry }: ViewProps) {
       data-density="compact"
       nav={
         <SideNav
+          collapsible
           items={NAV}
           value={page}
           onChange={navigate}

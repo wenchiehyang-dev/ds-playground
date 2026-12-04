@@ -1,15 +1,18 @@
+/* A raised card, the same surface as SidePanel, so both sides of AppShell read as one family.
+   Width and item height are size tokens (not the density scale): the nav keeps them in compact screens. */
 .nav {
   display: flex;
   flex-direction: column;
   gap: var(--space-16);
   box-sizing: border-box;
-  width: calc(var(--space-32) * 7);
+  width: var(--size-nav-width);
   height: 100%;
-  padding: var(--space-16) var(--space-12);
+  padding: var(--space-12);
   font-family: var(--font-family-sans);
   color: var(--color-text-default);
   background: var(--color-surface-default);
-  border-right: var(--border-width-default) solid var(--color-border-subtle);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-raised);
 }
 
 .collapsed {
@@ -17,8 +20,23 @@
   padding-inline: var(--space-8);
 }
 
-.header { padding-inline: var(--space-8); }
-.collapsed .header { padding-inline: 0; }
+/* Header and collapse button share the top row; collapsed, only the button stays (centered). */
+.top {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-8);
+}
+
+.collapsed .top { justify-content: center; }
+
+.header {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding-inline: var(--space-8);
+}
+
+.toggle { margin-left: auto; }
+.collapsed .toggle { margin-left: 0; }
 
 .list {
   display: flex;
@@ -35,7 +53,7 @@
   gap: var(--space-8);
   box-sizing: border-box;
   width: 100%;
-  height: var(--space-32);
+  height: var(--size-nav-item);
   padding: 0 var(--space-8);
   font: inherit;
   font-family: var(--typography-label-s-font-family);
@@ -104,7 +122,6 @@
   letter-spacing: var(--typography-label-xs-letter-spacing);
   color: var(--color-text-subtle);
 }
-.collapsed .footer { display: none; }
 
 .visuallyHidden {
   position: absolute;

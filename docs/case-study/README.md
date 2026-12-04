@@ -174,14 +174,22 @@ Same measurements as version 8 (1440×900, Brand A dark):
 | Gap between widgets | 4px | 8px | 8px | 8px |
 | Page padding | 4px | 8px | 12px | 8px |
 | Side panel | 357px, fixed | 320px, collapse + resize | 326px, fixed | 320px, collapse + resize |
+| Left nav | none | none | 112px, 16px items, fixed | 224px, 32px items, collapses to icons |
 | Column edges line up across rows | No | Yes | No | Yes |
 | Fills the height | Yes | Yes | No | Yes |
-| Scrolling at 1280×720 | Hidden scrollbar | Only main scrolls, scrollbar visible | Main scrolls | Fits, nothing scrolls |
+| Scrolling at 1280×720 | Hidden scrollbar | Only main scrolls, scrollbar visible | Main scrolls | Only main scrolls, scrollbar visible (grid reflows to full-width rows) |
 
 Interaction checks (Playwright, both screens): collapse and reopen by mouse and keyboard, drag
 and ←/→ resize stopping at 240/480px, 1280×720 scroll, Tab order nav → header → widgets →
 panel with a visible focus ring on every stop. All pass after one fix: focus was lost when the
 collapse button disappeared; it now moves to the button that replaces it.
+
+Review fix the same day: Wen saw the Market nav "not updated". Compact density had halved SideNav
+(width and item height used `--space-32`: 112px wide, 16px items), the same bug as the checkbox
+in version 8, and it was the only part of the frame that couldn't collapse. New size tokens
+`--size-nav-width` (224px) and `--size-nav-item` (32px) keep it fixed in every density; SideNav got
+`collapsible` and the same raised-card surface as SidePanel; AppShell now places nav, content and
+panel in one padded row. Lesson: a density scale has to say which sizes it must not touch.
 
 What the grid exposed: widgets have a minimum width, and a fixed 12-column split doesn't know it.
 At 1440 with a 320px panel a 2-column widget is about 160px, too narrow for a 3-column table, so

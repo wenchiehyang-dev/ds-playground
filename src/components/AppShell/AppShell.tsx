@@ -3,7 +3,7 @@ import { Heading } from '../Heading/Heading';
 import styles from './AppShell.module.css';
 
 export type AppShellProps = HTMLAttributes<HTMLDivElement> & {
-  /** Optional left navigation, flush with the left edge: a `SideNav`. Doesn't scroll with the page. */
+  /** Optional left navigation, full height: a `SideNav` (add `collapsible` so it folds to icons). Stays put while the main area scrolls. */
   nav?: ReactNode;
   /** Optional top bar over the main area: an `AppShell.Header`. Stays put while the main area scrolls. */
   header?: ReactNode;
@@ -24,13 +24,13 @@ export type AppShellProps = HTMLAttributes<HTMLDivElement> & {
  */
 export function AppShell({ nav, header, panel, children, className, ...rest }: AppShellProps) {
   return (
-    <div className={[styles.shell, nav ? styles.withNav : '', className].filter(Boolean).join(' ')} {...rest}>
+    <div className={[styles.shell, className].filter(Boolean).join(' ')} {...rest}>
       {nav && <div className={styles.nav}>{nav}</div>}
-      <div className={[styles.frame, header ? styles.withHeader : '', panel ? styles.withPanel : ''].filter(Boolean).join(' ')}>
+      <div className={[styles.content, header ? styles.withHeader : ''].filter(Boolean).join(' ')}>
         {header && <div className={styles.header}>{header}</div>}
         <main className={styles.main}>{children}</main>
-        {panel && <div className={styles.panel}>{panel}</div>}
       </div>
+      {panel && <div className={styles.panel}>{panel}</div>}
     </div>
   );
 }

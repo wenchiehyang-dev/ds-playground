@@ -696,6 +696,24 @@
         },
         "$description": "SidePanel: widest width when resized."
       }
+    },
+    "nav": {
+      "width": {
+        "$type": "dimension",
+        "$value": {
+          "value": 224,
+          "unit": "px"
+        },
+        "$description": "SideNav: expanded width. Not part of the density scale, so the nav keeps its width in compact screens."
+      },
+      "item": {
+        "$type": "dimension",
+        "$value": {
+          "value": 32,
+          "unit": "px"
+        },
+        "$description": "SideNav: item height (a comfortable click target). Not part of the density scale."
+      }
     }
   }
 }

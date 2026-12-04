@@ -15,7 +15,7 @@ not in Storybook. Storybook only documents the design system.
    Never re-create a button, input, checkbox, tabs, card or badge, and never use raw `<button>`
    or `<input>` for something a component covers.
    **Page layout comes from components too:** `AppShell` (the page frame: nav, header, main, side
-   panel; it fills the viewer and decides what scrolls), `SidePanel` (a right-hand panel that
+   panel; it fills the viewer and decides what scrolls), `SideNav` (left navigation; add `collapsible`), `SidePanel` (a right-hand panel that
    collapses and resizes) and `WidgetGrid` (the 12-column widget grid, gap built in). Never build
    your own page frame, scroll container, panel or widget grid.
 3. **Use only documented props.** If a prop is not in the docs, it does not exist.
@@ -65,7 +65,8 @@ not in Storybook. Storybook only documents the design system.
    colors that didn't switch with the brand or theme. Fix every defect, screenshot again, and don't
    report the screen as done until all four are clean.
    **Then check the interactions** with the Playwright MCP (once, in any combo):
-   1. Collapse and reopen every SidePanel, with the mouse and with the keyboard (Tab to the button, Enter).
+   1. Collapse and reopen every SidePanel and SideNav, with the mouse and with the keyboard (Tab to the
+      button, Enter).
    2. Drag the panel's resize handle, then focus it and press ←/→: the width changes and stops at
       240px and 480px.
    3. At 1280×720, scroll the main area: only main scrolls, the header and panel stay put, the
