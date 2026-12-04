@@ -38,6 +38,10 @@ not in Storybook. Storybook only documents the design system.
    - **States worth reviewing** (loading, error, empty) go in `variants`, each a small component
      that renders the screen with a fixed state (see `src/prototypes/MarketDashboard/variants.tsx`).
    - **Full height:** the viewer's top bar takes space, so use `100cqh` (the viewer's stage), never `100vh`.
+   - **Density: always compact.** Every screen's root element sets `data-density="compact"`, like
+     `src/prototypes/FxDashboard`. All spacing and text tokens then resolve to the compact scale
+     (Foundations/Spacing). Keep using the normal tokens (`--space-*`, `--typography-*`); never
+     hard-code smaller sizes or shrink anything by hand.
 7. **All four combos (Brand A/B × light/dark) must work.** Never hard-code a brand or theme color,
    and never check the theme in code: dark mode is token-only (`data-theme="dark"` next to
    `data-brand` swaps the semantic tokens). The viewer's Brand and Theme pickers (or `?brand=b`,
@@ -67,10 +71,9 @@ the rules above describe *what* it may be built from.
    secondary (subtle color, smaller), not a fourth level.
 3. **Grid.** 12-column grid, one gap value for all widgets. Widgets in a row have equal height;
    edges align.
-4. **Density.** Dashboards are dense: small buttons (`size="sm"`), table text in Data S, widget
-   padding `--space-12`/`--space-16`, not `--space-24`. Terminal-style screens (trading, market data)
-   put `data-density="compact"` on their root (Foundations/Spacing): the same tokens then resolve to
-   the compact scale, so Data S is 14px by default and 11px in compact. Never hard-code sizes for it.
+4. **Density.** Every screen is compact (rule 6), the same density as the FX dashboard: small buttons
+   (`size="sm"`), table text in Data S (11px in compact), widget padding `--space-12`/`--space-16`,
+   not `--space-24`.
 5. **Surfaces.** The page background differs from the widget background, so widgets read as groups:
    page on `--color-surface-page`, widgets as `Card elevation="raised"`. Inside a card, use
    `--color-surface-subtle` and `--color-border-subtle`; selected/active items use `--color-surface-accent`.
