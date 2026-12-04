@@ -176,7 +176,7 @@ export function RatesTable({ state, onRetry }: { state: Loadable<RateRow[]>; onR
               header: '30D trend',
               render: (r) => (
                 <span className={styles.trend}>
-                  <Sparkline points={r.points30} label={`EUR/${r.code}, last 30 days`} height={14} />
+                  <Sparkline points={r.points30} label={`EUR/${r.code}, last 30 days`} height={14} tone="muted" />
                 </span>
               ),
             },

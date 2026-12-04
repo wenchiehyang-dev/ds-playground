@@ -67,8 +67,10 @@ the rules above describe *what* it may be built from.
    secondary (subtle color, smaller), not a fourth level.
 3. **Grid.** 12-column grid, one gap value for all widgets. Widgets in a row have equal height;
    edges align.
-4. **Density.** Dashboards are dense: small buttons (`size="sm"`), 14px text in tables, widget
-   padding `--space-12`/`--space-16`, not `--space-24`.
+4. **Density.** Dashboards are dense: small buttons (`size="sm"`), table text in Data S, widget
+   padding `--space-12`/`--space-16`, not `--space-24`. Terminal-style screens (trading, market data)
+   put `data-density="compact"` on their root (Foundations/Spacing): the same tokens then resolve to
+   the compact scale, so Data S is 14px by default and 11px in compact. Never hard-code sizes for it.
 5. **Surfaces.** The page background differs from the widget background, so widgets read as groups:
    page on `--color-surface-page`, widgets as `Card elevation="raised"`. Inside a card, use
    `--color-surface-subtle` and `--color-border-subtle`; selected/active items use `--color-surface-accent`.

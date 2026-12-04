@@ -60,8 +60,10 @@
 .main {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
+  /* Header, KPI row, body. The body takes the rest of the height, so the widgets end level with the
+     chat panel in every state (loading, empty and error included), and grows past it only to scroll. */
+  grid-template-rows: auto auto 1fr;
   gap: var(--space-8);
-  align-content: start;
   min-height: 0;
   overflow: auto;
 }
@@ -119,7 +121,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
   gap: var(--space-8);
-  align-content: start;
+  /* Rows share any spare height, so the stack's bottom edge lines up with the rates table. */
   min-width: 0;
 }
 

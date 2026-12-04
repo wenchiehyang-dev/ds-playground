@@ -8,15 +8,22 @@ export type SparklineProps = {
   label: string;
   /** Height in px. The width fills the container. */
   height?: number;
+  /**
+   * primary = `--color-dataviz-primary`, for a sparkline that is the main trend on its own (a KPI tile).
+   * muted = `--color-dataviz-muted`, for many sparklines side by side (a table column), so they don't
+   * compete with the screen's one primary series.
+   */
+  tone?: 'primary' | 'muted';
 };
 
 const VIEW_W = 100;
 
 /**
- * Tiny trend line with no axes, gridlines or labels: one `--color-dataviz-primary` line that fills its
- * container's width. Put the value and change next to it in text (e.g. with `Delta`), or pass it to `Stat`'s `chart` slot.
+ * Tiny trend line with no axes, gridlines or labels: one line that fills its container's width.
+ * `--color-dataviz-primary` by default; use `tone="muted"` when several sparklines sit together (e.g. a table column).
+ * Put the value and change next to it in text (e.g. with `Delta`), or pass it to `Stat`'s `chart` slot.
  */
-export function Sparkline({ points, label, height = 32 }: SparklineProps) {
+export function Sparkline({ points, label, height = 32, tone = 'primary' }: SparklineProps) {
   if (points.length < 2) return null;
   const values = points.map((p) => p.value);
   const min = Math.min(...values);
@@ -37,7 +44,7 @@ export function Sparkline({ points, label, height = 32 }: SparklineProps) {
       role="img"
       aria-label={`${label}: from ${first.value} on ${first.date} to ${last.value} on ${last.date}`}
     >
-      <path d={d} className={styles.line} fill="none" strokeWidth={1.5} strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+      <path d={d} className={tone === 'muted' ? styles.lineMuted : styles.line} fill="none" strokeWidth={1.5} strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
     </svg>
   );
 }

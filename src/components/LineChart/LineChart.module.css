@@ -28,6 +28,7 @@
 }
 
 .line { stroke: var(--color-dataviz-primary); }
+.lineMuted { stroke: var(--color-dataviz-muted); }
 .dot { fill: var(--color-dataviz-primary); }
 
 .endName {

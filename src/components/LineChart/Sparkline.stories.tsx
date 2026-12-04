@@ -18,6 +18,7 @@ const meta = {
     points: { control: false, description: 'Oldest first; at least 2 points.' },
     label: { control: 'text', description: 'Screen-reader name.' },
     height: { control: { type: 'number', min: 16, max: 96 } },
+    tone: { control: 'inline-radio', options: ['primary', 'muted'] },
   },
   decorators: [(Story) => <div style={{ width: 160 }}><Story /></div>],
 } satisfies Meta<typeof Sparkline>;
@@ -36,6 +37,12 @@ export const InAStat: Story = {
     <Stat label="EUR/SEK" value="11.3100" change={{ value: '0.0200 (−0.18%)', direction: 'down' }} chart={<Sparkline {...args} />} />
   ),
 };
+
+/**
+ * `tone="muted"`: for many sparklines side by side, such as a trend column in a table.
+ * The screen keeps one `--color-dataviz-primary` series; the sparklines stay in the background.
+ */
+export const Muted: Story = { args: { tone: 'muted' } };
 
 /** In a list row, next to the value and a `Delta`. */
 export const InARow: Story = {
