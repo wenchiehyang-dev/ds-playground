@@ -46,13 +46,16 @@ export const Corner = ({ brand }) => (
 
 `SideNav` items are `--space-32` (32px) high; the expanded nav is 7 × `--space-32` (224px) wide.
 
-## Max widths
+## Sizes
 
 | Token | Value | Why |
 |---|---|---|
 | `--size-field-max-width` | 400px | Long enough for an email address, short enough to scan |
 | `--size-card-max-width` | 480px | Keeps text lines at a readable length |
 | `--size-icon` | 16px | Icons and checkboxes; stays 16px in compact density |
+| `--size-panel-min` | 240px | Narrowest a side panel can be dragged |
+| `--size-panel-default` | 320px | Side panel width when it opens |
+| `--size-panel-max` | 480px | Widest a side panel can be dragged |
 
 TextField and Card fill their container up to these widths.
 

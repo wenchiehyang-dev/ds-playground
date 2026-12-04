@@ -1,0 +1,50 @@
+/* Root = size container (for the narrow rule) and, with `fill`, the part that grows in AppShell's main area. */
+.root {
+  container-type: inline-size;
+  display: grid;
+  flex: none;
+  min-width: 0;
+}
+
+.fill { flex: 1 0 auto; }
+
+/* 12 columns, one gap. Rows are auto; in a `fill` grid they stretch to share the extra height. */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--space-16);
+  min-width: 0;
+}
+
+/* An item stretches its one child (the widget's card) to the row height: equal heights per row. */
+.item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+}
+
+.span1 { grid-column: span 1; }
+.span2 { grid-column: span 2; }
+.span3 { grid-column: span 3; }
+.span4 { grid-column: span 4; }
+.span5 { grid-column: span 5; }
+.span6 { grid-column: span 6; }
+.span7 { grid-column: span 7; }
+.span8 { grid-column: span 8; }
+.span9 { grid-column: span 9; }
+.span10 { grid-column: span 10; }
+.span11 { grid-column: span 11; }
+.span12 { grid-column: span 12; }
+
+/* Subgrid: the item takes the parent's column lines, so its children line up with the rows above. */
+.subgrid {
+  grid-template-columns: subgrid;
+  gap: var(--space-16);
+}
+
+/* Narrow grid (container query: the grid's own width, not the window). Container queries can't read
+   custom properties, so the breakpoint is a number: 720px = where a 2-column KPI tile gets too small. */
+@container (max-width: 720px) {
+  .span1, .span2, .span3 { grid-column: span 6; }
+  .span4, .span5, .span6, .span7, .span8, .span9, .span10, .span11, .span12 { grid-column: span 12; }
+}

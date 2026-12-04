@@ -15,3 +15,6 @@ export * from './LineChart/LineChart';
 export * from './LineChart/Sparkline';
 export * from './Skeleton/Skeleton';
 export * from './StateMessage/StateMessage';
+export * from './AppShell/AppShell';
+export * from './SidePanel/SidePanel';
+export * from './WidgetGrid/WidgetGrid';
