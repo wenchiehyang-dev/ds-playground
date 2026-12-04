@@ -7,6 +7,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
+    "check:prototypes": "node scripts/check-prototypes.mjs",
     "preview": "vite preview",
     "tokens": "node scripts/normalize-tokens.js && node style-dictionary.config.js",
     "storybook": "storybook dev -p 6006",

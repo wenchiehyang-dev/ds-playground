@@ -1,0 +1,187 @@
+/* Inside the widgets only: the page frame, scrolling and the widget grid come from AppShell, WidgetGrid
+   and SidePanel. Tokens only: no hex, rgb, px or rem. The AppShell sets data-density="compact", so every
+   token below (space, type) resolves to the compact scale. */
+
+/* --- Text styles (Foundations/Typography): each sets all of a style's tokens together. ---------- */
+.textBodyS {
+  font-family: var(--typography-body-s-font-family);
+  font-size: var(--typography-body-s-font-size);
+  line-height: var(--typography-body-s-line-height);
+  font-weight: var(--typography-body-s-font-weight);
+  letter-spacing: var(--typography-body-s-letter-spacing);
+}
+
+.textBodyXs {
+  font-family: var(--typography-body-xs-font-family);
+  font-size: var(--typography-body-xs-font-size);
+  line-height: var(--typography-body-xs-line-height);
+  font-weight: var(--typography-body-xs-font-weight);
+  letter-spacing: var(--typography-body-xs-letter-spacing);
+}
+
+.textLabelS {
+  font-family: var(--typography-label-s-font-family);
+  font-size: var(--typography-label-s-font-size);
+  line-height: var(--typography-label-s-line-height);
+  font-weight: var(--typography-label-s-font-weight);
+  letter-spacing: var(--typography-label-s-letter-spacing);
+}
+
+.textDataS {
+  font-family: var(--typography-data-s-font-family);
+  font-size: var(--typography-data-s-font-size);
+  line-height: var(--typography-data-s-line-height);
+  font-weight: var(--typography-data-s-font-weight);
+  letter-spacing: var(--typography-data-s-letter-spacing);
+  font-variant-numeric: tabular-nums;
+}
+
+.textDataXs {
+  font-family: var(--typography-data-xs-font-family);
+  font-size: var(--typography-data-xs-font-size);
+  line-height: var(--typography-data-xs-line-height);
+  font-weight: var(--typography-data-xs-font-weight);
+  letter-spacing: var(--typography-data-xs-letter-spacing);
+  font-variant-numeric: tabular-nums;
+}
+
+.subtle {
+  composes: textBodyXs;
+  color: var(--color-text-subtle);
+}
+
+.num { composes: textDataS; }
+
+/* --- KPI tile ---------------------------------------------------------------------------------- */
+.kpi {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.kpiLabel {
+  composes: textLabelS;
+  color: var(--color-text-subtle);
+}
+
+/* --- Chart ------------------------------------------------------------------------------------- */
+.chartBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.rangeStats {
+  display: flex;
+  gap: var(--space-16);
+  margin: 0;
+}
+
+.rangeStats div {
+  display: flex;
+  gap: var(--space-4);
+  align-items: baseline;
+}
+
+.rangeStats dt {
+  font-family: var(--typography-label-s-font-family);
+  font-size: var(--typography-label-s-font-size);
+  line-height: var(--typography-label-s-line-height);
+  font-weight: var(--typography-label-s-font-weight);
+  letter-spacing: var(--typography-label-s-letter-spacing);
+  color: var(--color-text-subtle);
+}
+
+.rangeStats dd {
+  font-family: var(--typography-data-xs-font-family);
+  font-size: var(--typography-data-xs-font-size);
+  line-height: var(--typography-data-xs-line-height);
+  font-weight: var(--typography-data-xs-font-weight);
+  letter-spacing: var(--typography-data-xs-letter-spacing);
+  font-variant-numeric: tabular-nums;
+  margin: 0;
+}
+
+/* --- Table ------------------------------------------------------------------------------------- */
+.currency { text-decoration: none; }
+
+/* The sparkline column needs a width: a table cell sizes to its content. */
+.trend {
+  display: block;
+  width: calc(var(--space-32) * 3);
+}
+
+.diagonal { color: var(--color-text-subtle); }
+
+/* --- Converter: amount, then from / swap / to, then the result. ------------------------------- */
+.converter {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.pairRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: end;
+  gap: var(--space-8);
+}
+
+.result {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  margin: 0;
+  padding: var(--space-8) var(--space-12);
+  border-radius: var(--radius-control);
+  background: var(--color-surface-subtle);
+}
+
+.resultValue { composes: textDataS; }
+.resultValue strong { font-weight: var(--font-weight-semibold); }
+
+/* --- Chat (in the SidePanel; the panel body scrolls) ------------------------------------------- */
+/* margin-top: auto pushes the list to the bottom while it is short, so messages stack up from the input. */
+.messages {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin: auto 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.message {
+  composes: textBodyS;
+  position: relative; /* contains the visually hidden "You:" / "Assistant:" label */
+  max-width: 90%;
+  padding: var(--space-4) var(--space-8);
+  border-radius: var(--radius-control);
+  font-variant-numeric: tabular-nums;
+}
+
+.fromUser {
+  align-self: flex-end;
+  background: var(--color-surface-accent);
+}
+
+.fromAssistant {
+  align-self: flex-start;
+  background: var(--color-surface-subtle);
+}
+
+.composer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: var(--space-8);
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: var(--border-width-default);
+  height: var(--border-width-default);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

@@ -1,0 +1,53 @@
+.root {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+.svg {
+  display: block;
+  overflow: visible;
+}
+
+.stop { stop-color: var(--color-dataviz-primary); }
+
+.grid {
+  stroke: var(--color-dataviz-grid);
+  shape-rendering: crispEdges;
+}
+
+.axis {
+  /* Data XS: chart axes */
+  font-family: var(--typography-data-xs-font-family);
+  font-size: var(--typography-data-xs-font-size);
+  line-height: var(--typography-data-xs-line-height);
+  font-weight: var(--typography-data-xs-font-weight);
+  letter-spacing: var(--typography-data-xs-letter-spacing);
+  font-variant-numeric: tabular-nums;
+  fill: var(--color-text-subtle);
+}
+
+.line { stroke: var(--color-dataviz-primary); }
+.lineMuted { stroke: var(--color-dataviz-muted); }
+.dot { fill: var(--color-dataviz-primary); }
+
+.endName {
+  /* Label XS: legend-like label */
+  font-family: var(--typography-label-xs-font-family);
+  font-size: var(--typography-label-xs-font-size);
+  line-height: var(--typography-label-xs-line-height);
+  font-weight: var(--typography-label-xs-font-weight);
+  letter-spacing: var(--typography-label-xs-letter-spacing);
+  fill: var(--color-text-subtle);
+}
+
+.endValue {
+  /* Data XS, in default text color so the last value stands out from the axis labels */
+  font-family: var(--typography-data-xs-font-family);
+  font-size: var(--typography-data-xs-font-size);
+  line-height: var(--typography-data-xs-line-height);
+  font-weight: var(--typography-data-xs-font-weight);
+  letter-spacing: var(--typography-data-xs-letter-spacing);
+  font-variant-numeric: tabular-nums;
+  fill: var(--color-text-default);
+}

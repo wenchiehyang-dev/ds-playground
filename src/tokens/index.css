@@ -7,6 +7,8 @@
 @import './theme-dark.css';
 @import './theme-dark-brand-a.css';
 @import './theme-dark-brand-b.css';
+/* Compact density: [data-density="compact"] on a screen's root shrinks sizes and spacing (~2/3). Last, so it wins. */
+@import './density-compact.css';
 
 /* Light is the default theme; native controls follow it. */
 [data-brand] { color-scheme: light; }

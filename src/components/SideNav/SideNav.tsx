@@ -1,4 +1,6 @@
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
+import { PanelLeftClose, PanelLeftOpen } from 'lucide-react';
+import { Button } from '../Button/Button';
 import { iconProps, type IconComponent } from '../icons';
 import styles from './SideNav.module.css';
 
@@ -21,21 +23,65 @@ export type SideNavProps = {
   header?: ReactNode;
   /** Slot pinned to the bottom, e.g. data source or account. */
   footer?: ReactNode;
-  /** Icons only. Labels stay available to screen readers and as a tooltip. */
+  /** Show a button at the top that collapses the nav to icons only and expands it again. */
+  collapsible?: boolean;
+  /** Icons only. Labels stay available to screen readers and as a tooltip. Controlled: use with `onCollapsedChange`. */
   collapsed?: boolean;
+  /** Collapsed on first render (uncontrolled). Default false. */
+  defaultCollapsed?: boolean;
+  /** Called with the new state when the user presses the collapse button. */
+  onCollapsedChange?: (collapsed: boolean) => void;
   /** Name of the navigation landmark. Defaults to "Main". */
   'aria-label'?: string;
 };
 
 /**
- * App navigation down the left edge. Items are 32px high, 13px text, subtle until active;
- * the active item sits on `--color-surface-raised` with default text and `aria-current="page"`.
- * Optional `header`/`footer` slots and a `collapsed` (icons-only) mode.
+ * App navigation down the left edge; put it in `AppShell`'s `nav`. A raised card, the same surface as `SidePanel`.
+ * Items are `--size-nav-item` (32px) high and the nav is `--size-nav-width` (224px) wide in every density;
+ * items are subtle until active, the active one sits on `--color-surface-raised` with `aria-current="page"`.
+ * Optional `header`/`footer` slots (hidden when collapsed) and `collapsible`: a button at the top switches
+ * to icons only and back, and keeps focus.
  */
-export function SideNav({ items, value, onChange, header, footer, collapsed = false, 'aria-label': ariaLabel = 'Main' }: SideNavProps) {
+export function SideNav({
+  items,
+  value,
+  onChange,
+  header,
+  footer,
+  collapsible = false,
+  collapsed: collapsedProp,
+  defaultCollapsed = false,
+  onCollapsedChange,
+  'aria-label': ariaLabel = 'Main',
+}: SideNavProps) {
+  const [collapsedState, setCollapsedState] = useState(defaultCollapsed);
+  const collapsed = collapsedProp ?? collapsedState;
+
+  function toggle() {
+    if (collapsedProp === undefined) setCollapsedState(!collapsed);
+    onCollapsedChange?.(!collapsed);
+  }
+
   return (
     <nav className={[styles.nav, collapsed ? styles.collapsed : ''].join(' ')} aria-label={ariaLabel}>
-      {header && <div className={styles.header}>{header}</div>}
+      {(header || collapsible) && (
+        <div className={styles.top}>
+          {header && !collapsed && <div className={styles.header}>{header}</div>}
+          {collapsible && (
+            // One button for both states, so it keeps focus when the nav changes.
+            <Button
+              className={styles.toggle}
+              variant="secondary"
+              size="sm"
+              icon={collapsed ? PanelLeftOpen : PanelLeftClose}
+              iconOnly
+              aria-label={collapsed ? 'Expand navigation' : 'Collapse navigation'}
+              aria-expanded={!collapsed}
+              onClick={toggle}
+            />
+          )}
+        </div>
+      )}
       <ul className={styles.list}>
         {items.map(({ value: itemValue, label, icon: Icon, badge }) => {
           const active = itemValue === value;
@@ -56,7 +102,7 @@ export function SideNav({ items, value, onChange, header, footer, collapsed = fa
           );
         })}
       </ul>
-      {footer && <div className={styles.footer}>{footer}</div>}
+      {footer && !collapsed && <div className={styles.footer}>{footer}</div>}
     </nav>
   );
 }

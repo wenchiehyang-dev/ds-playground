@@ -1,0 +1,68 @@
+/* Screen frame, one row: [nav card] | content (header / main) | [panel card]. One padding and one gap,
+   both --space-16 (the WidgetGrid gap), so every edge lines up; nav and panel run the full height. */
+.shell {
+  display: flex;
+  gap: var(--space-16);
+  box-sizing: border-box;
+  height: 100cqh;
+  padding: var(--space-16);
+  overflow: hidden; /* the page itself never scrolls; main, nav and panel bodies do */
+  color: var(--color-text-default);
+  background: var(--color-surface-page);
+}
+
+.nav,
+.panel {
+  flex: none;
+  display: flex;
+  min-height: 0;
+}
+
+.content {
+  flex: 1 1 auto;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  gap: var(--space-16);
+  min-width: 0;
+  min-height: 0;
+}
+
+.withHeader { grid-template-rows: auto minmax(0, 1fr); }
+
+.header { min-width: 0; }
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto; /* the one scroll area for content; the scrollbar stays visible */
+}
+
+/* AppShell.Header */
+.headerBar {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-16);
+  min-width: 0;
+}
+
+.meta {
+  margin: 0;
+  min-width: 0;
+  font-family: var(--typography-body-xs-font-family);
+  font-size: var(--typography-body-xs-font-size);
+  line-height: var(--typography-body-xs-line-height);
+  font-weight: var(--typography-body-xs-font-weight);
+  letter-spacing: var(--typography-body-xs-letter-spacing);
+  color: var(--color-text-subtle);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  margin-left: auto;
+  align-self: center;
+}

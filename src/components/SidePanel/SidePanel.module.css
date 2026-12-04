@@ -1,0 +1,107 @@
+/* Same surface as Card elevation="raised" (compact), so a panel next to widgets reads as one family. */
+.panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: var(--size-panel-default);
+  min-width: var(--size-panel-min);
+  max-width: var(--size-panel-max);
+  height: 100%;
+  min-height: 0;
+  color: var(--color-text-default);
+  background: var(--color-surface-default);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-raised);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  min-height: var(--space-24);
+  padding: var(--space-12) var(--space-16) 0;
+}
+
+.title {
+  margin: 0;
+  min-width: 0;
+  font-family: var(--typography-display-xs-font-family);
+  font-size: var(--typography-display-xs-font-size);
+  line-height: var(--typography-display-xs-line-height);
+  font-weight: var(--typography-display-xs-font-weight);
+  letter-spacing: var(--typography-display-xs-letter-spacing);
+  font-stretch: var(--typography-display-xs-font-stretch);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.toggle { margin-left: auto; }
+
+/* The one scroll area of the panel. A flex column, so content can push itself to the bottom
+   (margin-top: auto), e.g. chat messages that stack up from the input. */
+.body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--space-12) var(--space-16);
+  font-family: var(--typography-body-m-font-family);
+  font-size: var(--typography-body-m-font-size);
+  line-height: var(--typography-body-m-line-height);
+  font-weight: var(--typography-body-m-font-weight);
+  letter-spacing: var(--typography-body-m-letter-spacing);
+}
+
+.footer {
+  flex: none;
+  padding: var(--space-12) var(--space-16);
+  border-top: var(--border-width-default) solid var(--color-border-subtle);
+}
+
+/* Resize handle: straddles the left edge, half an icon wide; a focus-colored line on hover and focus. */
+.handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  width: calc(var(--size-icon) / 2);
+  transform: translateX(-50%);
+  cursor: col-resize;
+  touch-action: none;
+}
+
+.handle::after {
+  content: '';
+  position: absolute;
+  top: var(--space-12);
+  bottom: var(--space-12);
+  left: 50%;
+  width: var(--border-width-focus);
+  transform: translateX(-50%);
+  background: transparent;
+}
+
+.handle:hover::after,
+.handle:focus-visible::after { background: var(--color-border-focus); }
+
+.handle:focus-visible { outline: none; }
+
+/* Collapsed: a slim rail with one button. */
+.rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  height: 100%;
+  padding: var(--space-12) var(--space-8);
+  background: var(--color-surface-default);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-raised);
+}

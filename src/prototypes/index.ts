@@ -3,9 +3,11 @@
 //   #/<slug>             the prototype
 //   #/<slug>/<variant>   one of its variants (e.g. a loading or error state)
 //   ...?brand=b          the same, in Brand B
-//   ...?theme=dark       the same, in dark (overrides defaultTheme)
+//   ...?theme=light      the same, in light (overrides defaultTheme; screens open in dark by default)
 import type { ComponentType } from 'react';
 import { ExampleSignIn } from './ExampleSignIn/ExampleSignIn';
+import { FxDashboard } from './FxDashboard/FxDashboard';
+import { FxDashboardEmpty, FxDashboardError, FxDashboardLoading } from './FxDashboard/variants';
 import { MarketDashboard } from './MarketDashboard/MarketDashboard';
 import { MarketDashboardEmpty, MarketDashboardError, MarketDashboardLoading } from './MarketDashboard/variants';
 import { NotificationSettings } from './NotificationSettings/NotificationSettings';
@@ -24,7 +26,7 @@ export type Prototype = {
   /** One line, shown on the index page. */
   description: string;
   component: ComponentType;
-  /** Theme the viewer opens it in. Default: light. Both themes must still work. */
+  /** Theme the viewer opens it in. Default: dark. Both themes must still work. */
   defaultTheme?: 'light' | 'dark';
   /** Optional fixed states worth reviewing, e.g. loading, error, empty. */
   variants?: PrototypeVariant[];
@@ -53,6 +55,17 @@ export const prototypes: Prototype[] = [
       { slug: 'loading', name: 'Loading', component: MarketDashboardLoading },
       { slug: 'error', name: 'Error', component: MarketDashboardError },
       { slug: 'empty', name: 'Empty', component: MarketDashboardEmpty },
+    ],
+  },
+  {
+    slug: 'fx-dashboard',
+    name: 'FX dashboard',
+    description: 'ECB euro rates: 4 KPIs, EUR/USD chart, sortable table, sparklines, converter and a mocked AI chat.',
+    component: FxDashboard,
+    variants: [
+      { slug: 'loading', name: 'Loading', component: FxDashboardLoading },
+      { slug: 'error', name: 'Error', component: FxDashboardError },
+      { slug: 'empty', name: 'Empty', component: FxDashboardEmpty },
     ],
   },
 ];

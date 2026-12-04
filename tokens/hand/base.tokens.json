@@ -662,6 +662,58 @@
         },
         "$description": "Max width of a card, so text lines stay readable (~60-70 characters)."
       }
+    },
+    "icon": {
+      "$type": "dimension",
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      },
+      "$description": "Icon and checkbox size (lucide icons are 16). Not part of the density scale, so icons and checkboxes keep their size in compact screens."
+    },
+    "panel": {
+      "min": {
+        "$type": "dimension",
+        "$value": {
+          "value": 240,
+          "unit": "px"
+        },
+        "$description": "SidePanel: narrowest width when resized."
+      },
+      "default": {
+        "$type": "dimension",
+        "$value": {
+          "value": 320,
+          "unit": "px"
+        },
+        "$description": "SidePanel: width on first open and after a double-click on its resize handle."
+      },
+      "max": {
+        "$type": "dimension",
+        "$value": {
+          "value": 480,
+          "unit": "px"
+        },
+        "$description": "SidePanel: widest width when resized."
+      }
+    },
+    "nav": {
+      "width": {
+        "$type": "dimension",
+        "$value": {
+          "value": 224,
+          "unit": "px"
+        },
+        "$description": "SideNav: expanded width. Not part of the density scale, so the nav keeps its width in compact screens."
+      },
+      "item": {
+        "$type": "dimension",
+        "$value": {
+          "value": 32,
+          "unit": "px"
+        },
+        "$description": "SideNav: item height (a comfortable click target). Not part of the density scale."
+      }
     }
   }
 }

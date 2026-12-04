@@ -6,6 +6,7 @@
 //   src/tokens/theme-dark.css          -> [data-brand][data-theme="dark"]      (shared dark overrides + color-scheme)
 //   src/tokens/theme-dark-brand-a.css  -> [data-brand="a"][data-theme="dark"]
 //   src/tokens/theme-dark-brand-b.css  -> [data-brand="b"][data-theme="dark"]
+//   src/tokens/density-compact.css     -> [data-density="compact"]          (sizes and spacing ~2/3, opt-in per screen)
 // Dark selectors have two attributes, so they beat the light :root / [data-brand] values.
 // Run with: npm run tokens
 import fs from 'node:fs';
@@ -105,4 +106,19 @@ for (const [brand, file] of Object.entries(DARK_BRANDS)) {
   await buildDark(file, `theme-dark-brand-${brand}.css`, `[data-brand="${brand}"][data-theme="dark"]`);
 }
 
-console.log('built src/tokens/{primitives,brand-a,brand-b,theme-dark,theme-dark-brand-a,theme-dark-brand-b}.css');
+// Compact density: hand-written px values only (no references), so it builds from its own file.
+// Imported last in index.css, so on the same element it beats :root and [data-brand].
+const COMPACT = 'tokens/hand/density-compact.tokens.json';
+await new StyleDictionary({
+  source: [COMPACT],
+  log: { warnings: 'disabled', verbosity: 'silent' },
+  platforms: {
+    css: {
+      transformGroup: 'css',
+      buildPath: 'src/tokens/',
+      files: [{ destination: 'density-compact.css', format: 'css/variables', filter: fromFiles([COMPACT]), options: { selector: '[data-density="compact"]' } }],
+    },
+  },
+}).buildAllPlatforms();
+
+console.log('built src/tokens/{primitives,brand-a,brand-b,theme-dark,theme-dark-brand-a,theme-dark-brand-b,density-compact}.css');

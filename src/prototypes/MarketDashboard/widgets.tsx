@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react';
-import { Badge, Button, Card, Delta, Select, Stat, Table, Tabs, TextField, type TableColumn } from 'ds-playground';
+import { Badge, Button, Card, Delta, Select, Stat, Table, Tabs, TextField, WidgetGrid, type TableColumn } from 'ds-playground';
 import { LineChart, Sparkline } from './charts';
 import {
   KPI_CURRENCIES,
@@ -57,15 +57,6 @@ export function WidgetBody<T>({
   }
 }
 
-/** A cell spanning `span` of the 12 columns. Its card stretches so a row has equal heights. */
-export function Cell({ span, id, children }: { span: 3 | 4 | 8 | 12; id?: string; children: ReactNode }) {
-  return (
-    <div id={id} className={[styles.cell, styles[`span${span}`]].join(' ')}>
-      {children}
-    </div>
-  );
-}
-
 function Widget({ title, actions, children }: { title?: ReactNode; actions?: ReactNode; children: ReactNode }) {
   return (
     <Card title={title} actions={actions} elevation="raised" density="compact" fullWidth>
@@ -88,7 +79,7 @@ export function KpiTiles({ state, onRetry }: StateProps & { state: Loadable<Kpi[
               })()
             : state;
         return (
-          <Cell key={code} span={3}>
+          <WidgetGrid.Item key={code} span={3}>
             {/* No card title: Stat's label names the pair. Non-ready states keep the pair as title. */}
             <Widget title={tile.status === 'ready' ? undefined : pair(code)}>
               <WidgetBody state={tile} onRetry={onRetry} empty="No rate today.">
@@ -109,7 +100,7 @@ export function KpiTiles({ state, onRetry }: StateProps & { state: Loadable<Kpi[
                 )}
               </WidgetBody>
             </Widget>
-          </Cell>
+          </WidgetGrid.Item>
         );
       })}
     </>

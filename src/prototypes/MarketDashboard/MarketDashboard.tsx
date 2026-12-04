@@ -1,12 +1,13 @@
 import { useState } from 'react';
 import { ArrowLeftRight, Bell, LayoutDashboard, Search, Settings, Table2 } from 'lucide-react';
-import { Card, Heading, SideNav, TextField } from 'ds-playground';
+import { AppShell, Card, SideNav, TextField, WidgetGrid } from 'ds-playground';
 import { answerQuestion, formatDate, useMarketData, widget, type MarketState } from './data';
 import { ChatPanel } from './ChatPanel';
-import { BiggestMovers, Cell, Converter, KpiTiles, RateChart, RatesTable } from './widgets';
+import { BiggestMovers, Converter, KpiTiles, RateChart, RatesTable } from './widgets';
 import styles from './MarketDashboard.module.css';
 
 // The job: "How is the euro moving today?" KPI row first, then history, detail and tools.
+// Layout: AppShell (nav, header, scrolling main, chat panel) + WidgetGrid. No page CSS.
 
 /** Live screen: the only place that fetches. Everything below gets props. */
 export function MarketDashboard() {
@@ -45,87 +46,90 @@ export function MarketDashboardView({ state, onRetry }: ViewProps) {
   const q = query.trim().toLowerCase();
   const matches = (code: string, name: string) => !q || code.toLowerCase().includes(q) || name.toLowerCase().includes(q);
 
+  const status = [
+    'ECB reference rates per 1 EUR, updated once per working day ~16:00 CET',
+    ...(model ? [`last update ${formatDate(model.asOf)}, changes vs. ${formatDate(model.previous)}`] : []),
+  ].join(' · ');
+
   return (
-    <div className={styles.app}>
-      <SideNav
-        items={NAV}
-        value={page}
-        onChange={navigate}
-        header={
-          <div className={styles.product}>
-            Euro Desk
-            <span>FX monitor</span>
-          </div>
-        }
-        footer="Data: ECB via Frankfurter"
-      />
-
-      <div className={styles.shell}>
-        <header className={styles.topBar}>
-          <Heading size="sm">{title}</Heading>
-          <p className={styles.status}>
-            ECB reference rates · updated once per working day ~16:00 CET
-            {model && ` · last update ${formatDate(model.asOf)}`}
-          </p>
-          <div className={styles.search}>
-            <TextField
-              label="Search currencies"
-              hideLabel
-              icon={Search}
-              type="search"
-              placeholder="Search currencies"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-            />
-          </div>
-        </header>
-
-        <div className={styles.body}>
-          <main className={styles.main} id="overview">
-            <p className={styles.subtitle}>Rates per 1 EUR{model && ` · changes vs. ${formatDate(model.previous)}`}</p>
-
-            <div className={styles.grid}>
-              {isBuilt ? (
-                <>
-                  <KpiTiles state={widget(state, (m) => m.kpis)} onRetry={onRetry} />
-
-                  <Cell span={8}>
-                    <RateChart state={widget(state, (m) => m.chart)} onRetry={onRetry} />
-                  </Cell>
-                  <Cell span={4} id="converter">
-                    <Converter state={widget(state, (m) => m.converter)} onRetry={onRetry} />
-                  </Cell>
-
-                  <Cell span={8} id="rates">
-                    <RatesTable
-                      state={widget(state, (m) => m.rows.filter((r) => matches(r.code, r.name)))}
-                      emptyText={q ? `No currency matches “${query.trim()}”.` : undefined}
-                      onRetry={onRetry}
-                    />
-                  </Cell>
-                  <Cell span={4}>
-                    <BiggestMovers state={widget(state, (m) => m.movers)} onRetry={onRetry} />
-                  </Cell>
-                </>
-              ) : (
-                <div className={styles.placeholder}>
-                  <Card title={title} elevation="raised" density="compact" fullWidth>
-                    {title} isn't part of this prototype. Overview, Rates and Converter are.
-                  </Card>
-                </div>
-              )}
+    <AppShell
+      data-density="compact"
+      nav={
+        <SideNav
+          collapsible
+          items={NAV}
+          value={page}
+          onChange={navigate}
+          header={
+            <div className={styles.product}>
+              Euro Desk
+              <span>FX monitor</span>
             </div>
-          </main>
-
-          <aside className={styles.aside} aria-label="Market assistant">
-            <ChatPanel
-              state={widget(state, (m) => ({ messages: m.chat, suggestions: m.suggestions }))}
-              answer={(question) => (model ? answerQuestion(model, question) : '')}
-              onRetry={onRetry}
-            />
-          </aside>
-        </div>
-      </div>
-    </div>
+          }
+          footer="Data: ECB via Frankfurter"
+        />
+      }
+      header={
+        <AppShell.Header
+          title={title}
+          meta={status}
+          actions={
+            <div className={styles.search}>
+              <TextField
+                label="Search currencies"
+                hideLabel
+                icon={Search}
+                type="search"
+                placeholder="Search currencies"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+              />
+            </div>
+          }
+        />
+      }
+      panel={
+        <ChatPanel
+          state={widget(state, (m) => ({ messages: m.chat, suggestions: m.suggestions }))}
+          answer={(question) => (model ? answerQuestion(model, question) : '')}
+          onRetry={onRetry}
+        />
+      }
+    >
+      {isBuilt ? (
+        <>
+          <WidgetGrid id="overview">
+            <KpiTiles state={widget(state, (m) => m.kpis)} onRetry={onRetry} />
+            <WidgetGrid.Item span={8}>
+              <RateChart state={widget(state, (m) => m.chart)} onRetry={onRetry} />
+            </WidgetGrid.Item>
+            <WidgetGrid.Item span={4} id="converter">
+              <Converter state={widget(state, (m) => m.converter)} onRetry={onRetry} />
+            </WidgetGrid.Item>
+          </WidgetGrid>
+          {/* Its own grid, so only this last row grows to the bottom; the rows above keep their height. */}
+          <WidgetGrid fill>
+            <WidgetGrid.Item span={8} id="rates">
+              <RatesTable
+                state={widget(state, (m) => m.rows.filter((r) => matches(r.code, r.name)))}
+                emptyText={q ? `No currency matches “${query.trim()}”.` : undefined}
+                onRetry={onRetry}
+              />
+            </WidgetGrid.Item>
+            <WidgetGrid.Item span={4}>
+              <BiggestMovers state={widget(state, (m) => m.movers)} onRetry={onRetry} />
+            </WidgetGrid.Item>
+          </WidgetGrid>
+        </>
+      ) : (
+        <WidgetGrid fill>
+          <WidgetGrid.Item span={12}>
+            <Card title={title} elevation="raised" density="compact" fullWidth>
+              {title} isn't part of this prototype. Overview, Rates and Converter are.
+            </Card>
+          </WidgetGrid.Item>
+        </WidgetGrid>
+      )}
+    </AppShell>
   );
 }

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { Badge, Button, Card, TextField } from 'ds-playground';
+import { Badge, Button, SidePanel, TextField } from 'ds-playground';
 import type { ChatMessage, Loadable } from './data';
 import { WidgetBody } from './widgets';
 import styles from './MarketDashboard.module.css';
@@ -18,13 +18,13 @@ const SHORT_CONVERSATION = 6;
 export function ChatPanel({ state, answer, onRetry }: ChatPanelProps) {
   const [typed, setTyped] = useState<ChatMessage[]>([]);
   const [draft, setDraft] = useState('');
-  const scroller = useRef<HTMLDivElement>(null);
+  const end = useRef<HTMLDivElement>(null);
   const ready = state.status === 'ready';
   const messages = ready ? [...state.value.messages, ...typed] : [];
 
-  // Newest message stays in view.
+  // Newest message stays in view (the panel body is the scroll area).
   useEffect(() => {
-    scroller.current?.scrollTo({ top: scroller.current.scrollHeight });
+    end.current?.scrollIntoView({ block: 'nearest' });
   }, [messages.length]);
 
   function ask(question: string) {
@@ -44,36 +44,43 @@ export function ChatPanel({ state, answer, onRetry }: ChatPanelProps) {
     ask(draft);
   }
 
+  const suggestions = ready ? state.value.suggestions : [];
+
   return (
-    <Card
-      fullWidth
-      elevation="raised"
-      density="compact"
-      title={
-        <span className={styles.chatTitle}>
-          Market assistant <Badge>Demo</Badge>
-        </span>
-      }
+    <SidePanel
+      title="Market assistant"
+      actions={<Badge>Demo</Badge>}
       footer={
-        <form className={styles.chatForm} onSubmit={send}>
-          <TextField
-            label="Ask about the rates"
-            placeholder="e.g. How is CHF doing?"
-            value={draft}
-            onChange={(e) => setDraft(e.target.value)}
-            disabled={!ready}
-          />
-          <Button type="submit" disabled={!ready || draft.trim() === ''}>
-            Send
-          </Button>
-        </form>
+        <div className={styles.chatFooter}>
+          {ready && messages.length <= SHORT_CONVERSATION && (
+            <div className={styles.suggestions} aria-label="Suggested questions" role="group">
+              {suggestions.map((s) => (
+                <Button key={s} variant="secondary" size="sm" onClick={() => ask(s)}>
+                  {s}
+                </Button>
+              ))}
+            </div>
+          )}
+          <form className={styles.chatForm} onSubmit={send}>
+            <TextField
+              label="Ask about the rates"
+              placeholder="e.g. How is CHF doing?"
+              value={draft}
+              onChange={(e) => setDraft(e.target.value)}
+              disabled={!ready}
+            />
+            <Button type="submit" disabled={!ready || draft.trim() === ''}>
+              Send
+            </Button>
+          </form>
+        </div>
       }
     >
       <WidgetBody state={state} onRetry={onRetry} empty="No conversation yet.">
-        {({ suggestions }) => (
-          <div className={styles.chatBody}>
-            {/* Scrolls; the list is pushed to the bottom so messages stack up from the input. */}
-            <div ref={scroller} className={styles.chatScroll} role="log" aria-label="Conversation">
+        {() => (
+          <>
+            {/* Pushed to the bottom while short, so messages stack up from the input. */}
+            <div className={styles.chatLog} role="log" aria-label="Conversation">
               <ol className={styles.messages}>
                 {messages.map((message) =>
                   message.role === 'user' ? (
@@ -90,18 +97,10 @@ export function ChatPanel({ state, answer, onRetry }: ChatPanelProps) {
                 )}
               </ol>
             </div>
-            {messages.length <= SHORT_CONVERSATION && (
-              <div className={styles.suggestions} aria-label="Suggested questions" role="group">
-                {suggestions.map((s) => (
-                  <Button key={s} variant="secondary" size="sm" onClick={() => ask(s)}>
-                    {s}
-                  </Button>
-                ))}
-              </div>
-            )}
-          </div>
+            <div ref={end} />
+          </>
         )}
       </WidgetBody>
-    </Card>
+    </SidePanel>
   );
 }

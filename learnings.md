@@ -123,3 +123,41 @@ Found 29 Nov 2026 while extending the design system for the market dashboard red
   - Why it's a violation: `scripts/normalize-tokens.js` says `tokens/figma` is "raw exports, never edited by hand". The next Figma export silently deletes these and breaks the UI.
   - Fixed: `tokens/figma` restored to the export on `main`; the tokens now live in `tokens/hand/extra.tokens.json` and `tokens/hand/semantic-brand-a-extra.tokens.json` as `change/up`, `change/down`, `dataviz/*`, `surface/*`.
 - **Grey areas (not colors):** non-token sizes in design system CSS: `0.75em` for the arrow in `Delta` and `Table`, `1px` in Table's visually-hidden caption, and `calc(var(--space-32) * 7)` style multiples for chart heights in the dashboard. They're relative or derived from tokens, but no token says "chart height".
+
+
+## Dec 1 2027
+- what is local host, what to do to publish it
+- Very often I will restyle design compontns while prototyping, how to keep it synced with Figma (or is Figma still needed)
+- What is Tailwind
+- How does dev team manage repostitory
+
+
+## 4 Dec 2026 – Why the prototypes still look immature
+
+Problem: paddings and alignment are off, the side panel can't be closed or resized, scrolling is
+sometimes wrong. Each needed extra prompting. Three possible causes: the components, a missing
+skill, or not enough guidelines in CLAUDE.md.
+
+Answer: mostly the components. More precisely, the components that don't exist.
+- All 16 components are content (Button, Table, Card, charts...). There is nothing for page layout:
+  no page shell, no side panel, no widget grid, no scroll area. So the AI writes layout CSS for
+  every screen (FX dashboard 283 lines, market dashboard 473), and every screen comes out a bit
+  different: 4px vs 8px gaps, ¼ vs 3/12 side panel, column edges that don't line up between rows.
+- Interaction is missing for the same reason. There is no side panel component, so the AI builds a
+  static `<aside>`. Rule 5 tells it to stop instead of inventing components, so it won't add
+  collapse or resize unless I ask.
+- The self-check is screenshots only. A screenshot can't show a panel that won't close or a
+  scrollbar that is hidden.
+
+Why not more guidelines: "edges align" is already guideline 3, and the AI ran its self-check, and
+the edges still didn't align. Text rules get skipped sometimes; a decision built into a component
+can't be skipped. Why not a skill: a general frontend design skill brings its own taste, which
+would fight my token-only rules (my guess, not tested).
+
+Fix (decided 4 Dec): layout components (AppShell, SidePanel, WidgetGrid) + an interaction step in
+the self-check (close and resize the panel, scroll the main area, check only the right area
+scrolls).
+
+Takeaway for the demo: the quality of AI prototypes depends on how many design decisions the
+design system holds in components. Tokens fixed the look; components fixed consistency; layout
+components should fix layout and interaction.

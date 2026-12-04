@@ -164,6 +164,12 @@
   --border-width-focus: 2px;
   --size-field-max-width: 400px; /** Max width of a text field. Long enough for an email address, short enough to scan. */
   --size-card-max-width: 480px; /** Max width of a card, so text lines stay readable (~60-70 characters). */
+  --size-icon: 16px; /** Icon and checkbox size (lucide icons are 16). Not part of the density scale, so icons and checkboxes keep their size in compact screens. */
+  --size-panel-min: 240px; /** SidePanel: narrowest width when resized. */
+  --size-panel-default: 320px; /** SidePanel: width on first open and after a double-click on its resize handle. */
+  --size-panel-max: 480px; /** SidePanel: widest width when resized. */
+  --size-nav-width: 224px; /** SideNav: expanded width. Not part of the density scale, so the nav keeps its width in compact screens. */
+  --size-nav-item: 32px; /** SideNav: item height (a comfortable click target). Not part of the density scale. */
   --shadow-raised: 0px 1px 2px 0px rgba(0,0,0,0.06), 0px 1px 3px 0px rgba(0,0,0,0.10); /** Cards on surface/page. */
   --color-surface-page: var(--color-neutral-100); /** Page background behind cards. */
   --color-surface-subtle: var(--color-neutral-100); /** Fills inside a card: table header, row hover. */

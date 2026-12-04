@@ -8,7 +8,7 @@ import './App.css';
 //   #/                         index of all prototypes
 //   #/<slug>[/<variant>]       a prototype, optionally one of its variants
 //   ...?brand=b                Brand B (default: Brand A)
-//   ...?theme=dark|light       theme (default: the prototype's defaultTheme, else light)
+//   ...?theme=dark|light       theme (default: the prototype's defaultTheme, else dark)
 // data-brand and data-theme go on <html>, so the whole page (body background included) switches.
 
 type Brand = 'a' | 'b';
@@ -53,7 +53,7 @@ export default function App() {
   const prototype = prototypes.find((p) => p.slug === route.slug);
   const variant = prototype?.variants?.find((v) => v.slug === route.variant);
   const Screen = variant?.component ?? prototype?.component;
-  const theme: Theme = route.theme ?? prototype?.defaultTheme ?? 'light';
+  const theme: Theme = route.theme ?? prototype?.defaultTheme ?? 'dark';
 
   useEffect(() => {
     document.documentElement.dataset.brand = route.brand;

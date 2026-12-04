@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useArgs } from 'storybook/preview-api';
-import { expect, fn } from 'storybook/test';
+import { expect, fn, waitFor } from 'storybook/test';
 import { ArrowLeftRight, Bell, LayoutDashboard, Settings, Table2 } from 'lucide-react';
 import { SideNav } from './SideNav';
 
@@ -10,6 +10,7 @@ const meta = {
   parameters: { layout: 'fullscreen' },
   args: {
     value: 'overview',
+    collapsible: true,
     collapsed: false,
     items: [
       { value: 'overview', label: 'Overview', icon: LayoutDashboard },
@@ -21,24 +22,31 @@ const meta = {
     header: 'Product name',
     footer: 'Data: example source',
     onChange: fn(),
+    onCollapsedChange: fn(),
   },
   argTypes: {
     value: { control: 'inline-radio', options: ['overview', 'rates', 'converter', 'alerts', 'settings'] },
+    collapsible: { control: 'boolean', description: 'Show the collapse button at the top.' },
     collapsed: { control: 'boolean', description: 'Icons only; labels become tooltips and screen-reader text.' },
     header: { control: 'text' },
     footer: { control: 'text' },
     items: { control: false },
     onChange: { table: { category: 'Events' } },
+    onCollapsedChange: { table: { category: 'Events' } },
   },
   render: function Render(args) {
     const [, updateArgs] = useArgs();
     return (
-      <div style={{ height: '100vh', display: 'flex' }}>
+      <div style={{ boxSizing: 'border-box', height: '100vh', display: 'flex', padding: 'var(--space-16)', background: 'var(--color-surface-page)' }}>
         <SideNav
           {...args}
           onChange={(value) => {
             args.onChange(value);
             updateArgs({ value });
+          }}
+          onCollapsedChange={(collapsed) => {
+            args.onCollapsedChange?.(collapsed);
+            updateArgs({ collapsed });
           }}
         />
       </div>
@@ -48,15 +56,31 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** Use the controls for the active item, collapsed mode and the header/footer slots. */
+/** Use the controls for the active item, collapsed mode and the header/footer slots. The button at the top collapses it. */
 export const Default: Story = {};
+
+/** Icons only: header and footer hide, labels become tooltips and screen-reader text. */
+export const Collapsed: Story = { args: { collapsed: true } };
 
 // Interaction test: hidden from the sidebar, docs and the MCP manifest; kept for the test runner.
 export const SelectTest: Story = {
   tags: ['!dev', '!autodocs', '!manifest'],
-  play: async ({ args, canvas, userEvent }) => {
+  play: async ({ canvas, userEvent }) => {
+    // Checks the result in the page and waits for it: the story's updateArgs re-render is async and resets the spy.
     await userEvent.click(canvas.getByRole('button', { name: /Rates/ }));
-    await expect(args.onChange).toHaveBeenCalledWith('rates');
-    await expect(canvas.getByRole('button', { name: /Rates/ })).toHaveAttribute('aria-current', 'page');
+    await waitFor(() => expect(canvas.getByRole('button', { name: /Rates/ })).toHaveAttribute('aria-current', 'page'));
+  },
+};
+
+export const CollapseTest: Story = {
+  tags: ['!dev', '!autodocs', '!manifest'],
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Collapse navigation' }));
+    const expand = await canvas.findByRole('button', { name: 'Expand navigation' });
+    await expect(expand).toHaveAttribute('aria-expanded', 'false');
+    await expect(expand).toHaveFocus();
+    await expect(canvas.queryByText('Product name')).toBeNull();
+    await userEvent.click(expand);
+    await expect(await canvas.findByRole('button', { name: 'Collapse navigation' })).toHaveAttribute('aria-expanded', 'true');
   },
 };
