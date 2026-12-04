@@ -8,6 +8,7 @@ Semantic color tokens for both brands, light and dark. Components only use these
 and never check the theme in code: dark mode is token-only.
 
 - The core set comes from the Figma variables. Tokens marked *hand-added* live in `tokens/hand/` and are not in Figma yet.
+- The raw palette (bottom of this page) comes from Figma in full: 8 scales, steps 50–950.
 - Dark values live in `tokens/hand/theme-dark*.tokens.json` and apply with `data-theme="dark"` next to `data-brand`.
 - Each swatch sits on that combination's `surface/default`. Text and change tokens show as a text sample.
 
@@ -128,7 +129,6 @@ vs `surface/default` (neutral/900) plus a 1px white-6% hairline: no glows, no bl
 |---|---|---|
 | `--color-alpha-white-6` | `#ffffff0f` | Dark hairlines: `border/subtle`, `shadow/raised` |
 | `--color-alpha-white-10` | `#ffffff1a` | Stronger dark hairline, when 6% is too faint |
-| `--color-neutral-950` | `#0a0a0a` | Dark `surface/page` and `surface/subtle` |
 
 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
   {['light', 'dark'].map((theme) => (
@@ -175,3 +175,29 @@ the top, fading to 0% at the baseline. No other gradients in the UI (no glows, n
     </div>
   ))}
 </div>
+
+## Palette (primitives)
+
+The raw scales from the Figma primitives collection. Components never use these directly: they go
+through the semantic tokens above. Use a primitive only to define a new semantic token.
+Neutral is a blue grey (600 = `#4D5C72`); the page backgrounds and text sit on it in both themes.
+
+export const steps = ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900', '950'];
+export const hues = ['neutral', 'blue', 'violet', 'green', 'red', 'yellow', 'orange', 'teal'];
+
+<div style={{ display: 'grid', gridTemplateColumns: `72px repeat(${steps.length}, 1fr)`, gap: 4, fontSize: 11, alignItems: 'center' }}>
+  <span />
+  {steps.map((s) => <span key={s} style={{ textAlign: 'center', opacity: 0.7 }}>{s}</span>)}
+  {hues.map((hue) => [
+    <code key={hue}>{hue}</code>,
+    ...steps.map((s) => (
+      <span
+        key={`${hue}-${s}`}
+        title={`--color-${hue}-${s}`}
+        style={{ height: 32, borderRadius: 4, background: `var(--color-${hue}-${s})`, boxShadow: 'inset 0 0 0 1px rgba(127,127,127,.25)' }}
+      />
+    )),
+  ])}
+</div>
+
+`neutral` also has a `0` step (white). Variables: `--color-<hue>-<step>`.

@@ -1,13 +1,6 @@
 {
   "$description": "Hand-added tokens shared by both brands (built to :root). Not in Figma yet: move them there later.",
   "color": {
-    "neutral": {
-      "950": {
-        "$type": "color",
-        "$value": "#0a0a0a",
-        "$description": "Hand-added primitive, move to Figma later. Darkest neutral: dark-theme page."
-      }
-    },
     "alpha": {
       "white-6": {
         "$type": "color",
@@ -18,30 +11,6 @@
         "$type": "color",
         "$value": "#ffffff1a",
         "$description": "Hand-added primitive, move to Figma later. White at 10%: stronger hairlines on dark surfaces."
-      }
-    },
-    "green": {
-      "100": {
-        "$type": "color",
-        "$value": "#dcfce7",
-        "$description": "Hand-added primitive, move to Figma later."
-      },
-      "400": {
-        "$type": "color",
-        "$value": "#4ade80",
-        "$description": "Hand-added primitive, move to Figma later. Dark-theme change/up."
-      },
-      "700": {
-        "$type": "color",
-        "$value": "#15803d",
-        "$description": "Hand-added primitive, move to Figma later."
-      }
-    },
-    "red": {
-      "400": {
-        "$type": "color",
-        "$value": "#f87171",
-        "$description": "Hand-added primitive, move to Figma later. Dark-theme danger text and change/down."
       }
     },
     "surface": {
