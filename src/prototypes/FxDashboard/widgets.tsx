@@ -164,7 +164,7 @@ export function RatesTable({ state, onRetry }: { state: Loadable<RateRow[]>; onR
           getRowKey={(r) => r.code}
           columns={[
             { key: 'code', header: 'Ccy', render: (r) => <Ccy code={r.code} name={r.name} />, sortValue: (r) => r.code },
-            { key: 'rate', header: 'Rate', align: 'end', render: (r) => formatRate(r.rate), sortValue: (r) => r.rate },
+            // No rate column: the rates table beside it has every rate, and a 2-column widget has no room for it.
             { key: 'd1', header: '1D', align: 'end', render: (r) => <Delta value={r.change1dPct} />, sortValue: (r) => r.change1dPct },
             { key: 'd30', header: '30D', align: 'end', render: (r) => <Delta value={r.change30dPct} />, sortValue: (r) => r.change30dPct },
             { key: 'y1', header: '1Y', align: 'end', render: (r) => <Delta value={r.change1yPct} />, sortValue: (r) => r.change1yPct },
@@ -224,7 +224,7 @@ export function Movers({ state, onRetry }: { state: Loadable<MoversData>; onRetr
           getRowKey={(r) => r.code}
           columns={[
             { key: 'code', header: 'Ccy', render: (r) => <abbr title={r.pair} className={styles.currency}>{r.code}</abbr>, sortValue: (r) => r.code },
-            { key: 'rate', header: 'Rate', align: 'end', render: (r) => formatRate(r.rate), sortValue: (r) => r.rate },
+            // No rate column: the rates table beside it has every rate, and a 2-column widget has no room for it.
             { key: 'd1', header: '1D', align: 'end', render: (r) => <Delta value={r.change1dPct} />, sortValue: (r) => r.change1dPct },
           ]}
         />

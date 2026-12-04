@@ -1,5 +1,6 @@
-/* Layout only. Tokens only: no hex, rgb, px or rem. Terminal density: the page sets data-density="compact",
-   so every token below (space, type) resolves to the compact scale. One --space-8 gap everywhere. */
+/* Inside the widgets only: the page frame, scrolling and the widget grid come from AppShell, WidgetGrid
+   and SidePanel. Tokens only: no hex, rgb, px or rem. The AppShell sets data-density="compact", so every
+   token below (space, type) resolves to the compact scale. */
 
 /* --- Text styles (Foundations/Typography): each sets all of a style's tokens together. ---------- */
 .textBodyS {
@@ -42,94 +43,6 @@
   font-weight: var(--typography-data-xs-font-weight);
   letter-spacing: var(--typography-data-xs-letter-spacing);
   font-variant-numeric: tabular-nums;
-}
-
-/* --- Page: dashboard (~75%) + chat (~25%), full height of the viewer stage. -------------------- */
-.page {
-  display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
-  gap: var(--space-8);
-  box-sizing: border-box;
-  height: 100cqh;
-  padding: var(--space-8);
-  background: var(--color-surface-page);
-  color: var(--color-text-default);
-}
-
-/* 12-column grid, one gap for every widget. Scrolls on its own so the chat stays full height. */
-.main {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  /* Header, KPI row, body. The body takes the rest of the height, so the widgets end level with the
-     chat panel in every state (loading, empty and error included), and grows past it only to scroll. */
-  grid-template-rows: auto auto 1fr;
-  gap: var(--space-8);
-  min-height: 0;
-  overflow: auto;
-}
-
-.header {
-  grid-column: span 12;
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-16);
-  padding: 0 var(--space-4);
-}
-
-/* Title bar stays put while the dashboard scrolls under it (on short screens). Page background
-   so widgets don't show through; the bottom padding covers the grid gap below it. */
-.header {
-  position: sticky;
-  top: 0;
-  z-index: 1;
-  margin-bottom: calc(-1 * var(--space-8));
-  padding-bottom: var(--space-8);
-  background: var(--color-surface-page);
-}
-
-/* Scroll areas scroll, but without a visible scrollbar. */
-.main,
-.messages { scrollbar-width: none; }
-.main::-webkit-scrollbar,
-.messages::-webkit-scrollbar { display: none; }
-
-/* A grid cell stretches its card to the row's height, so widgets in a row are equal height. */
-.cell {
-  display: grid;
-  min-width: 0;
-}
-
-.span2 { grid-column: span 2; }
-
-/* Rates table + widget stack, side by side about 7 : 5 while both fit their tables without
-   scrolling sideways; below that the stack wraps under the table. The minimum widths are the
-   tables' own (in --space-32 units, so they follow the density) and replace a media query. */
-.body {
-  grid-column: 1 / -1;
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-8);
-}
-
-.ratesCell { flex: 7 1 calc(var(--space-32) * 37.5); }
-
-/* Right-hand stack: its own 2-column grid with the same gap; pairs in a row share their height.
-   The right column is a bit wider: it holds the 4-column tables (fixings, 52-week range). */
-.stack {
-  flex: 5 1 calc(var(--space-32) * 27.5);
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
-  gap: var(--space-8);
-  /* Rows share any spare height, so the stack's bottom edge lines up with the rates table. */
-  min-width: 0;
-}
-
-.full { grid-column: 1 / -1; }
-
-.aside {
-  display: grid;
-  min-height: 0;
 }
 
 .subtle {
@@ -227,23 +140,14 @@
 .resultValue { composes: textDataS; }
 .resultValue strong { font-weight: var(--font-weight-semibold); }
 
-/* --- Chat -------------------------------------------------------------------------------------- */
-.chat {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-8);
-  height: 100%;
-}
-
+/* --- Chat (in the SidePanel; the panel body scrolls) ------------------------------------------- */
+/* margin-top: auto pushes the list to the bottom while it is short, so messages stack up from the input. */
 .messages {
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
-  flex: 1 1 auto;
-  min-height: 0;
-  margin: 0;
+  margin: auto 0 0;
   padding: 0;
-  overflow: auto;
   list-style: none;
 }
 

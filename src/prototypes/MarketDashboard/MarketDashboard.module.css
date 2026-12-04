@@ -1,29 +1,8 @@
-/* Layout only. Tokens only: no hex, rgb, px or rem. Percentages, fr and cqh are layout units.
-   100cqh = the viewer's stage height (falls back to the viewport outside the viewer).
-   Shell: SideNav | (slim top bar / scrolling content grid + chat). The look (surfaces, hairlines,
-   radius, type) comes from the design system tokens and components, not from this file. */
+/* Inside the widgets only: the page frame (nav, header, scrolling main, chat panel) and the widget grid
+   come from AppShell, SidePanel and WidgetGrid. Tokens only: no hex, rgb, px or rem. Percentages and fr
+   are layout units. The look (surfaces, hairlines, radius, type) comes from the design system. */
 
-/* --- App shell ----------------------------------------------------------- */
-.app {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  height: 100cqh;
-  font-family: var(--typography-body-m-font-family);
-  font-size: var(--typography-body-m-font-size);
-  line-height: var(--typography-body-m-line-height);
-  font-weight: var(--typography-body-m-font-weight);
-  letter-spacing: var(--typography-body-m-letter-spacing);
-  color: var(--color-text-default);
-  background: var(--color-surface-page);
-}
-
-.shell {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  min-height: 0;
-}
-
+/* --- Nav header ---------------------------------------------------------- */
 .product {
   display: flex;
   flex-direction: column;
@@ -45,83 +24,10 @@
   color: var(--color-text-subtle);
 }
 
-/* Slim top bar: title, data status, search. */
-.topBar {
-  flex: none;
-  display: flex;
-  align-items: center;
-  gap: var(--space-16);
-  padding: var(--space-8) var(--space-24);
-  border-bottom: var(--border-width-default) solid var(--color-border-subtle);
-}
-
-.status {
-  margin: 0;
-  font-family: var(--typography-body-xs-font-family);
-  font-size: var(--typography-body-xs-font-size);
-  line-height: var(--typography-body-xs-line-height);
-  font-weight: var(--typography-body-xs-font-weight);
-  letter-spacing: var(--typography-body-xs-letter-spacing);
-  color: var(--color-text-subtle);
-}
-
+/* Search field in the header: wide enough for its "Search currencies" placeholder. */
 .search {
-  margin-left: auto;
-  width: calc(var(--space-32) * 8);
+  width: calc(var(--space-32) * 12);
 }
-
-.body {
-  flex: 1 1 auto;
-  min-height: 0;
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: var(--space-16);
-}
-
-.main {
-  grid-column: span 9;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-16);
-  min-height: 0;
-  overflow-y: auto;
-  padding: var(--space-16) 0 var(--space-24) var(--space-24);
-}
-
-.aside {
-  grid-column: span 3;
-  display: grid;
-  min-height: 0;
-  padding: var(--space-16) var(--space-24) var(--space-24) 0;
-}
-
-.subtitle {
-  margin: 0;
-  font-family: var(--typography-body-s-font-family);
-  font-size: var(--typography-body-s-font-size);
-  line-height: var(--typography-body-s-line-height);
-  font-weight: var(--typography-body-s-font-weight);
-  letter-spacing: var(--typography-body-s-letter-spacing);
-  color: var(--color-text-subtle);
-}
-
-/* --- 12-column widget grid, one gap -------------------------------------- */
-.grid {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: var(--space-16);
-}
-
-/* A cell spans N columns; its card stretches so every widget in a row has equal height. */
-.cell {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  scroll-margin-top: var(--space-16);
-}
-.span3 { grid-column: span 3; }
-.span4 { grid-column: span 4; }
-.span8 { grid-column: span 8; }
-.span12 { grid-column: span 12; }
 
 /* --- Shared text --------------------------------------------------------- */
 .secondary {
@@ -411,33 +317,14 @@
 }
 
 /* --- Chat ---------------------------------------------------------------- */
-.chatTitle {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-8);
-}
+/* margin-top: auto pushes the log to the bottom of the panel body while it is short; the body scrolls. */
+.chatLog { margin-top: auto; }
 
-.chatBody {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-12);
-  height: 100%;
-}
-
-.chatScroll {
-  flex: 1 1 auto;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-  overflow-y: auto;
-}
-
-/* margin-top: auto pushes the list to the bottom while it is short, and still scrolls when long. */
 .messages {
   display: flex;
   flex-direction: column;
   gap: var(--space-12);
-  margin: auto 0 0;
+  margin: 0;
   padding: 0;
   list-style: none;
   line-height: var(--font-line-height-normal);
@@ -460,14 +347,15 @@
   gap: var(--space-8);
 }
 
+.chatFooter {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
 .chatForm {
   display: flex;
   align-items: flex-end;
   gap: var(--space-8);
   width: 100%;
-}
-
-/* --- Placeholder for nav items that aren't part of this prototype --------- */
-.placeholder {
-  grid-column: span 12;
 }

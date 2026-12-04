@@ -25,6 +25,7 @@ screenshot with live Frankfurter data.
 | 6 | Restyle: "fintech terminal" look + review fixes | `proto-06-restyle` | 29 Nov | [06](prompts/06-restyle.md) | [dark](img/06-dashboard-restyle-dark.png), [Brand B light](img/06-dashboard-restyle-brand-b-light.png) |
 | 7 | Typography: Archivo 80%, Inter Light, Roboto Mono, 17 styles | `ds-04-typography` (after merge) | 1 Dec | n/a (chat previews first, then code) | [07](img/07-dashboard-typography.png), [Brand B dark](img/07-dashboard-typography-brand-b-dark.png) |
 | 8 | FX dashboard, compact density on every screen, dark by default (before layout components) | `proto-07-fx-dashboard` (after merge) | 1 + 4 Dec | Not saved yet (1 Dec Mac session) | [FX](img/08-fx-dashboard.png), [market, compact](img/08-market-dashboard-compact.png) |
+| 9 | Layout components (AppShell, SidePanel, WidgetGrid); both dashboards moved onto them | `proto-08-layout-components` (after merge) | 4 Dec | [Spec Doc](https://claude.ai/artifact/8sdvER7UJkhSbErrswL2kQ), approved 4 Dec | [FX](img/09-fx-dashboard-layout.png), [market](img/09-market-dashboard-layout.png), [FX 1280×720 scrolled](img/09-fx-dashboard-1280-scrolled.png) |
 
 ## Versions
 
@@ -153,6 +154,44 @@ Watchlist with them, so this version and the Watchlist compare before and after.
 
 To do: save the 1 Dec prompt as `prompts/08-fx-dashboard.md`.
 
+### 9. Layout components (after)
+
+Built on 4 Dec in a cloud session from the spec I approved the same day. Three new components:
+**AppShell** (page frame: nav, header, main, side panel; fills the viewer and is the only thing
+that decides what scrolls), **SidePanel** (collapses to a slim rail, resizes by drag or ←/→
+between 240 and 480px, keeps its content while collapsed) and **WidgetGrid** (12 columns, the
+gap built in, `subgrid` for a stack of small widgets, `fill` to reach the bottom). New tokens:
+`--size-panel-min/default/max`. CLAUDE.md now says page layout comes from these components,
+and `npm run check:prototypes` fails when a screen's CSS builds its own (overflow, `100cqh`,
+`repeat(12`, hidden scrollbars, panel widths). Rule 8 gained four interaction checks.
+
+Same measurements as version 8 (1440×900, Brand A dark):
+
+| | FX before | FX after | Market before | Market after |
+|---|---|---|---|---|
+| Screen CSS | 283 lines | 187 lines | 473 lines | 361 lines |
+| Page-layout rules broken (`check:prototypes`) | 7 | 0 | 5 | 0 |
+| Gap between widgets | 4px | 8px | 8px | 8px |
+| Page padding | 4px | 8px | 12px | 8px |
+| Side panel | 357px, fixed | 320px, collapse + resize | 326px, fixed | 320px, collapse + resize |
+| Column edges line up across rows | No | Yes | No | Yes |
+| Fills the height | Yes | Yes | No | Yes |
+| Scrolling at 1280×720 | Hidden scrollbar | Only main scrolls, scrollbar visible | Main scrolls | Fits, nothing scrolls |
+
+Interaction checks (Playwright, both screens): collapse and reopen by mouse and keyboard, drag
+and ←/→ resize stopping at 240/480px, 1280×720 scroll, Tab order nav → header → widgets →
+panel with a visible focus ring on every stop. All pass after one fix: focus was lost when the
+collapse button disappeared; it now moves to the button that replaces it.
+
+What the grid exposed: widgets have a minimum width, and a fixed 12-column split doesn't know it.
+At 1440 with a 320px panel a 2-column widget is about 160px, too narrow for a 3-column table, so
+"Top movers" lost its rate column (the rates table beside it has every rate). At 1280 the FX
+rates table and 52-week range scroll sideways inside their cards by about 30px; collapsing the
+panel fixes it. The grid only reflows below 720px.
+
+Next: a Widget component (Card + title + loading/empty/error) so states look the same everywhere,
+then the Watchlist on my Mac with these components, logged as workflow v1 screen 2.
+
 ## Observations so far (draft: rewrite in my own words)
 
 1. The design system caps what the AI can make. With 12 tokens the screen looked like a
@@ -168,7 +207,8 @@ To do: save the 1 Dec prompt as `prompts/08-fx-dashboard.md`.
    trade-offs to accept (contrast vs. the reference's dim grays).
 6. Layout is the next cap. Content components made screens consistent; layout written per screen
    is where spacing, alignment and interaction drift (version 8). A rule in text didn't fix it;
-   a component should.
+   a component plus a check did (version 9: 12 broken layout rules to 0, edges aligned, panel
+   closes and resizes).
 
 ## Open an old version
 
