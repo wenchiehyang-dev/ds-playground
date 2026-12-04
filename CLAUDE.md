@@ -14,9 +14,15 @@ not in Storybook. Storybook only documents the design system.
    `import { Button, TextField } from 'ds-playground';`
    Never re-create a button, input, checkbox, tabs, card or badge, and never use raw `<button>`
    or `<input>` for something a component covers.
+   **Page layout comes from components too:** `AppShell` (the page frame: nav, header, main, side
+   panel; it fills the viewer and decides what scrolls), `SidePanel` (a right-hand panel that
+   collapses and resizes) and `WidgetGrid` (the 12-column widget grid, gap built in). Never build
+   your own page frame, scroll container, panel or widget grid.
 3. **Use only documented props.** If a prop is not in the docs, it does not exist.
-4. **Tokens only.** Screen CSS (a CSS Module next to the screen) is for layout: flex/grid, gap,
-   padding, max-width. Values must be CSS variables: `var(--space-*)`, `var(--color-*)`,
+4. **Tokens only.** Screen CSS (a CSS Module next to the screen) is only for the inside of widgets:
+   flex/grid, gap, padding, max-width. It never sets `overflow: auto|scroll`, `100cqh`/`100vh`,
+   `repeat(12, …)` or a panel width: AppShell, WidgetGrid and SidePanel own those
+   (`npm run check:prototypes` fails if a screen does). Values must be CSS variables: `var(--space-*)`, `var(--color-*)`,
    `var(--typography-*)`, `var(--font-*)`, `var(--size-*)`. No hex, rgb, named colors, px or rem (0 is fine).
    **Text:** components already set their own text styles. For text a screen styles itself, use one of
    the 17 styles (Foundations/Typography) and set all of its tokens together:
@@ -32,14 +38,18 @@ not in Storybook. Storybook only documents the design system.
    `Missing component: <name>, needed for <purpose>` and ask how to proceed.
 6. **Where screens go:** `src/prototypes/<ScreenName>/` with `<ScreenName>.tsx` and
    `<ScreenName>.module.css`. No `.stories.tsx`: prototypes are not in Storybook.
-   Follow `src/prototypes/ExampleSignIn` as the pattern.
+   Follow `src/prototypes/ExampleSignIn` for a single form and `src/prototypes/FxDashboard` for a
+   dashboard (AppShell + WidgetGrid + SidePanel).
    - **Register it** in `src/prototypes/index.ts`: a kebab-case `slug` (used in the URL), a `name`,
      a one-line `description` and the `component`.
    - **States worth reviewing** (loading, error, empty) go in `variants`, each a small component
      that renders the screen with a fixed state (see `src/prototypes/MarketDashboard/variants.tsx`).
-   - **Full height:** the viewer's top bar takes space, so use `100cqh` (the viewer's stage), never `100vh`.
-   - **Density: always compact.** Every screen's root element sets `data-density="compact"`, like
-     `src/prototypes/FxDashboard`. All spacing and text tokens then resolve to the compact scale
+   - **Page frame:** a screen with more than one widget is an `AppShell`. It fills the viewer's stage
+     and only its main area and the panel body scroll, with a visible scrollbar. Put the widgets in
+     `WidgetGrid`s inside it (`fill` on the last one) and supporting content (chat, details) in a
+     `SidePanel` as its `panel`.
+   - **Density: always compact.** Every screen's root element (the `AppShell`) sets
+     `data-density="compact"`, like `src/prototypes/FxDashboard`. All spacing and text tokens then resolve to the compact scale
      (Foundations/Spacing). Keep using the normal tokens (`--space-*`, `--typography-*`); never
      hard-code smaller sizes or shrink anything by hand.
 7. **All four combos (Brand A/B × light/dark) must work.** Never hard-code a brand or theme color,
@@ -54,6 +64,15 @@ not in Storybook. Storybook only documents the design system.
    icons that are unreadable or invisible, overflow, clipping, overlap, misalignment, broken layout,
    colors that didn't switch with the brand or theme. Fix every defect, screenshot again, and don't
    report the screen as done until all four are clean.
+   **Then check the interactions** with the Playwright MCP (once, in any combo):
+   1. Collapse and reopen every SidePanel, with the mouse and with the keyboard (Tab to the button, Enter).
+   2. Drag the panel's resize handle, then focus it and press ←/→: the width changes and stops at
+      240px and 480px.
+   3. At 1280×720, scroll the main area: only main scrolls, the header and panel stay put, the
+      scrollbar is visible.
+   4. Tab through the whole screen: every focused element shows a focus ring and the order follows
+      the layout (nav, header, widgets left to right and top to bottom, panel).
+   Report each check as pass or fail; fix every fail and check again before reporting done.
 9. **When done,** the viewer must be running (`npm run dev`). Reply with the prototype's URL,
    `http://localhost:5173/#/<slug>`, plus `http://localhost:5173/#/<slug>/<variant>` for each variant.
    Call `stories-preview` only when you changed a design system component, token or Storybook doc,
@@ -69,8 +88,10 @@ the rules above describe *what* it may be built from.
    goes top-left and is the largest thing on the screen.
 2. **Hierarchy: max 3 text levels**: page title, widget title, labels/values. Everything else is
    secondary (subtle color, smaller), not a fourth level.
-3. **Grid.** 12-column grid, one gap value for all widgets. Widgets in a row have equal height;
-   edges align.
+3. **Grid.** `WidgetGrid`: 12 columns, one gap built in (don't add your own). Put each widget, a
+   `Card fullWidth`, directly in a `WidgetGrid.Item` so widgets in a row have equal height and edges
+   align. For a stack of small widgets beside a tall one, use `WidgetGrid.Item subgrid` (its children
+   stay on the same column lines), never a separate flex or grid layout.
 4. **Density.** Every screen is compact (rule 6), the same density as the FX dashboard: small buttons
    (`size="sm"`), table text in Data S (11px in compact), widget padding `--space-12`/`--space-16`,
    not `--space-24`.
@@ -85,8 +106,8 @@ the rules above describe *what* it may be built from.
    gridlines `--color-dataviz-grid`.
 8. **Charts.** Minimal axes and gridlines. Label lines directly instead of using a legend.
 9. **States.** Every widget has loading, empty and error states.
-10. **Self-check.** Take the rule 8 screenshots at 1440px wide (all four combos), review them
-    against this list, fix what's off, and repeat (max 3 rounds).
+10. **Self-check.** Take the rule 8 screenshots at 1440px wide (all four combos) and run the rule 8
+    interaction checks, review them against this list, fix what's off, and repeat (max 3 rounds).
     Report what changed each round and show the final screenshots.
 
 If a guideline needs a token or component that doesn't exist, list it and ask before adding it
@@ -97,4 +118,5 @@ If a guideline needs a token or component that doesn't exist, list it and ask be
 - `npm run dev`: prototype viewer on http://localhost:5173 (`#/` lists every registered prototype)
 - `npm run storybook`: Storybook on http://localhost:6006 (also serves the MCP server at `/mcp`)
 - `npm run tokens`: rebuild CSS from `tokens/` after a Figma export
-- `npm run lint`, `npx tsc -b`: checks to run before finishing
+- `npm run check:prototypes`: fails if a screen's CSS builds its own page layout (rule 4)
+- `npm run lint`, `npx tsc -b`, `npm run check:prototypes`: checks to run before finishing
