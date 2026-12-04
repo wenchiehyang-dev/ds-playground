@@ -89,12 +89,12 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
+            0.04313725605607033,
             0.09019608050584793,
-            0.09019608050584793,
-            0.09019608050584793
+            0.16078431904315948
           ],
           "alpha": 1,
-          "hex": "#171717"
+          "hex": "#0B1729"
         },
         "$description": "Body and heading text on light surfaces.",
         "$extensions": {
@@ -115,12 +115,12 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.32156863808631897,
-            0.32156863808631897,
-            0.32156863808631897
+            0.3019607961177826,
+            0.3607843220233917,
+            0.4470588266849518
           ],
           "alpha": 1,
-          "hex": "#525252"
+          "hex": "#4D5C72"
         },
         "$description": "Secondary text such as helper text and metadata. Not for disabled text.",
         "$extensions": {
@@ -198,12 +198,12 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.8313725590705872,
-            0.8313725590705872,
-            0.8313725590705872
+            0.800000011920929,
+            0.8352941274642944,
+            0.886274516582489
           ],
           "alpha": 1,
-          "hex": "#D4D4D4"
+          "hex": "#CCD5E2"
         },
         "$description": "Default border for inputs, cards and dividers.",
         "$extensions": {

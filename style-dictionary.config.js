@@ -75,7 +75,8 @@ for (const [brand, files] of Object.entries(BRANDS)) {
 // tokens are written, as var() references.
 const extraPrimitives = (() => {
   const { color, radius } = JSON.parse(fs.readFileSync(EXTRA, 'utf8'));
-  return { color: { neutral: color.neutral, alpha: color.alpha, green: color.green, red: color.red }, radius };
+  // Full neutral/green/red scales come from Figma since the 4 Dec export; only alpha is still hand-added.
+  return { color: { alpha: color.alpha }, radius };
 })();
 const EXTRA_PRIMITIVES = 'tokens/normalized/extra-primitives.tokens.json';
 fs.writeFileSync(EXTRA_PRIMITIVES, JSON.stringify(extraPrimitives, null, 2) + '\n');
