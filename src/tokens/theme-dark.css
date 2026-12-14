@@ -12,12 +12,14 @@
   --color-text-subtle: var(--color-neutral-400); /** Dark theme. Helper text and metadata. */
   --color-text-on-action: var(--color-neutral-0); /** Dark theme. Text on action and danger backgrounds (they keep their light values). */
   --color-text-danger: var(--color-red-400); /** Dark theme. Error text. */
-  --color-border-default: var(--color-neutral-500); /** Dark theme. Inputs, cards and dividers. neutral/500 so inputs keep 3:1 against the surface. */
-  --color-border-subtle: var(--color-alpha-white-6); /** Dark theme. Card outlines and dividers: a 6% white hairline. */
-  --color-border-separator: var(--color-neutral-700); /** Dark theme. Lines between the parts of a flat page frame: between the 6% hairline (subtle) and neutral/500 (default), the same step as chart gridlines. */
+  --color-border-subtle: var(--color-alpha-white-6); /** Dark theme. Table rows, hairlines inside a card: a 6% white line. */
+  --color-border-default: var(--color-alpha-white-12); /** Dark theme. Card and widget outlines, dividers between groups. */
+  --color-border-strong: var(--color-alpha-white-20); /** Dark theme. App frame lines (top bar, side nav, side panel). */
+  --color-border-control: var(--color-alpha-white-40); /** Dark theme. Inputs, secondary buttons, badges, flag rings. */
   --color-change-up: var(--color-green-400); /** Dark theme. Price change values only (up), with ▲ or +. */
   --color-change-down: var(--color-red-400); /** Dark theme. Price change values only (down), with ▼ or −. */
   --color-dataviz-grid: var(--color-neutral-700); /** Dark theme. Chart gridlines. */
   --color-dataviz-muted: var(--color-neutral-500); /** Dark theme. Secondary chart series. */
+  --color-status-notification: var(--color-red-400); /** Dark theme. Notification dots and unread counts. */
   --shadow-raised: 0px 0px 0px 1px var(--color-alpha-white-6); /** Dark theme. A 1px hairline ring instead of a shadow. Depth comes from surface/page vs surface/default. */
 }

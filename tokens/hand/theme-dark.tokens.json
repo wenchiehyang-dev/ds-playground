@@ -46,20 +46,25 @@
       }
     },
     "border": {
-      "default": {
-        "$type": "color",
-        "$value": "{color.neutral.500}",
-        "$description": "Dark theme. Inputs, cards and dividers. neutral/500 so inputs keep 3:1 against the surface."
-      },
       "subtle": {
         "$type": "color",
         "$value": "{color.alpha.white-6}",
-        "$description": "Dark theme. Card outlines and dividers: a 6% white hairline."
+        "$description": "Dark theme. Table rows, hairlines inside a card: a 6% white line."
       },
-      "separator": {
+      "default": {
         "$type": "color",
-        "$value": "{color.neutral.700}",
-        "$description": "Dark theme. Lines between the parts of a flat page frame: between the 6% hairline (subtle) and neutral/500 (default), the same step as chart gridlines."
+        "$value": "{color.alpha.white-12}",
+        "$description": "Dark theme. Card and widget outlines, dividers between groups."
+      },
+      "strong": {
+        "$type": "color",
+        "$value": "{color.alpha.white-20}",
+        "$description": "Dark theme. App frame lines (top bar, side nav, side panel)."
+      },
+      "control": {
+        "$type": "color",
+        "$value": "{color.alpha.white-40}",
+        "$description": "Dark theme. Inputs, secondary buttons, badges, flag rings."
       }
     },
     "change": {
@@ -84,6 +89,13 @@
         "$type": "color",
         "$value": "{color.neutral.500}",
         "$description": "Dark theme. Secondary chart series."
+      }
+    },
+    "status": {
+      "notification": {
+        "$type": "color",
+        "$value": "{color.red.400}",
+        "$description": "Dark theme. Notification dots and unread counts."
       }
     }
   },

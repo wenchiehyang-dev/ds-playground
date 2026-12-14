@@ -1,0 +1,20 @@
+.flag {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: calc(var(--size-icon) * 1.5);
+  height: calc(var(--size-icon) * 1.5);
+  overflow: hidden;
+  border-radius: var(--radius-9999);
+}
+
+.flag > svg { display: block; }
+
+/* The ring sits on top of the stripes, so a white stripe still has an edge on a light surface. */
+.flag::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: var(--border-width-default) solid var(--color-border-control);
+  border-radius: inherit;
+}

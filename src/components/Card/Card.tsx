@@ -11,7 +11,8 @@ export type CardProps = Omit<HTMLAttributes<HTMLElement>, 'title'> & {
   /** Drop the max width and fill the container. For dashboards and data-dense layouts (charts, tables). */
   fullWidth?: boolean;
   /**
-   * outline = 1px border (default). raised = `--shadow-raised`, no border: for cards on `--color-surface-page`.
+   * outline = 1px `--color-border-default` border (default): widgets on one surface, e.g. in `AppShell frame="flat"`.
+   * raised = `--shadow-raised`, no border: for cards on `--color-surface-page`.
    * flat = no surface, border or padding: a titled section in an `AppShell frame="flat"`, grouped by white space.
    */
   elevation?: 'outline' | 'raised' | 'flat';
@@ -21,8 +22,8 @@ export type CardProps = Omit<HTMLAttributes<HTMLElement>, 'title'> & {
 
 /**
  * Groups related content on a surface. Optional `title`, `actions` (top-right) and `footer`.
- * Corners use `--radius-card` (Brand A soft 12px, Brand B sharp 4px); the outline is `--color-border-subtle`
- * (a 6% white hairline in dark).
+ * Corners use `--radius-card` (Brand A soft 12px, Brand B sharp 4px); the outline is `--color-border-default`
+ * (a 12% white line in dark). Padding and the title-to-content gap are both `--space-24`.
  * Grows to fill its container up to `--size-card-max-width`; pass `fullWidth` to drop that limit.
  * Use `density="compact"` in dashboards and other dense screens, and `elevation="raised"` for cards on `--color-surface-page`.
  * When the card is taller than its content (e.g. stretched in a grid), the footer stays at the bottom.

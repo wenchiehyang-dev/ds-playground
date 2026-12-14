@@ -1,11 +1,13 @@
-/* One row: product | search | links | actions (right). Heights use --size-nav-item, not the density scale. */
+/* One row, 40px high: [product] | link tabs (full bar height) | search + actions (right).
+   The height is a size (--size-nav-item x 1.25), not the density scale, like SideNav items. */
 .bar {
   display: flex;
-  align-items: center;
-  gap: var(--space-24);
+  align-items: stretch;
+  gap: var(--space-32);
   box-sizing: border-box;
+  height: calc(var(--size-nav-item) * 1.25);
   min-width: 0;
-  padding: var(--space-8) var(--space-16);
+  padding: 0 var(--space-24);
   color: var(--color-text-default);
 }
 
@@ -35,28 +37,26 @@
   border-radius: var(--radius-9999);
 }
 
-.search {
-  flex: 0 1 var(--size-nav-width);
-  min-width: 0;
-}
-
 .links {
   display: flex;
-  gap: var(--space-4);
+  gap: var(--space-16);
+  height: 100%;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+.links > li { display: flex; }
+
 .link {
   box-sizing: border-box;
-  height: var(--size-nav-item);
-  padding: 0 var(--space-12);
-  font-family: var(--typography-label-m-font-family);
-  font-size: var(--typography-label-m-font-size);
-  line-height: var(--typography-label-m-line-height);
+  height: 100%;
+  padding: var(--border-width-focus) var(--space-16) 0; /* top pad = underline width, so the label stays centered */
+  font-family: var(--typography-label-l-font-family);
+  font-size: var(--typography-label-l-font-size);
+  line-height: var(--typography-label-l-line-height);
   font-weight: var(--font-weight-medium);
-  letter-spacing: var(--typography-label-m-letter-spacing);
+  letter-spacing: var(--typography-label-l-letter-spacing);
   color: var(--color-text-subtle);
   white-space: nowrap;
   background: none;
@@ -73,14 +73,27 @@
   outline-offset: calc(-1 * var(--border-width-focus));
 }
 
-.active {
-  color: var(--color-text-default);
+.active,
+.active:hover {
+  color: var(--color-border-focus);
   border-bottom-color: var(--color-border-focus);
+}
+
+.end {
+  display: flex;
+  align-items: center;
+  gap: var(--space-24);
+  margin-left: auto;
+  min-width: 0;
+}
+
+.search {
+  flex: 0 1 calc(var(--size-icon) * 9); /* 144px */
+  min-width: 0;
 }
 
 .actions {
   display: flex;
   align-items: center;
-  gap: var(--space-8);
-  margin-left: auto;
+  gap: var(--space-16);
 }

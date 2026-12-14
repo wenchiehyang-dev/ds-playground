@@ -9,6 +9,8 @@
   --space-16: 8px;
   --space-24: 12px;
   --space-32: 16px;
+  --space-48: 24px; /** Compact: 24px. Figma Density · Compact space/48. */
+  --space-64: 32px; /** Compact: 32px. Figma Density · Compact space/64. */
   --space-control-x: 8px; /** Compact: horizontal padding inside controls. */
   --space-control-y: 3px; /** Compact: vertical padding inside controls. */
   --font-size-11: 10px;

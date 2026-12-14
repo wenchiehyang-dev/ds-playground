@@ -1,13 +1,15 @@
 /* A raised card, the same surface as SidePanel, so both sides of AppShell read as one family.
-   Width and item height are size tokens (not the density scale): the nav keeps them in compact screens. */
+   Width and item height are size tokens (not the density scale): the nav keeps them in compact screens.
+   Two parts: main (top row + item lists, padded, lists scroll) and the full-width footer. */
 .nav {
   display: flex;
   flex-direction: column;
-  gap: var(--space-16);
+  justify-content: space-between;
   box-sizing: border-box;
   width: var(--size-nav-width);
   height: 100%;
-  padding: var(--space-12);
+  min-height: 0;
+  overflow: hidden;
   font-family: var(--font-family-sans);
   color: var(--color-text-default);
   background: var(--color-surface-default);
@@ -15,9 +17,52 @@
   box-shadow: var(--shadow-raised);
 }
 
-.collapsed {
-  width: auto;
-  padding-inline: var(--space-8);
+.collapsed { width: auto; }
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  min-height: 0;
+  padding: var(--space-16);
+}
+
+.collapsed .main { padding-inline: var(--space-8); }
+
+/* Item lists and sections: the part that scrolls when the nav is shorter than its items. */
+.scroll {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  min-height: 0;
+  overflow-y: auto;
+}
+
+/* A section: divider above, heading row (label + optional action), items. */
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding-top: var(--space-16);
+  border-top: var(--border-width-default) solid var(--color-border-default);
+}
+
+.sectionHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+  min-height: calc(var(--size-icon) * 1.5);
+  padding-left: var(--space-16);
+}
+
+.sectionLabel {
+  font-family: var(--typography-label-s-font-family);
+  font-size: var(--typography-label-s-font-size);
+  line-height: var(--typography-label-s-line-height);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--typography-label-s-letter-spacing);
+  color: var(--color-text-subtle);
 }
 
 /* Header and collapse button share the top row; collapsed, only the button stays (centered). */
@@ -32,7 +77,7 @@
 .header {
   flex: 1 1 auto;
   min-width: 0;
-  padding-inline: var(--space-8);
+  padding-inline: var(--space-16) 0;
 }
 
 .toggle { margin-left: auto; }
@@ -54,7 +99,7 @@
   box-sizing: border-box;
   width: 100%;
   height: var(--size-nav-item);
-  padding: 0 var(--space-8);
+  padding: 0 var(--space-16);
   font: inherit;
   font-family: var(--typography-label-s-font-family);
   font-size: var(--typography-label-s-font-size);
@@ -69,7 +114,10 @@
   cursor: pointer;
 }
 
-.collapsed .item { justify-content: center; }
+.collapsed .item {
+  justify-content: center;
+  padding: 0 var(--space-8);
+}
 
 .item:hover { color: var(--color-text-default); }
 
@@ -97,7 +145,7 @@
 }
 
 .badge {
-  padding: 0 var(--space-4);
+  padding: 0 var(--space-8);
   min-width: var(--space-16);
   box-sizing: border-box;
   font-family: var(--typography-label-xs-font-family);
@@ -112,9 +160,21 @@
   border-radius: var(--radius-9999);
 }
 
+.notification {
+  font-family: var(--typography-label-s-font-family);
+  font-size: var(--typography-label-s-font-size);
+  line-height: var(--typography-label-s-line-height);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--typography-label-s-letter-spacing);
+  color: var(--color-text-on-action);
+  background: var(--color-status-notification);
+}
+
+/* Full width, under a strong line (the same line as the nav's edge in a flat frame). */
 .footer {
-  margin-top: auto;
-  padding-inline: var(--space-8);
+  flex: none;
+  padding: var(--space-24) var(--space-32);
+  border-top: var(--border-width-default) solid var(--color-border-strong);
   font-family: var(--typography-label-xs-font-family);
   font-size: var(--typography-label-xs-font-size);
   line-height: var(--typography-label-xs-line-height);

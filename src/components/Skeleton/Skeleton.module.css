@@ -32,3 +32,6 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+/* Inside AppShell frame="flat" widgets have no fill, so surface/subtle would match the page: use the raised surface. */
+:global([data-frame='flat']) .bar { background: var(--color-surface-raised); }

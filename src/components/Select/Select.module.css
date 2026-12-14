@@ -32,7 +32,7 @@
   color: var(--color-text-default);
   background: var(--color-surface-default);
   padding: var(--space-control-y) calc(var(--space-control-x) * 2 + var(--space-8)) var(--space-control-y) var(--space-control-x);
-  border: var(--border-width-default) solid var(--color-border-default);
+  border: var(--border-width-default) solid var(--color-border-control);
   border-radius: var(--radius-control);
   cursor: pointer;
 }

@@ -43,6 +43,22 @@
         "unit": "px"
       }
     },
+    "48": {
+      "$type": "dimension",
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      },
+      "$description": "Compact: 24px. Figma Density · Compact space/48."
+    },
+    "64": {
+      "$type": "dimension",
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      },
+      "$description": "Compact: 32px. Figma Density · Compact space/64."
+    },
     "control": {
       "x": {
         "$type": "dimension",

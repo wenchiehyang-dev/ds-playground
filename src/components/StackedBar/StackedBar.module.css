@@ -1,0 +1,13 @@
+/* 4px in compact, 8px in default density. Parts sit flush; the track shows past the last one. */
+.track {
+  display: flex;
+  width: 100%;
+  height: calc(var(--space-4) * 2);
+  overflow: hidden;
+  background: var(--color-dataviz-grid);
+  border-radius: var(--radius-9999);
+}
+
+.segment { flex: none; height: 100%; }
+.muted { background: var(--color-dataviz-muted); }
+.primary { background: var(--color-dataviz-primary); }

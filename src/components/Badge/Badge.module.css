@@ -14,7 +14,7 @@
 .neutral {
   background: var(--color-surface-default);
   color: var(--color-text-subtle);
-  border-color: var(--color-border-default);
+  border-color: var(--color-border-control);
 }
 
 .brand {

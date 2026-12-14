@@ -72,12 +72,15 @@
 
 .chart { display: block; margin-top: var(--space-8); }
 
+/* Inline layout: the change sits on the value's baseline, after the value (pair tiles). */
+.valueRow > .change { margin-left: var(--space-8); }
+
 /* Toggle button (onSelect): flat until hovered or picked. */
 .selectable {
   box-sizing: border-box;
   width: 100%;
   margin: 0;
-  padding: var(--space-8) var(--space-12);
+  padding: var(--space-16) var(--space-24);
   font: inherit;
   text-align: start;
   background: none;
@@ -88,15 +91,20 @@
 
 .selectable:hover { background: var(--color-surface-subtle); }
 
+/* A picker's values are the screen's headline numbers: same size, heavier, so the row reads first. */
+.selectable .value { font-weight: var(--font-weight-semibold); }
+
 .selectable:focus-visible {
   outline: var(--border-width-focus) solid var(--color-border-focus);
   outline-offset: 0;
 }
 
+/* Picked: raised, like the active SideNav item. The shadow (soft in light, hairline ring in dark) lifts it
+   off the surface, which is the same color as surface/raised in light. */
 .selected,
 .selected:hover {
-  background: var(--color-surface-accent);
-  border-color: var(--color-border-focus);
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-raised);
 }
 
 .visuallyHidden {

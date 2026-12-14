@@ -92,14 +92,22 @@
   --color-teal-800: #115e59;
   --color-teal-900: #134e4a;
   --color-teal-950: #042f2e;
-  --color-alpha-white-6: rgba(255, 255, 255, 0.06); /** Hand-added primitive, move to Figma later. White at 6%: hairlines on dark surfaces. */
-  --color-alpha-white-10: rgba(255, 255, 255, 0.1); /** Hand-added primitive, move to Figma later. White at 10%: stronger hairlines on dark surfaces. */
+  --color-alpha-white-6: rgba(255, 255, 255, 0.06); /** Hand-added, mirrors Figma color/alpha/white-6 (14 Dec 2026). White at 6%: dark border/subtle (table rows, hairlines inside a card) and the dark shadow/raised ring. */
+  --color-alpha-white-12: rgba(255, 255, 255, 0.12); /** Hand-added, mirrors Figma color/alpha/white-12 (14 Dec 2026). White at 12%: dark border/default (card outlines, dividers). */
+  --color-alpha-white-20: rgba(255, 255, 255, 0.2); /** Hand-added, mirrors Figma color/alpha/white-20 (14 Dec 2026). White at 20%: dark border/strong (app frame lines). */
+  --color-alpha-white-40: rgba(255, 255, 255, 0.4); /** Hand-added, mirrors Figma color/alpha/white-40 (14 Dec 2026). White at 40%: dark border/control (inputs, secondary buttons, badges). */
+  --color-alpha-neutral-12: rgba(100, 116, 141, 0.12); /** Hand-added, mirrors Figma color/alpha/neutral-12 (14 Dec 2026): neutral/500 at 12%, light border/subtle. */
+  --color-alpha-neutral-20: rgba(100, 116, 141, 0.2); /** Hand-added, mirrors Figma color/alpha/neutral-20 (14 Dec 2026): neutral/500 at 20%, light border/default. */
+  --color-alpha-neutral-26: rgba(100, 116, 141, 0.26); /** Hand-added, mirrors Figma color/alpha/neutral-26 (14 Dec 2026): neutral/500 at 26%, light border/strong. */
+  --color-alpha-neutral-32: rgba(100, 116, 141, 0.32); /** Hand-added, mirrors Figma color/alpha/neutral-32 (14 Dec 2026): neutral/500 at 32%, light border/control. */
   --space-4: 4px;
   --space-8: 8px;
   --space-12: 12px;
   --space-16: 16px;
   --space-24: 24px;
   --space-32: 32px;
+  --space-48: 48px; /** Hand-added (14 Dec 2026), not in Figma Primitives yet: large padding and section gaps. Compact: 24px (Figma Density · Compact space/48). */
+  --space-64: 64px; /** Hand-added (14 Dec 2026), not in Figma Primitives yet: the largest gap. Compact: 32px (Figma Density · Compact space/64). */
   --radius-0: 0px;
   --radius-4: 4px;
   --radius-8: 8px;
@@ -174,13 +182,16 @@
   --color-surface-page: var(--color-neutral-100); /** Page background behind cards. */
   --color-surface-subtle: var(--color-neutral-100); /** Fills inside a card: table header, row hover. */
   --color-surface-raised: var(--color-neutral-0); /** Tooltips, popovers, active nav item, selected segment. Light: white, lifted by shadow/raised. */
-  --color-border-subtle: var(--color-neutral-200); /** Dividers inside a card, table rows. */
-  --color-border-separator: var(--color-neutral-300); /** Lines between the parts of a flat page frame (top bar, side nav, side panel). Between subtle and default; light has no step between neutral/200 and /300, so it equals default. Also in Figma (7 Dec), not exported yet. */
+  --color-border-subtle: var(--color-alpha-neutral-12); /** Weakest line: table rows, hairlines inside a card. Alpha, so it works on every surface. */
+  --color-border-default: var(--color-alpha-neutral-20); /** Card and widget outlines, dividers between groups (e.g. nav sections). */
+  --color-border-strong: var(--color-alpha-neutral-26); /** App frame lines: between top bar, side nav, main area and side panel. */
+  --color-border-control: var(--color-alpha-neutral-32); /** Inputs, selects, secondary buttons, badges, flag rings: anything you click or type in. */
   --color-text-danger: var(--color-red-600); /** Error text (field errors, messages). status/danger stays for backgrounds and borders. */
   --color-change-up: var(--color-green-700); /** Price change values only (up), always with ▲ or +. */
   --color-change-down: var(--color-red-700); /** Price change values only (down), always with ▼ or −. */
   --color-dataviz-grid: var(--color-neutral-200); /** Chart gridlines. */
   --color-dataviz-muted: var(--color-neutral-400); /** Secondary chart series. */
+  --color-status-notification: var(--color-red-600); /** Notification dots and unread counts (bell, nav badge). Not for errors: status/danger stays errors-only. */
   --typography-display-xl-font-family: var(--font-family-display);
   --typography-display-xl-font-size: var(--font-size-40);
   --typography-display-xl-font-weight: var(--font-weight-semibold);

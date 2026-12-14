@@ -9,13 +9,13 @@ export type TopNavLink = {
 };
 
 export type TopNavProps = {
-  /** Product name, top-left. */
-  productName: string;
+  /** Optional product name, top-left. Leave it out when the logo sits in the `SideNav` header (nav beside the top bar). */
+  productName?: string;
   /** Optional product mark: a lucide icon shown in a circle before the name. */
   productIcon?: IconComponent;
-  /** Optional search field after the name: a `TextField` with `hideLabel` and `icon={Search}`. Gets `--size-nav-width`. */
+  /** Optional search field on the right, before `actions`: a `TextField variant="search"` with `hideLabel` and `icon={Search}`. */
   search?: ReactNode;
-  /** Top-level sections of the product. The active one is underlined in `--color-border-focus`. */
+  /** Top-level sections of the product, as tabs the full height of the bar. The active one is in `--color-border-focus` with a 2px underline. */
   links?: TopNavLink[];
   /** The active link's `value`. */
   value?: string;
@@ -27,10 +27,10 @@ export type TopNavProps = {
 };
 
 /**
- * The product's top bar, for `AppShell`'s `topBar`: product name (and mark), optional search, top-level
- * section links and actions on the right. One row, full width, never scrolls.
- * Links are buttons with `aria-current="page"` on the active one: subtle text, the active one in default text with a
- * `--color-border-focus` underline. Item height is `--size-nav-item` (32px) in every density, like `SideNav`.
+ * The product's top bar, for `AppShell`'s `topBar`: optional product name (and mark), top-level section links as
+ * tabs, then search and actions on the right. One row, 40px high in every density, never scrolls.
+ * Links are page links, not an ARIA tablist: buttons with `aria-current="page"` on the active one. Subtle text;
+ * the active one in `--color-border-focus` with a 2px underline at the bar's bottom edge.
  */
 export function TopNav({
   productName,
@@ -44,15 +44,16 @@ export function TopNav({
 }: TopNavProps) {
   return (
     <header className={styles.bar}>
-      <span className={styles.product}>
-        {Icon && (
-          <span className={styles.mark}>
-            <Icon {...iconProps} />
-          </span>
-        )}
-        {productName}
-      </span>
-      {search && <div className={styles.search}>{search}</div>}
+      {productName && (
+        <span className={styles.product}>
+          {Icon && (
+            <span className={styles.mark}>
+              <Icon {...iconProps} />
+            </span>
+          )}
+          {productName}
+        </span>
+      )}
       {links && links.length > 0 && (
         <nav aria-label={ariaLabel}>
           <ul className={styles.links}>
@@ -74,7 +75,12 @@ export function TopNav({
           </ul>
         </nav>
       )}
-      {actions && <div className={styles.actions}>{actions}</div>}
+      {(search || actions) && (
+        <div className={styles.end}>
+          {search && <div className={styles.search}>{search}</div>}
+          {actions && <div className={styles.actions}>{actions}</div>}
+        </div>
+      )}
     </header>
   );
 }

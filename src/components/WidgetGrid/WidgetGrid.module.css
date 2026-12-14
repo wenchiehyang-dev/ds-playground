@@ -1,6 +1,6 @@
 /* Root = size container (for the narrow rule) and, with `fill`, the part that grows in AppShell's main area. */
 .root {
-  container-type: inline-size;
+  container: widget-grid / inline-size;
   display: grid;
   flex: none;
   min-width: 0;
@@ -12,7 +12,7 @@
 .grid {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: var(--space-16);
+  gap: var(--widget-grid-gap, var(--space-16)); /* AppShell frame="flat" widens it to --space-32 */
   min-width: 0;
 }
 
@@ -38,13 +38,20 @@
 
 /* Subgrid: the item takes the parent's column lines, so its children line up with the rows above. */
 .subgrid {
+  container: widget-subgrid / inline-size;
   grid-template-columns: subgrid;
-  gap: var(--space-16);
+  gap: var(--widget-grid-gap, var(--space-16));
 }
 
 /* Narrow grid (container query: the grid's own width, not the window). Container queries can't read
    custom properties, so the breakpoint is a number: 720px = where a 2-column KPI tile gets too small. */
-@container (max-width: 720px) {
+@container widget-grid (max-width: 720px) {
   .span1, .span2, .span3 { grid-column: span 6; }
   .span4, .span5, .span6, .span7, .span8, .span9, .span10, .span11, .span12 { grid-column: span 12; }
+}
+
+/* Narrow subgrid: under 320px wide, side-by-side items are too small for a table of numbers, so each takes the
+   subgrid's full width and they stack (e.g. two 2-column tables in a 4-column stack on a 1440px screen with a panel). */
+@container widget-subgrid (max-width: 320px) {
+  .subgrid > .item { grid-column: 1 / -1; }
 }
