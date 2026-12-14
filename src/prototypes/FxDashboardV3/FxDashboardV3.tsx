@@ -105,7 +105,7 @@ export function FxDashboardV3View({ state, onRetry }: { state: Loadable<FxData>;
       header={
         <AppShell.Header
           title="Euro FX rates"
-          size="lg"
+          size="md"
           actions={w.asOf.status === 'ready' ? <span className={styles.asOf}>{w.asOf.data}</span> : undefined}
         />
       }

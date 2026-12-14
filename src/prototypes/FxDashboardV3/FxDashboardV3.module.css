@@ -79,7 +79,7 @@
   font-family: var(--typography-display-m-font-family);
   font-size: var(--typography-display-m-font-size);
   line-height: var(--typography-display-m-line-height);
-  font-weight: var(--font-weight-semibold);
+  font-weight: var(--font-weight-extrabold);
   letter-spacing: var(--typography-display-m-letter-spacing);
 }
 
@@ -178,10 +178,11 @@
 /* --- Tables -------------------------------------------------------------------------------------- */
 .currency { text-decoration: none; }
 
-/* The sparkline column needs a width: a table cell sizes to its content. 96px in compact. */
+/* The sparkline column needs a width: a table cell sizes to its content. 96px, like Figma v3 (not density-scaled). */
 .trend {
   display: block;
-  width: calc(var(--space-64) * 3);
+  width: calc(var(--size-icon) * 6);
+  margin-inline-start: auto;
 }
 
 /* --- Euro area 10Y spreads ------------------------------------------------------------------------- */

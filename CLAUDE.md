@@ -14,10 +14,12 @@ not in Storybook. Storybook only documents the design system.
    `import { Button, TextField } from 'ds-playground';`
    Never re-create a button, input, checkbox, tabs, card or badge, and never use raw `<button>`
    or `<input>` for something a component covers.
-   **Page layout comes from components too:** `AppShell` (the page frame: nav, header, main, side
-   panel; it fills the viewer and decides what scrolls), `SideNav` (left navigation; add `collapsible`), `SidePanel` (a right-hand panel that
+   **Page layout comes from components too:** `AppShell` (the page frame: nav, top bar, header, main, side
+   panel; it fills the viewer and decides what scrolls; dashboards use `frame="flat"`), `SideNav` (left navigation, full height;
+   add `collapsible`; `sections` for Favorites/Dashboards, `footer` for status), `TopNav` (the app bar over main: section links
+   as tabs, search, alerts, account), `SidePanel` (a right-hand panel that
    collapses and resizes) and `WidgetGrid` (the 12-column widget grid, gap built in). Never build
-   your own page frame, scroll container, panel or widget grid.
+   your own page frame, top bar, scroll container, panel or widget grid.
 3. **Use only documented props.** If a prop is not in the docs, it does not exist.
 4. **Tokens only.** Screen CSS (a CSS Module next to the screen) is only for the inside of widgets:
    flex/grid, gap, padding, max-width. It never sets `overflow: auto|scroll`, `100cqh`/`100vh`,
@@ -38,8 +40,9 @@ not in Storybook. Storybook only documents the design system.
    `Missing component: <name>, needed for <purpose>` and ask how to proceed.
 6. **Where screens go:** `src/prototypes/<ScreenName>/` with `<ScreenName>.tsx` and
    `<ScreenName>.module.css`. No `.stories.tsx`: prototypes are not in Storybook.
-   Follow `src/prototypes/ExampleSignIn` for a single form and `src/prototypes/FxDashboard` for a
-   dashboard (AppShell + WidgetGrid + SidePanel).
+   Follow `src/prototypes/ExampleSignIn` for a single form and `src/prototypes/FxDashboardV3` for a
+   dashboard (AppShell flat + TopNav + SideNav + WidgetGrid + SidePanel). FxDashboardV3 is the code twin of the
+   designer's Figma v3 frame: when a guideline below is unclear, copy what it does.
    - **Register it** in `src/prototypes/index.ts`: a kebab-case `slug` (used in the URL), a `name`,
      a one-line `description` and the `component`.
    - **States worth reviewing** (loading, error, empty) go in `variants`, each a small component
@@ -49,7 +52,7 @@ not in Storybook. Storybook only documents the design system.
      `WidgetGrid`s inside it (`fill` on the last one) and supporting content (chat, details) in a
      `SidePanel` as its `panel`.
    - **Density: always compact.** Every screen's root element (the `AppShell`) sets
-     `data-density="compact"`, like `src/prototypes/FxDashboard`. All spacing and text tokens then resolve to the compact scale
+     `data-density="compact"`, like `src/prototypes/FxDashboardV3`. All spacing and text tokens then resolve to the compact scale
      (Foundations/Spacing). Keep using the normal tokens (`--space-*`, `--typography-*`); never
      hard-code smaller sizes or shrink anything by hand.
 7. **All four combos (Brand A/B × light/dark) must work.** Never hard-code a brand or theme color,
@@ -92,20 +95,35 @@ the rules above describe *what* it may be built from.
 3. **Grid.** `WidgetGrid`: 12 columns, one gap built in (don't add your own). Put each widget, a
    `Card fullWidth`, directly in a `WidgetGrid.Item` so widgets in a row have equal height and edges
    align. For a stack of small widgets beside a tall one, use `WidgetGrid.Item subgrid` (its children
-   stay on the same column lines), never a separate flex or grid layout.
-4. **Density.** Every screen is compact (rule 6), the same density as the FX dashboard: small buttons
-   (`size="sm"`), table text in Data S (11px in compact), widget padding `--space-12`/`--space-16`,
-   not `--space-24`.
-5. **Surfaces.** The page background differs from the widget background, so widgets read as groups:
-   page on `--color-surface-page`, widgets as `Card elevation="raised"`. Inside a card, use
-   `--color-surface-subtle` and `--color-border-subtle`; selected/active items use `--color-surface-accent`.
+   stay on the same column lines), never a separate flex or grid layout. Design for 1920×1080 (the Figma v3
+   frame) and check 1440 too: under 960px of grid width WidgetGrid stacks widgets full width and puts small tiles
+   3 per row, and a subgrid under 400px stacks its items. Don't fight this with your own breakpoints.
+4. **Density.** Every screen is compact (rule 6), the same density as FxDashboardV3: small buttons
+   (`size="sm"`), table text in Data S (14px in compact), no text under 12px. Widgets are `Card`s at their
+   default density: padding and title gap `--space-24` (15px in compact), title in Display S. The page title is
+   `AppShell.Header size="md"`. `AppShell frame="flat"` sets the page padding (`--space-32`) and the gap
+   between groups (`--space-48`); WidgetGrid sets the gap between widgets.
+5. **Surfaces: one flat page, outlined widgets.** Dashboards use `AppShell frame="flat"`: nav, top bar, main
+   and panel share `--color-surface-page` and are divided by 1px `--color-border-strong` lines. Widgets are
+   `Card`s with the default `elevation="outline"` (1px `--color-border-default`, radius 12), so they read as
+   groups without a second background. Borders go by strength: `--color-border-subtle` for rows and hairlines
+   inside a card, `-default` for card outlines and dividers, `-strong` for app frame lines, `-control` for
+   inputs, selects, secondary buttons and badges, `-focus` for focus rings and the selected state. A pair or KPI
+   picker is a row of `Stat`s with `onSelect` (the picked one is raised); selected nav items and tabs come
+   styled by their components.
 6. **Numbers.** A Data style (Roboto Mono); tabular figures; right-aligned in tables; fixed decimals (4 for FX rates, 2 for %);
    an explicit + or − sign on changes. Up/down color (`--color-change-up/down`) goes **only** on
-   change values (use `Delta`), never on the value itself.
+   change values (use `Delta`), never on the value itself. One exception: a sparkline is colored by the sign
+   of its own period's change (`Sparkline tone="change" baseline`, a dotted line at the start value). A chart's
+   headline change must cover the chart's period (a 30-day chart shows the 30-day change, not 1D).
 7. **Color.** The brand color (`--color-action-*`) is only for the primary action and the selected
-   state. Charts: one `--color-dataviz-primary` series (+ `-area` fill), the rest `--color-dataviz-muted`,
+   state. Unread alerts use `--color-status-notification` (the bell's `indicator` dot, a SideNav badge with
+   `badgeTone="notification"`); `--color-status-danger` is only for errors. Suggested follow-ups in a chat are
+   `Button variant="tonal"`. Charts: one `--color-dataviz-primary` series (+ `-area` fill), the rest `--color-dataviz-muted`,
    gridlines `--color-dataviz-grid`.
-8. **Charts.** Minimal axes and gridlines. Label lines directly instead of using a legend.
+8. **Charts.** Minimal axes and gridlines. A price chart puts its value axis on the right with the last
+   value as a tag (`LineChart valueAxis="right"`). Label lines directly instead of using a legend. Exception: a
+   stacked bar whose parts can't be labeled in place gets one line of legend under it (Euro area 10Y spreads).
 9. **States.** Every widget has loading, empty and error states.
 10. **Self-check.** Take the rule 8 screenshots at 1440px wide (all four combos) and run the rule 8
     interaction checks, review them against this list, fix what's off, and repeat (max 3 rounds).

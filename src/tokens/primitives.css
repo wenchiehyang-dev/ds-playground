@@ -129,6 +129,8 @@
   --font-weight-regular: 400;
   --font-weight-medium: 500; /** Only on buttons, tabs and nav items (on top of a Label style). */
   --font-weight-semibold: 600; /** Display styles only. */
+  --font-weight-bold: 700; /** Hand-added (14 Dec 2026), not in Figma Primitives yet: a pair picker's values (Figma v3 uses Bold there). */
+  --font-weight-extrabold: 800; /** Hand-added (14 Dec 2026), not in Figma Primitives yet: the product wordmark only (Archivo ExtraBold in Figma v3). */
   --font-line-height-tight: 1.25;
   --font-line-height-normal: 1.5;
   --font-stretch-display: 80%; /** Archivo width for Display styles: slightly narrower than Roboto Condensed. */
