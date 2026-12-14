@@ -182,7 +182,6 @@
 .trend {
   display: block;
   width: calc(var(--size-icon) * 6);
-  margin-inline-start: auto;
 }
 
 /* --- Euro area 10Y spreads ------------------------------------------------------------------------- */

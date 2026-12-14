@@ -187,7 +187,6 @@ export function RatesTable({ state, onRetry }: { state: Loadable<RateRow[]>; onR
             {
               key: 'trend',
               header: '30D trend',
-              align: 'end',
               // Colored by the 30-day change (the 30D column), with a dotted line where the 30 days started.
               render: (r) => (
                 <span className={styles.trend}>
