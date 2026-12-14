@@ -1,5 +1,5 @@
-/* Screen frame, one row: [nav card] | content (header / main) | [panel card]. One padding and one gap,
-   both --space-16 (the WidgetGrid gap), so every edge lines up; nav and panel run the full height. */
+/* Screen frame: [nav] | column: [top bar] over one row: content (header / main) | [panel]. One padding and
+   one gap, both --space-16 (the WidgetGrid gap), so every edge lines up; the nav runs the full height. */
 .shell {
   display: flex;
   gap: var(--space-16);
@@ -9,6 +9,24 @@
   overflow: hidden; /* the page itself never scrolls; main, nav and panel bodies do */
   color: var(--color-text-default);
   background: var(--color-surface-page);
+}
+
+.column {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  min-width: 0;
+  min-height: 0;
+}
+
+.topBar { flex: none; min-width: 0; }
+
+.row {
+  flex: 1 1 auto;
+  display: flex;
+  gap: var(--space-16);
+  min-height: 0;
 }
 
 .nav,
@@ -37,8 +55,11 @@
   gap: var(--space-16);
   min-width: 0;
   min-height: 0;
-  overflow-y: auto; /* the one scroll area for content; the scrollbar stays visible */
+  overflow-y: auto; /* the one scroll area for content */
+  scrollbar-width: none; /* scrolls by wheel, trackpad and keyboard; no visible bar */
 }
+
+.main::-webkit-scrollbar { display: none; } /* Safari before 18.2 */
 
 /* AppShell.Header */
 .headerBar {
@@ -65,4 +86,27 @@
   gap: var(--space-8);
   margin-left: auto;
   align-self: center;
+}
+
+/* Flat frame: one page surface edge to edge, parts divided by strong lines. Only the main area is padded,
+   on the scrolling element itself, so content scrolls right up to the panel's line. Widget grids get a wider gap
+   (WidgetGrid reads --widget-grid-gap) because outlined widgets need more air between them than raised ones;
+   grids stack --space-48 apart, so rows of one grid read as closer than separate groups. */
+.flat {
+  gap: 0;
+  padding: 0;
+  background: var(--color-surface-page);
+}
+
+.flat .column,
+.flat .row,
+.flat .content { gap: 0; }
+.flat .topBar { border-bottom: var(--border-width-default) solid var(--color-border-strong); }
+.flat .nav { border-right: var(--border-width-default) solid var(--color-border-strong); }
+.flat .panel { border-left: var(--border-width-default) solid var(--color-border-strong); }
+.flat .header { padding: var(--space-32) var(--space-32) 0; }
+.flat .main {
+  --widget-grid-gap: var(--space-32);
+  gap: var(--space-48);
+  padding: var(--space-32);
 }

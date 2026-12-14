@@ -77,6 +77,11 @@ export type FxData = {
 };
 
 export type Kpi = {
+  code: Quote;
+  /** Unformatted, for components that format themselves (Delta). */
+  value: number;
+  change1d: number;
+  change1dPct: number;
   pair: string;
   /** Today's rate, 4 decimals. */
   rate: string;
@@ -340,6 +345,16 @@ function chartRange(key: RangeKey, label: string, points: ChartPoint[]): ChartRa
   };
 }
 
+/** 30D, 90D and 1Y chart data for any pair, for screens that let the user pick which pair the chart shows. */
+export function chartFor(state: Loadable<FxData>, quote: Quote): Loadable<ChartData> {
+  if (state.status !== 'ready') return state;
+  const points = state.data.series[quote] ?? [];
+  const ranges = [chartRange('30', '30D', points), chartRange('90', '90D', points), chartRange('365', '1Y', points)].filter(
+    (r): r is ChartRange => r !== null,
+  );
+  return ranges.length ? { status: 'ready', data: { pair: pair(quote), ranges } } : { status: 'empty' };
+}
+
 /** Cross rate via EUR: 1 `from` = rate `to`. */
 function crossRate(rates: Partial<Record<Code, number>>, from: Code, to: Code) {
   const f = rates[from];
@@ -430,6 +445,10 @@ export function buildWidgets(state: Loadable<FxData>): Widgets {
     const s = statsFor(q);
     if (!s) return { status: 'empty' };
     return ready({
+      code: q,
+      value: s.rate,
+      change1d: s.change1d,
+      change1dPct: s.change1dPct,
       pair: pair(q),
       rate: formatRate(s.rate),
       change: {

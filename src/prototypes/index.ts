@@ -8,6 +8,8 @@ import type { ComponentType } from 'react';
 import { ExampleSignIn } from './ExampleSignIn/ExampleSignIn';
 import { FxDashboard } from './FxDashboard/FxDashboard';
 import { FxDashboardEmpty, FxDashboardError, FxDashboardLoading } from './FxDashboard/variants';
+import { FxDashboardV3 } from './FxDashboardV3/FxDashboardV3';
+import { FxDashboardV3Empty, FxDashboardV3Error, FxDashboardV3Loading } from './FxDashboardV3/variants';
 import { MarketDashboard } from './MarketDashboard/MarketDashboard';
 import { MarketDashboardEmpty, MarketDashboardError, MarketDashboardLoading } from './MarketDashboard/variants';
 import { NotificationSettings } from './NotificationSettings/NotificationSettings';
@@ -66,6 +68,17 @@ export const prototypes: Prototype[] = [
       { slug: 'loading', name: 'Loading', component: FxDashboardLoading },
       { slug: 'error', name: 'Error', component: FxDashboardError },
       { slug: 'empty', name: 'Empty', component: FxDashboardEmpty },
+    ],
+  },
+  {
+    slug: 'fx-dashboard-v3',
+    name: 'FX dashboard v3 (Evenrate)',
+    description: 'Rebuild of the hand-adjusted Figma v3: flat frame, pair picker, chart, bond spreads, rates, movers, fixings, assistant.',
+    component: FxDashboardV3,
+    variants: [
+      { slug: 'loading', name: 'Loading', component: FxDashboardV3Loading },
+      { slug: 'error', name: 'Error', component: FxDashboardV3Error },
+      { slug: 'empty', name: 'Empty', component: FxDashboardV3Empty },
     ],
   },
 ];

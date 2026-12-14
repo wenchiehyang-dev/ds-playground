@@ -1,13 +1,18 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
 import { PanelRightClose, PanelRightOpen } from 'lucide-react';
 import { Button } from '../Button/Button';
+import { iconProps, type IconComponent } from '../icons';
 import styles from './SidePanel.module.css';
 
 export type SidePanelProps = {
   /** Panel title. Also names the collapse button and the resize handle for screen readers. */
   title: string;
+  /** Optional lucide icon before the title, e.g. `Sparkles` for an assistant. */
+  icon?: IconComponent;
   /** Optional slot next to the title, e.g. a `Badge`. */
   actions?: ReactNode;
+  /** Optional ghost icon buttons on the right of the header, before the collapse button, e.g. a "More" menu button. */
+  tools?: ReactNode;
   /** Optional row pinned to the bottom that never scrolls, e.g. a chat input. */
   footer?: ReactNode;
   /** Open on first render (uncontrolled). Default true. */
@@ -40,7 +45,9 @@ function readPx(el: HTMLElement, name: string) {
  */
 export function SidePanel({
   title,
+  icon: Icon,
   actions,
+  tools,
   footer,
   defaultOpen = true,
   open: openProp,
@@ -114,7 +121,7 @@ export function SidePanel({
     return (
       <aside ref={ref} className={styles.rail} aria-label={title}>
         <Button
-          variant="secondary"
+          variant="ghost"
           size="sm"
           icon={PanelRightOpen}
           iconOnly
@@ -151,11 +158,13 @@ export function SidePanel({
         />
       )}
       <div className={styles.head}>
+        {Icon && <Icon {...iconProps} className={styles.icon} />}
         <h2 className={styles.title}>{title}</h2>
         {actions && <div className={styles.actions}>{actions}</div>}
+        {tools && <div className={[styles.actions, styles.tools].join(' ')}>{tools}</div>}
         <Button
-          className={styles.toggle}
-          variant="secondary"
+          className={tools ? undefined : styles.toggle}
+          variant="ghost"
           size="sm"
           icon={PanelRightClose}
           iconOnly

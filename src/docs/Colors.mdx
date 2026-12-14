@@ -82,6 +82,7 @@ export const core = [
   ['text/on-action', 'text-on-action', 'Text and icons on action and danger backgrounds.'],
   ['text/danger', 'text-danger', 'Hand-added. Error text. Light red/600, dark red/400.'],
   ['status/danger', 'status-danger', 'Errors and destructive actions: backgrounds and borders only. Same in dark.'],
+  ['status/notification', 'status-notification', 'Hand-added. Notification dots and unread counts (bell, nav badge). Not for errors. Light red/600, dark red/400.'],
   ['border/focus', 'border-focus', 'Hand-added, per brand. Focus rings, selected tab underline, secondary button hover border.'],
 ];
 
@@ -91,8 +92,15 @@ export const surfaces = [
   ['surface/subtle', 'surface-subtle', 'Hand-added. Fills inside a card: table header, row hover.'],
   ['surface/raised', 'surface-raised', 'Hand-added. Tooltips, popovers, active nav item, selected segment. Light white, dark neutral/800.'],
   ['surface/accent', 'surface-accent', "Hand-added, per brand. Selected row, active nav item, the user's own chat messages."],
-  ['border/default', 'border-default', 'Input borders. Dark stays neutral/500 so inputs keep 3:1 against the surface.'],
-  ['border/subtle', 'border-subtle', 'Hand-added. Card outlines and dividers. Dark: alpha/white-6, a 6% white hairline.'],
+];
+
+// Border scale (14 Dec 2026, same names as Figma): strength, not role. Neutral borders are alpha, so one value works
+// on every surface; focus stays solid.
+export const borders = [
+  ['border/subtle', 'border-subtle', 'Table rows, hairlines inside a card. Light alpha/neutral-12, dark alpha/white-6.'],
+  ['border/default', 'border-default', 'Card and widget outlines, dividers between groups. Light alpha/neutral-20, dark alpha/white-12.'],
+  ['border/strong', 'border-strong', 'App frame lines: top bar, side nav, side panel. Light alpha/neutral-26, dark alpha/white-20.'],
+  ['border/control', 'border-control', 'Inputs, selects, secondary buttons, badges, flag rings. Light alpha/neutral-32, dark alpha/white-40.'],
 ];
 
 export const data = [
@@ -117,6 +125,13 @@ vs `surface/default` (neutral/900) plus a 1px white-6% hairline: no glows, no bl
 
 <Palette tokens={surfaces} />
 
+### Borders
+
+Four strengths plus `border/focus`: subtle < default < strong < control. Named by strength, not by role,
+so one token can serve a card outline and a divider.
+
+<Palette tokens={borders} />
+
 ### Elevation
 
 | Token | Light | Dark | Used for |
@@ -127,8 +142,8 @@ vs `surface/default` (neutral/900) plus a 1px white-6% hairline: no glows, no bl
 
 | Token | Value | Used for |
 |---|---|---|
-| `--color-alpha-white-6` | `#ffffff0f` | Dark hairlines: `border/subtle`, `shadow/raised` |
-| `--color-alpha-white-10` | `#ffffff1a` | Stronger dark hairline, when 6% is too faint |
+| `--color-alpha-white-6` / `-12` / `-20` / `-40` | white at 6/12/20/40% | Dark `border/subtle`, `default`, `strong`, `control`; white-6 also `shadow/raised` |
+| `--color-alpha-neutral-12` / `-20` / `-26` / `-32` | neutral/500 (`#64748d`) at 12/20/26/32% | Light `border/subtle`, `default`, `strong`, `control` |
 
 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
   {['light', 'dark'].map((theme) => (

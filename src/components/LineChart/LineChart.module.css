@@ -51,3 +51,30 @@
   font-variant-numeric: tabular-nums;
   fill: var(--color-text-default);
 }
+
+/* valueAxis="right": dashed last-value line and the value tag on the axis. */
+.lastLine {
+  stroke: var(--color-dataviz-primary);
+  shape-rendering: crispEdges;
+}
+
+.tag { fill: var(--color-dataviz-primary); }
+
+.tagText {
+  font-family: var(--typography-data-xs-font-family);
+  font-size: var(--typography-data-xs-font-size);
+  line-height: var(--typography-data-xs-line-height);
+  font-weight: var(--typography-data-xs-font-weight);
+  letter-spacing: var(--typography-data-xs-letter-spacing);
+  font-variant-numeric: tabular-nums;
+  fill: var(--color-text-on-action);
+}
+
+/* Sparkline: the tone sets `color`; line, area and end dot use it. */
+.sparkPrimary { color: var(--color-dataviz-primary); }
+.sparkMuted { color: var(--color-dataviz-muted); }
+.sparkUp { color: var(--color-change-up); }
+.sparkDown { color: var(--color-change-down); }
+.sparkLine { stroke: currentColor; }
+.sparkStop { stop-color: currentColor; }
+.sparkBaseline { stroke: var(--color-dataviz-grid); }

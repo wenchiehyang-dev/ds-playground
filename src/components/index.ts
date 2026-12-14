@@ -18,3 +18,8 @@ export * from './StateMessage/StateMessage';
 export * from './AppShell/AppShell';
 export * from './SidePanel/SidePanel';
 export * from './WidgetGrid/WidgetGrid';
+export * from './TopNav/TopNav';
+export * from './Avatar/Avatar';
+export * from './Textarea/Textarea';
+export * from './Flag/Flag';
+export * from './StackedBar/StackedBar';

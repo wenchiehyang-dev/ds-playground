@@ -1,0 +1,99 @@
+/* One row, 40px high: [product] | link tabs (full bar height) | search + actions (right).
+   The height is a size (--size-nav-item x 1.25), not the density scale, like SideNav items. */
+.bar {
+  display: flex;
+  align-items: stretch;
+  gap: var(--space-32);
+  box-sizing: border-box;
+  height: calc(var(--size-nav-item) * 1.25);
+  min-width: 0;
+  padding: 0 var(--space-24);
+  color: var(--color-text-default);
+}
+
+.product {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-8);
+  font-family: var(--typography-display-xs-font-family);
+  font-size: var(--typography-display-xs-font-size);
+  line-height: var(--typography-display-xs-line-height);
+  font-weight: var(--typography-display-xs-font-weight);
+  letter-spacing: var(--typography-display-xs-letter-spacing);
+  font-stretch: var(--typography-display-xs-font-stretch);
+  white-space: nowrap;
+}
+
+/* Product mark: inverted circle, so it reads in every brand and theme without a brand color. */
+.mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--size-icon) * 1.5);
+  height: calc(var(--size-icon) * 1.5);
+  color: var(--color-surface-default);
+  background: var(--color-text-default);
+  border-radius: var(--radius-9999);
+}
+
+.links {
+  display: flex;
+  gap: var(--space-16);
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.links > li { display: flex; }
+
+.link {
+  box-sizing: border-box;
+  height: 100%;
+  padding: var(--border-width-focus) var(--space-16) 0; /* top pad = underline width, so the label stays centered */
+  font-family: var(--typography-label-l-font-family);
+  font-size: var(--typography-label-l-font-size);
+  line-height: var(--typography-label-l-line-height);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--typography-label-l-letter-spacing);
+  color: var(--color-text-subtle);
+  white-space: nowrap;
+  background: none;
+  border: none;
+  border-bottom: var(--border-width-focus) solid transparent;
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.link:hover { color: var(--color-text-default); }
+
+.link:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: calc(-1 * var(--border-width-focus));
+}
+
+.active,
+.active:hover {
+  color: var(--color-border-focus);
+  border-bottom-color: var(--color-border-focus);
+}
+
+.end {
+  display: flex;
+  align-items: center;
+  gap: var(--space-24);
+  margin-left: auto;
+  min-width: 0;
+}
+
+.search {
+  flex: 0 1 calc(var(--size-icon) * 9); /* 144px */
+  min-width: 0;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+}

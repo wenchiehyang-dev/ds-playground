@@ -39,7 +39,7 @@
   color: var(--color-text-default);
   background: var(--color-surface-default);
   padding: var(--space-control-y) var(--space-control-x);
-  border: var(--border-width-default) solid var(--color-border-default);
+  border: var(--border-width-default) solid var(--color-border-control);
   border-radius: var(--radius-control);
 }
 
@@ -82,3 +82,40 @@
 }
 .helper { color: var(--color-text-subtle); }
 .error { color: var(--color-text-danger); }
+
+/* Keyboard hint at the end of the field. */
+.shortcut {
+  position: absolute;
+  top: 50%;
+  right: var(--space-12);
+  transform: translateY(-50%);
+  font-family: var(--typography-label-xs-font-family);
+  font-size: var(--typography-label-xs-font-size);
+  line-height: var(--typography-label-xs-line-height);
+  font-weight: var(--typography-label-xs-font-weight);
+  letter-spacing: var(--typography-label-xs-letter-spacing);
+  color: var(--color-text-subtle);
+  pointer-events: none;
+}
+
+.withShortcut { padding-right: calc(var(--space-12) + var(--size-icon) * 1.5); }
+
+/* variant="search": a pill for a top bar, raised fill, no border until focused. */
+.search .input {
+  min-height: calc(var(--size-icon) * 1.5);
+  padding-top: var(--space-4);
+  padding-bottom: var(--space-4);
+  font-family: var(--typography-label-s-font-family);
+  font-size: var(--typography-label-s-font-size);
+  line-height: var(--typography-label-s-line-height);
+  font-weight: var(--typography-label-s-font-weight);
+  letter-spacing: var(--typography-label-s-letter-spacing);
+  background: var(--color-surface-raised);
+  border-color: transparent;
+  border-radius: var(--radius-9999);
+}
+
+.search .input::placeholder { color: var(--color-text-subtle); }
+.search .icon { left: var(--space-16); }
+.search .withIcon { padding-left: calc(var(--space-16) + var(--size-icon) + var(--space-8)); }
+.search .shortcut { right: var(--space-16); }

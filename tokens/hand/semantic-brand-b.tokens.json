@@ -47,11 +47,6 @@
       }
     },
     "border": {
-      "default": {
-        "$type": "color",
-        "$value": "{color.neutral.300}",
-        "$description": "Default border for inputs, cards and dividers."
-      },
       "focus": {
         "$type": "color",
         "$value": "{color.violet.600}",

@@ -16,9 +16,17 @@ export type LineChartProps = {
   formatValue?: (value: number) => string;
   /** Chart height in px. The width fills the container. */
   height?: number;
+  /**
+   * left (default) = value labels on the left, the series named at its end.
+   * right = value labels on the right (trading style), and the last value as a tag on that axis with a dashed
+   * line across the plot. For a chart whose title already names the series.
+   */
+  valueAxis?: 'left' | 'right';
 };
 
-const PAD = { top: 8, right: 64, bottom: 20, left: 52 };
+const PAD_LEFT_AXIS = { top: 8, right: 64, bottom: 20, left: 52 };
+const PAD_RIGHT_AXIS = { top: 8, right: 60, bottom: 20, left: 4 };
+const TAG_HEIGHT = 16;
 const fourDecimals = (value: number) => value.toFixed(4);
 const utc = (iso: string) => new Date(`${iso}T00:00:00Z`);
 const monthFormat = new Intl.DateTimeFormat('en-GB', { month: 'short', timeZone: 'UTC' });
@@ -74,9 +82,12 @@ function useWidth<T extends HTMLElement>() {
  * `--color-dataviz-grid` gridlines (about one per 32px of height) with y labels, month (or week) ticks, and the series labeled
  * directly at its end (name + last value) instead of a legend.
  * Fills its container's width; set `height` in px. Axes and the end value use Data XS (Roboto Mono); the series name uses Label XS.
+ * `valueAxis="right"` moves the values to the right and marks the last value with a tag and a dashed line instead.
  */
-export function LineChart({ points, label, formatValue = fourDecimals, height = 240 }: LineChartProps) {
+export function LineChart({ points, label, formatValue = fourDecimals, height = 240, valueAxis = 'left' }: LineChartProps) {
   const [ref, width] = useWidth<HTMLDivElement>();
+  const right = valueAxis === 'right';
+  const PAD = right ? PAD_RIGHT_AXIS : PAD_LEFT_AXIS;
   const gradientId = `lc${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
 
   if (points.length < 2) return <div ref={ref} className={styles.root} style={{ height }} />;
@@ -111,9 +122,18 @@ export function LineChart({ points, label, formatValue = fourDecimals, height = 
             {ticks.map((t) => (
               <g key={t}>
                 <line className={styles.grid} x1={PAD.left} x2={PAD.left + plotW} y1={y(t)} y2={y(t)} strokeWidth={1} />
-                <text className={styles.axis} x={PAD.left - 8} y={y(t)} textAnchor="end" dominantBaseline="middle">
-                  {formatValue(t)}
-                </text>
+                {/* On the right axis, a label the last-value tag would cover is left out. */}
+                {!(right && Math.abs(y(t) - y(last.value)) < TAG_HEIGHT) && (
+                  <text
+                    className={styles.axis}
+                    x={right ? PAD.left + plotW + 8 : PAD.left - 8}
+                    y={y(t)}
+                    textAnchor={right ? 'start' : 'end'}
+                    dominantBaseline="middle"
+                  >
+                    {formatValue(t)}
+                  </text>
+                )}
               </g>
             ))}
             {xTicks(points).map((t) => (
@@ -123,9 +143,23 @@ export function LineChart({ points, label, formatValue = fourDecimals, height = 
             ))}
             <path d={area} fill={`url(#${gradientId})`} />
             <path d={line} className={styles.line} fill="none" strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />
+            {right && (
+              <line className={styles.lastLine} x1={PAD.left} x2={PAD.left + plotW} y1={y(last.value)} y2={y(last.value)} strokeWidth={1} strokeDasharray="3 3" />
+            )}
             <circle className={styles.dot} cx={x(points.length - 1)} cy={y(last.value)} r={3} />
-            <text className={styles.endName} x={PAD.left + plotW + 8} y={endY - 6}>{label}</text>
-            <text className={styles.endValue} x={PAD.left + plotW + 8} y={endY + 8}>{formatValue(last.value)}</text>
+            {right ? (
+              <g>
+                <rect className={styles.tag} x={PAD.left + plotW + 4} y={y(last.value) - TAG_HEIGHT / 2} width={PAD.right - 4} height={TAG_HEIGHT} rx={2} />
+                <text className={styles.tagText} x={PAD.left + plotW + 8} y={y(last.value)} dominantBaseline="middle">
+                  {formatValue(last.value)}
+                </text>
+              </g>
+            ) : (
+              <>
+                <text className={styles.endName} x={PAD.left + plotW + 8} y={endY - 6}>{label}</text>
+                <text className={styles.endValue} x={PAD.left + plotW + 8} y={endY + 8}>{formatValue(last.value)}</text>
+              </>
+            )}
           </g>
         </svg>
       )}

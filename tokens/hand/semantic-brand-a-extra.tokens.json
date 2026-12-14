@@ -21,6 +21,11 @@
       }
     },
     "border": {
+      "default": {
+        "$type": "color",
+        "$value": "{color.alpha.neutral-20}",
+        "$description": "Overrides the Figma export until the next one: in Figma (14 Dec 2026) border/default became the card outline (alpha neutral-20); the old input border is now border/control. Delete this after the next export."
+      },
       "focus": {
         "$type": "color",
         "$value": "{color.blue.600}",

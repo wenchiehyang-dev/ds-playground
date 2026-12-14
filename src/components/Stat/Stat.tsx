@@ -19,8 +19,18 @@ export type StatProps = {
   change?: StatChange;
   /** md = 24px value. lg = 40px value with tight letter-spacing, for headline KPIs. */
   size?: 'md' | 'lg';
+  /** stacked (default) = the change on its own line under the value. inline = the change right after the value, for a row of pair tiles. */
+  layout?: 'stacked' | 'inline';
   /** Optional slot under the change, e.g. a sparkline. */
   chart?: ReactNode;
+  /**
+   * Makes the stat a toggle button (`aria-pressed`) for picking one of several, e.g. which pair a chart shows.
+   * The value is then semibold: a picker row holds the screen's headline numbers.
+   * Put the group in an element with `role="group"` and an `aria-label`.
+   */
+  onSelect?: () => void;
+  /** With `onSelect`: this one is picked. Shown raised (`--color-surface-raised` + `--shadow-raised`), like the active `SideNav` item. */
+  selected?: boolean;
 };
 
 const ARROW = { up: '▲', down: '▼', flat: '–' } as const;
@@ -28,25 +38,38 @@ const ARROW = { up: '▲', down: '▼', flat: '–' } as const;
 /**
  * A single headline number: label, value (+ unit), an optional change line and an optional chart slot.
  * Values use tabular figures; up/down color appears only on the change, with ▲/▼ so it never relies on color alone.
+ * With `onSelect` it becomes a toggle button (a row of them picks which series a chart shows); `selected` marks the pick.
  */
-export function Stat({ label, value, unit, change, size = 'md', chart }: StatProps) {
-  return (
-    <div className={[styles.stat, styles[size]].join(' ')}>
-      <div className={styles.label}>{label}</div>
-      <p className={styles.valueRow}>
+export function Stat({ label, value, unit, change, size = 'md', layout = 'stacked', chart, onSelect, selected = false }: StatProps) {
+  const changeLine = change && (
+    <span className={[styles.change, styles[change.direction]].join(' ')}>
+      <span aria-hidden="true">{ARROW[change.direction]}</span>
+      <span className={styles.visuallyHidden}>
+        {change.direction === 'up' ? 'Up ' : change.direction === 'down' ? 'Down ' : 'Unchanged '}
+      </span>
+      {change.value}
+    </span>
+  );
+  // Spans only (block via CSS), so the same markup is valid inside the toggle button.
+  const content = (
+    <>
+      <span className={styles.label}>{label}</span>
+      <span className={styles.valueRow}>
         <span className={styles.value}>{value}</span>
         {unit && <span className={styles.unit}>{unit}</span>}
-      </p>
-      {change && (
-        <p className={[styles.change, styles[change.direction]].join(' ')}>
-          <span aria-hidden="true">{ARROW[change.direction]}</span>
-          <span className={styles.visuallyHidden}>
-            {change.direction === 'up' ? 'Up ' : change.direction === 'down' ? 'Down ' : 'Unchanged '}
-          </span>
-          {change.value}
-        </p>
-      )}
-      {chart && <div className={styles.chart}>{chart}</div>}
-    </div>
+        {layout === 'inline' && changeLine}
+      </span>
+      {layout === 'stacked' && changeLine}
+      {chart && <span className={styles.chart}>{chart}</span>}
+    </>
   );
+  const classes = [styles.stat, styles[size], onSelect ? styles.selectable : '', selected ? styles.selected : ''];
+  if (onSelect) {
+    return (
+      <button type="button" className={classes.join(' ')} aria-pressed={selected} onClick={onSelect}>
+        {content}
+      </button>
+    );
+  }
+  return <div className={classes.join(' ')}>{content}</div>;
 }

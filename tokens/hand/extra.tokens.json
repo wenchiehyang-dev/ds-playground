@@ -5,12 +5,42 @@
       "white-6": {
         "$type": "color",
         "$value": "#ffffff0f",
-        "$description": "Hand-added primitive, move to Figma later. White at 6%: hairlines on dark surfaces."
+        "$description": "Hand-added, mirrors Figma color/alpha/white-6 (14 Dec 2026). White at 6%: dark border/subtle (table rows, hairlines inside a card) and the dark shadow/raised ring."
       },
-      "white-10": {
+      "white-12": {
         "$type": "color",
-        "$value": "#ffffff1a",
-        "$description": "Hand-added primitive, move to Figma later. White at 10%: stronger hairlines on dark surfaces."
+        "$value": "#ffffff1f",
+        "$description": "Hand-added, mirrors Figma color/alpha/white-12 (14 Dec 2026). White at 12%: dark border/default (card outlines, dividers)."
+      },
+      "white-20": {
+        "$type": "color",
+        "$value": "#ffffff33",
+        "$description": "Hand-added, mirrors Figma color/alpha/white-20 (14 Dec 2026). White at 20%: dark border/strong (app frame lines)."
+      },
+      "white-40": {
+        "$type": "color",
+        "$value": "#ffffff66",
+        "$description": "Hand-added, mirrors Figma color/alpha/white-40 (14 Dec 2026). White at 40%: dark border/control (inputs, secondary buttons, badges)."
+      },
+      "neutral-12": {
+        "$type": "color",
+        "$value": "#64748d1f",
+        "$description": "Hand-added, mirrors Figma color/alpha/neutral-12 (14 Dec 2026): neutral/500 at 12%, light border/subtle."
+      },
+      "neutral-20": {
+        "$type": "color",
+        "$value": "#64748d33",
+        "$description": "Hand-added, mirrors Figma color/alpha/neutral-20 (14 Dec 2026): neutral/500 at 20%, light border/default."
+      },
+      "neutral-26": {
+        "$type": "color",
+        "$value": "#64748d42",
+        "$description": "Hand-added, mirrors Figma color/alpha/neutral-26 (14 Dec 2026): neutral/500 at 26%, light border/strong."
+      },
+      "neutral-32": {
+        "$type": "color",
+        "$value": "#64748d52",
+        "$description": "Hand-added, mirrors Figma color/alpha/neutral-32 (14 Dec 2026): neutral/500 at 32%, light border/control."
       }
     },
     "surface": {
@@ -33,8 +63,23 @@
     "border": {
       "subtle": {
         "$type": "color",
-        "$value": "{color.neutral.200}",
-        "$description": "Dividers inside a card, table rows."
+        "$value": "{color.alpha.neutral-12}",
+        "$description": "Weakest line: table rows, hairlines inside a card. Alpha, so it works on every surface."
+      },
+      "default": {
+        "$type": "color",
+        "$value": "{color.alpha.neutral-20}",
+        "$description": "Card and widget outlines, dividers between groups (e.g. nav sections)."
+      },
+      "strong": {
+        "$type": "color",
+        "$value": "{color.alpha.neutral-26}",
+        "$description": "App frame lines: between top bar, side nav, main area and side panel."
+      },
+      "control": {
+        "$type": "color",
+        "$value": "{color.alpha.neutral-32}",
+        "$description": "Inputs, selects, secondary buttons, badges, flag rings: anything you click or type in."
       }
     },
     "text": {
@@ -66,6 +111,13 @@
         "$type": "color",
         "$value": "{color.neutral.400}",
         "$description": "Secondary chart series."
+      }
+    },
+    "status": {
+      "notification": {
+        "$type": "color",
+        "$value": "{color.red.600}",
+        "$description": "Notification dots and unread counts (bell, nav badge). Not for errors: status/danger stays errors-only."
       }
     }
   },
@@ -153,6 +205,24 @@
         "unit": "px"
       },
       "$description": "Hand-added primitive, move to Figma later. Large card corner (Brand A)."
+    }
+  },
+  "space": {
+    "48": {
+      "$type": "dimension",
+      "$value": {
+        "value": 48,
+        "unit": "px"
+      },
+      "$description": "Hand-added (14 Dec 2026), not in Figma Primitives yet: large padding and section gaps. Compact: 30px (Figma Density · Compact space/48)."
+    },
+    "64": {
+      "$type": "dimension",
+      "$value": {
+        "value": 64,
+        "unit": "px"
+      },
+      "$description": "Hand-added (14 Dec 2026), not in Figma Primitives yet: the largest gap. Compact: 40px (Figma Density · Compact space/64)."
     }
   }
 }

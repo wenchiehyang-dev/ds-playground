@@ -55,13 +55,45 @@
 .secondary {
   background: var(--color-surface-default);
   color: var(--color-text-default);
-  border-color: var(--color-border-default);
+  border-color: var(--color-border-control);
 }
 .secondary:hover:not(:disabled) { border-color: var(--color-border-focus); }
 .secondary:active:not(:disabled) { border-color: var(--color-action-primary-pressed); }
+
+.ghost {
+  background: transparent;
+  color: var(--color-text-subtle);
+}
+.ghost:hover:not(:disabled) {
+  background: var(--color-surface-subtle);
+  color: var(--color-text-default);
+}
+.ghost:active:not(:disabled) { background: var(--color-surface-accent); }
+
+/* Tonal: a soft accent fill, for suggestions the user can pick (e.g. chat follow-up questions). */
+.tonal {
+  background: var(--color-surface-accent);
+  color: var(--color-text-default);
+}
+.tonal:hover:not(:disabled) { border-color: var(--color-border-focus); }
 
 .danger {
   background: var(--color-status-danger);
   color: var(--color-text-on-action);
 }
 /* gap: no danger hover/pressed tokens yet, so danger has no hover change */
+
+/* Notification dot, top-right, with a ring in the page color so it reads as cut out of the icon. */
+.withIndicator { position: relative; }
+
+.indicator {
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-4);
+  width: calc(var(--size-icon) * 0.375); /* 6px */
+  height: calc(var(--size-icon) * 0.375);
+  box-sizing: border-box;
+  background: var(--color-status-notification);
+  border-radius: var(--radius-9999);
+  box-shadow: 0 0 0 calc(var(--border-width-default) * 1.5) var(--color-surface-page);
+}

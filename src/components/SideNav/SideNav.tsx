@@ -1,27 +1,45 @@
-import { useState, type ReactNode } from 'react';
-import { PanelLeftClose, PanelLeftOpen } from 'lucide-react';
+import { useId, useState, type ReactNode } from 'react';
+import { ChevronDown, ChevronUp, PanelLeftClose, PanelLeftOpen } from 'lucide-react';
 import { Button } from '../Button/Button';
 import { iconProps, type IconComponent } from '../icons';
 import styles from './SideNav.module.css';
 
 export type SideNavItem = {
-  /** Unique id, passed to `onChange`. */
+  /** Unique id across all items and sections, passed to `onChange`. */
   value: string;
   label: string;
   /** lucide-react icon component, e.g. `LayoutDashboard`. Rendered at 16px, stroke 1.75. */
   icon: IconComponent;
-  /** Optional count or short tag shown at the end, e.g. 3. */
+  /** Optional count or short tag shown at the end, e.g. 3 or "99+". */
   badge?: string | number;
+  /** neutral (default) = subtle pill. notification = `--color-status-notification` pill, for unread alerts. */
+  badgeTone?: 'neutral' | 'notification';
+};
+
+export type SideNavSection = {
+  /** Section heading, e.g. "Favorites". Names the section's list for screen readers. */
+  label: string;
+  /** Optional ghost icon button at the end of the heading row, e.g. "+" to add a dashboard (`size="sm"`, `iconOnly`). */
+  action?: ReactNode;
+  items: SideNavItem[];
+  /**
+   * Show only the first N items and a "Show all (total)" toggle under them. The active item always stays visible.
+   * Leave out to show every item.
+   */
+  visibleCount?: number;
 };
 
 export type SideNavProps = {
+  /** Top-level items, at the top. */
   items: SideNavItem[];
-  /** The active item's value. It gets aria-current="page". */
+  /** Optional groups under the items, each with a heading and a divider above it, e.g. Favorites and Dashboards. */
+  sections?: SideNavSection[];
+  /** The active item's value (in `items` or any section). It gets aria-current="page". */
   value: string;
   onChange: (value: string) => void;
-  /** Slot above the items, e.g. product name. */
+  /** Slot above the items, e.g. the product logo. Shares the top row with the collapse button. */
   header?: ReactNode;
-  /** Slot pinned to the bottom, e.g. data source or account. */
+  /** Slot pinned to the bottom, full width with a `--color-border-strong` line above, e.g. market status or data source. */
   footer?: ReactNode;
   /** Show a button at the top that collapses the nav to icons only and expands it again. */
   collapsible?: boolean;
@@ -39,11 +57,13 @@ export type SideNavProps = {
  * App navigation down the left edge; put it in `AppShell`'s `nav`. A raised card, the same surface as `SidePanel`.
  * Items are `--size-nav-item` (32px) high and the nav is `--size-nav-width` (224px) wide in every density;
  * items are subtle until active, the active one sits on `--color-surface-raised` with `aria-current="page"`.
- * Optional `header`/`footer` slots (hidden when collapsed) and `collapsible`: a button at the top switches
- * to icons only and back, and keeps focus.
+ * Optional `sections` (heading, optional action, items, optional "Show all"), `header` (top row, e.g. the logo) and
+ * `footer` (full width at the bottom). The item lists scroll if the nav is too short; header and footer stay.
+ * `collapsible`: a button at the top switches to icons only and back, and keeps focus.
  */
 export function SideNav({
   items,
+  sections = [],
   value,
   onChange,
   header,
@@ -62,47 +82,108 @@ export function SideNav({
     onCollapsedChange?.(!collapsed);
   }
 
+  const itemProps = { value, onChange, collapsed };
+
   return (
     <nav className={[styles.nav, collapsed ? styles.collapsed : ''].join(' ')} aria-label={ariaLabel}>
-      {(header || collapsible) && (
-        <div className={styles.top}>
-          {header && !collapsed && <div className={styles.header}>{header}</div>}
-          {collapsible && (
-            // One button for both states, so it keeps focus when the nav changes.
-            <Button
-              className={styles.toggle}
-              variant="secondary"
-              size="sm"
-              icon={collapsed ? PanelLeftOpen : PanelLeftClose}
-              iconOnly
-              aria-label={collapsed ? 'Expand navigation' : 'Collapse navigation'}
-              aria-expanded={!collapsed}
-              onClick={toggle}
-            />
-          )}
+      <div className={styles.main}>
+        {(header || collapsible) && (
+          <div className={styles.top}>
+            {header && !collapsed && <div className={styles.header}>{header}</div>}
+            {collapsible && (
+              // One button for both states, so it keeps focus when the nav changes.
+              <Button
+                className={styles.toggle}
+                variant="ghost"
+                size="sm"
+                icon={collapsed ? PanelLeftOpen : PanelLeftClose}
+                iconOnly
+                aria-label={collapsed ? 'Expand navigation' : 'Collapse navigation'}
+                aria-expanded={!collapsed}
+                onClick={toggle}
+              />
+            )}
+          </div>
+        )}
+        <div className={styles.scroll}>
+          <ul className={styles.list}>
+            {items.map((item) => (
+              <Item key={item.value} item={item} {...itemProps} />
+            ))}
+          </ul>
+          {sections.map((section) => (
+            <Section key={section.label} section={section} {...itemProps} />
+          ))}
         </div>
-      )}
-      <ul className={styles.list}>
-        {items.map(({ value: itemValue, label, icon: Icon, badge }) => {
-          const active = itemValue === value;
-          return (
-            <li key={itemValue}>
-              <button
-                type="button"
-                className={[styles.item, active ? styles.active : ''].join(' ')}
-                aria-current={active ? 'page' : undefined}
-                title={collapsed ? label : undefined}
-                onClick={() => onChange(itemValue)}
-              >
-                <Icon {...iconProps} className={styles.icon} />
-                <span className={collapsed ? styles.visuallyHidden : styles.label}>{label}</span>
-                {badge !== undefined && !collapsed && <span className={styles.badge}>{badge}</span>}
-              </button>
-            </li>
-          );
-        })}
-      </ul>
+      </div>
       {footer && !collapsed && <div className={styles.footer}>{footer}</div>}
     </nav>
+  );
+}
+
+type ItemContext = { value: string; onChange: (value: string) => void; collapsed: boolean };
+
+function Section({ section, ...context }: { section: SideNavSection } & ItemContext) {
+  const headingId = useId();
+  const [expanded, setExpanded] = useState(false);
+  const { label, action, items, visibleCount } = section;
+  const limited = visibleCount !== undefined && items.length > visibleCount && !expanded;
+  // The active item always stays visible, even past the limit.
+  const shown = limited ? items.filter((item, i) => i < visibleCount || item.value === context.value) : items;
+
+  return (
+    <div className={styles.section}>
+      {context.collapsed ? (
+        <span id={headingId} className={styles.visuallyHidden}>{label}</span>
+      ) : (
+        <div className={styles.sectionHead}>
+          <span id={headingId} className={styles.sectionLabel}>{label}</span>
+          {action}
+        </div>
+      )}
+      <ul className={styles.list} aria-labelledby={headingId}>
+        {shown.map((item) => (
+          <Item key={item.value} item={item} {...context} />
+        ))}
+        {visibleCount !== undefined && items.length > visibleCount && (
+          <li>
+            <button
+              type="button"
+              className={styles.item}
+              aria-expanded={expanded}
+              title={context.collapsed ? (expanded ? 'Show less' : `Show all (${items.length})`) : undefined}
+              onClick={() => setExpanded(!expanded)}
+            >
+              {expanded ? <ChevronUp {...iconProps} className={styles.icon} /> : <ChevronDown {...iconProps} className={styles.icon} />}
+              <span className={context.collapsed ? styles.visuallyHidden : styles.label}>
+                {expanded ? 'Show less' : `Show all (${items.length})`}
+              </span>
+            </button>
+          </li>
+        )}
+      </ul>
+    </div>
+  );
+}
+
+function Item({ item, value, onChange, collapsed }: { item: SideNavItem } & ItemContext) {
+  const { value: itemValue, label, icon: Icon, badge, badgeTone = 'neutral' } = item;
+  const active = itemValue === value;
+  return (
+    <li>
+      <button
+        type="button"
+        className={[styles.item, active ? styles.active : ''].join(' ')}
+        aria-current={active ? 'page' : undefined}
+        title={collapsed ? label : undefined}
+        onClick={() => onChange(itemValue)}
+      >
+        <Icon {...iconProps} className={styles.icon} />
+        <span className={collapsed ? styles.visuallyHidden : styles.label}>{label}</span>
+        {badge !== undefined && !collapsed && (
+          <span className={[styles.badge, badgeTone === 'notification' ? styles.notification : ''].join(' ')}>{badge}</span>
+        )}
+      </button>
+    </li>
   );
 }

@@ -40,7 +40,10 @@
   gap: var(--space-8);
 }
 
-.toggle { margin-left: auto; }
+.toggle,
+.tools { margin-left: auto; }
+
+.icon { flex: none; }
 
 /* The one scroll area of the panel. A flex column, so content can push itself to the bottom
    (margin-top: auto), e.g. chat messages that stack up from the input. */
@@ -50,6 +53,7 @@
   flex: 1 1 auto;
   min-height: 0;
   overflow-y: auto;
+  scrollbar-width: none; /* no visible bar, like AppShell main */
   padding: var(--space-12) var(--space-16);
   font-family: var(--typography-body-m-font-family);
   font-size: var(--typography-body-m-font-size);
@@ -57,6 +61,8 @@
   font-weight: var(--typography-body-m-font-weight);
   letter-spacing: var(--typography-body-m-letter-spacing);
 }
+
+.body::-webkit-scrollbar { display: none; }
 
 .footer {
   flex: none;
@@ -105,3 +111,29 @@
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-raised);
 }
+
+/* Inside AppShell frame="flat": no card, the panel sits on the page surface next to the frame line.
+   Header, body and footer get the flat page's roomier padding; a subtle line under the header. */
+:global([data-frame='flat']) .panel,
+:global([data-frame='flat']) .rail {
+  background: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+:global([data-frame='flat']) .head {
+  padding: var(--space-16) var(--space-24);
+  border-bottom: var(--border-width-default) solid var(--color-border-subtle);
+}
+
+:global([data-frame='flat']) .title {
+  font-family: var(--typography-display-s-font-family);
+  font-size: var(--typography-display-s-font-size);
+  line-height: var(--typography-display-s-line-height);
+  font-weight: var(--typography-display-s-font-weight);
+  letter-spacing: var(--typography-display-s-letter-spacing);
+  font-stretch: var(--typography-display-s-font-stretch);
+}
+
+:global([data-frame='flat']) .body,
+:global([data-frame='flat']) .footer { padding: var(--space-24); }

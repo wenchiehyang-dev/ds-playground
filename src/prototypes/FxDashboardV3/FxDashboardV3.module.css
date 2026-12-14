@@ -1,0 +1,357 @@
+/* FX dashboard v3 (Evenrate). Only the inside of widgets and panels: layout comes from AppShell, WidgetGrid, SidePanel. */
+
+/* --- Shared text styles ------------------------------------------------------------------------ */
+.textLabelS {
+  font-family: var(--typography-label-s-font-family);
+  font-size: var(--typography-label-s-font-size);
+  line-height: var(--typography-label-s-line-height);
+  font-weight: var(--typography-label-s-font-weight);
+  letter-spacing: var(--typography-label-s-letter-spacing);
+}
+
+.textLabelXs {
+  font-family: var(--typography-label-xs-font-family);
+  font-size: var(--typography-label-xs-font-size);
+  line-height: var(--typography-label-xs-line-height);
+  font-weight: var(--typography-label-xs-font-weight);
+  letter-spacing: var(--typography-label-xs-letter-spacing);
+}
+
+.textBodyXs {
+  font-family: var(--typography-body-xs-font-family);
+  font-size: var(--typography-body-xs-font-size);
+  line-height: var(--typography-body-xs-line-height);
+  font-weight: var(--typography-body-xs-font-weight);
+  letter-spacing: var(--typography-body-xs-letter-spacing);
+}
+
+.textBodyL {
+  font-family: var(--typography-body-l-font-family);
+  font-size: var(--typography-body-l-font-size);
+  line-height: var(--typography-body-l-line-height);
+  font-weight: var(--typography-body-l-font-weight);
+  letter-spacing: var(--typography-body-l-letter-spacing);
+}
+
+.textDataXs {
+  font-family: var(--typography-data-xs-font-family);
+  font-size: var(--typography-data-xs-font-size);
+  line-height: var(--typography-data-xs-line-height);
+  font-weight: var(--typography-data-xs-font-weight);
+  letter-spacing: var(--typography-data-xs-letter-spacing);
+  font-variant-numeric: tabular-nums;
+}
+
+.textDataS {
+  font-family: var(--typography-data-s-font-family);
+  font-size: var(--typography-data-s-font-size);
+  line-height: var(--typography-data-s-line-height);
+  font-weight: var(--typography-data-s-font-weight);
+  letter-spacing: var(--typography-data-s-letter-spacing);
+  font-variant-numeric: tabular-nums;
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: var(--border-width-default);
+  height: var(--border-width-default);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* --- Logo (SideNav header) --------------------------------------------------------------------- */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  color: var(--color-text-default);
+}
+
+.logoMark {
+  flex: none;
+  width: calc(var(--size-icon) * 1.125); /* 18px */
+  height: calc(var(--size-icon) * 1.125);
+  fill: currentColor;
+}
+
+.logoWord {
+  font-family: var(--typography-display-m-font-family);
+  font-size: var(--typography-display-m-font-size);
+  line-height: var(--typography-display-m-line-height);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--typography-display-m-letter-spacing);
+}
+
+/* --- Market status (SideNav footer) ------------------------------------------------------------- */
+.status {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+.statusOpen {
+  composes: textLabelS;
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-default);
+}
+
+/* Market open = up color, the same green as a rise (no status/success token yet). */
+.statusDot {
+  width: calc(var(--size-icon) * 0.375); /* 6px */
+  height: calc(var(--size-icon) * 0.375);
+  background: var(--color-change-up);
+  border-radius: var(--radius-9999);
+}
+
+.statusTerm {
+  composes: textLabelXs;
+  display: flex;
+  flex-direction: column;
+  color: var(--color-text-subtle);
+}
+
+.statusValue {
+  composes: textDataXs;
+  color: var(--color-text-default);
+}
+
+/* --- Page header and pair picker ----------------------------------------------------------------- */
+.asOf {
+  composes: textBodyXs;
+  color: var(--color-text-subtle);
+}
+
+.pairPlaceholder {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-16) var(--space-24);
+}
+
+.pairLabel {
+  composes: textLabelS;
+  color: var(--color-text-subtle);
+}
+
+/* --- Chart widget -------------------------------------------------------------------------------- */
+.chartBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.rangeStats {
+  display: flex;
+  gap: var(--space-16);
+  margin: 0;
+}
+
+.rangeStats div {
+  display: flex;
+  gap: var(--space-8);
+  align-items: baseline;
+}
+
+.rangeStats dt {
+  font-family: var(--typography-label-s-font-family);
+  font-size: var(--typography-label-s-font-size);
+  line-height: var(--typography-label-s-line-height);
+  font-weight: var(--typography-label-s-font-weight);
+  letter-spacing: var(--typography-label-s-letter-spacing);
+  color: var(--color-text-subtle);
+}
+
+.rangeStats dd {
+  margin: 0;
+  font-family: var(--typography-data-xs-font-family);
+  font-size: var(--typography-data-xs-font-size);
+  line-height: var(--typography-data-xs-line-height);
+  font-weight: var(--typography-data-xs-font-weight);
+  letter-spacing: var(--typography-data-xs-letter-spacing);
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- Tables -------------------------------------------------------------------------------------- */
+.currency { text-decoration: none; }
+
+/* The sparkline column needs a width: a table cell sizes to its content. 96px in compact. */
+.trend {
+  display: block;
+  width: calc(var(--space-64) * 3);
+}
+
+/* --- Euro area 10Y spreads ------------------------------------------------------------------------- */
+.spreads {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-24);
+  height: 100%;
+}
+
+.spreadList {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.spreadRow {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  padding: var(--space-16) 0 var(--space-24);
+  border-bottom: var(--border-width-default) solid var(--color-border-subtle);
+}
+
+.spreadTop {
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+}
+
+.spreadName {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.spreadCountry {
+  font-family: var(--typography-label-l-font-family);
+  font-size: var(--typography-label-l-font-size);
+  line-height: var(--typography-label-l-line-height);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--typography-label-l-letter-spacing);
+}
+
+.spreadBond {
+  font-family: var(--typography-body-s-font-family);
+  font-size: var(--typography-body-s-font-size);
+  line-height: var(--typography-body-s-line-height);
+  font-weight: var(--typography-body-s-font-weight);
+  letter-spacing: var(--typography-body-s-letter-spacing);
+  color: var(--color-text-subtle);
+}
+
+.spreadValues {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.spreadYield {
+  composes: textDataS;
+  font-weight: var(--font-weight-medium);
+}
+
+.spreadBps {
+  composes: textDataS;
+  color: var(--color-dataviz-primary);
+}
+
+.legend {
+  composes: textLabelXs;
+  display: flex;
+  justify-content: center;
+  gap: var(--space-24);
+  margin: 0;
+  color: var(--color-text-subtle);
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.legendDot {
+  width: calc(var(--size-icon) * 0.375); /* 6px */
+  height: calc(var(--size-icon) * 0.375);
+  border-radius: var(--radius-9999);
+}
+
+.legendMuted { background: var(--color-dataviz-muted); }
+.legendPrimary { background: var(--color-dataviz-primary); }
+
+/* --- Assistant panel ---------------------------------------------------------------------------- */
+.thread {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+  margin: auto 0 0; /* pushed to the bottom while short */
+  padding: 0;
+  list-style: none;
+}
+
+.question {
+  composes: textBodyL;
+  position: relative; /* contains the visually hidden "You:" label */
+  align-self: flex-end;
+  max-width: 75%;
+  padding: var(--space-16) var(--space-24);
+  background: var(--color-surface-raised);
+  border-radius: var(--radius-card);
+}
+
+.answer {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  padding: var(--space-16) var(--space-24);
+  background: var(--color-surface-subtle);
+  border: var(--border-width-default) solid var(--color-border-default);
+  border-radius: var(--radius-card);
+}
+
+.answerText {
+  composes: textBodyL;
+  margin: 0;
+}
+
+.source {
+  composes: textBodyXs;
+  margin: 0;
+  color: var(--color-text-subtle);
+}
+
+.dataCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  padding: var(--space-24);
+  background: var(--color-surface-default);
+  border: var(--border-width-default) solid var(--color-border-subtle);
+  border-radius: var(--radius-control);
+}
+
+.dataCardNote {
+  composes: textDataXs;
+  margin: 0;
+  color: var(--color-text-subtle);
+}
+
+.followUps {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-8);
+}
+
+.composer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+.disclaimer {
+  composes: textBodyXs;
+  margin: 0;
+  color: var(--color-text-subtle);
+}
