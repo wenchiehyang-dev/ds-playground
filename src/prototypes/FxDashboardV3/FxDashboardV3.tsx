@@ -134,17 +134,16 @@ export function FxDashboardV3View({ state, onRetry }: { state: Loadable<FxData>;
         ))}
       </WidgetGrid>
 
-      <WidgetGrid>
+      {/* One grid for every widget, like Figma v3: the gap between rows equals the gap between columns. */}
+      <WidgetGrid fill>
         <WidgetGrid.Item span={8}>
           <RateChart state={chartFor(state, quote)} pair={`EUR/${quote}`} onRetry={onRetry} />
         </WidgetGrid.Item>
         <WidgetGrid.Item span={4}>
           <Spreads state={w.spreads} onRetry={onRetry} />
         </WidgetGrid.Item>
-      </WidgetGrid>
 
-      {/* Left: every ECB rate. Right: smaller tables on the same column lines (subgrid). */}
-      <WidgetGrid fill>
+        {/* Left: every ECB rate. Right: smaller tables on the same column lines (subgrid). */}
         <WidgetGrid.Item span={8}>
           <RatesTable state={w.rates} onRetry={onRetry} />
         </WidgetGrid.Item>
