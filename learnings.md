@@ -161,3 +161,23 @@ scrolls).
 Takeaway for the demo: the quality of AI prototypes depends on how many design decisions the
 design system holds in components. Tokens fixed the look; components fixed consistency; layout
 components should fix layout and interaction.
+
+
+## 14 Dec 2026 – Refining the FX dashboard (Figma v3) with AI
+
+What I did: adjusted the AI-made Figma v3 of the FX dashboard together with Claude, widget by
+widget (about 4 hours, plus time in Figma on my own).
+
+- AI prototypes look really bad when they start from zero, but work well with a visual reference.
+  I need to refine the UI widget by widget and component by component with AI.
+- AI prototypes lack personality.
+- A variety of widget types keeps the UI visually interesting. New widget types might need to be
+  made by hand at the beginning.
+- I increased the padding of components and added spacing variables for larger padding.
+- Structure: wrap elements that belong together in their own flex container with a token gap.
+  Push groups apart with justify-content: space-between or flex: 1 on one child. No empty spacer
+  elements, no margins to nudge position, no position: absolute except for overlays (chart tags,
+  markers).
+
+Still open: whether "works well with a visual reference" also holds in code. The FX rebuild from
+v3 (go/no-go test) checks that.
