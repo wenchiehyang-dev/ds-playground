@@ -71,7 +71,7 @@ export function SideNav({
             // One button for both states, so it keeps focus when the nav changes.
             <Button
               className={styles.toggle}
-              variant="secondary"
+              variant="ghost"
               size="sm"
               icon={collapsed ? PanelLeftOpen : PanelLeftClose}
               iconOnly

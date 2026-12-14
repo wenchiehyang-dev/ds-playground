@@ -131,3 +131,10 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+/* Inside AppShell frame="flat": no card, the nav sits on the page surface next to a separator line. */
+:global([data-frame='flat']) .nav {
+  background: none;
+  border-radius: 0;
+  box-shadow: none;
+}

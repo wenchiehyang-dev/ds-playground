@@ -15,6 +15,8 @@
   color: var(--color-text-subtle);
 }
 
+.label { display: block; }
+
 .valueRow {
   display: flex;
   align-items: baseline;
@@ -50,7 +52,7 @@
 }
 
 .change {
-  display: inline-flex;
+  display: flex;
   align-items: baseline;
   gap: var(--space-4);
   margin: 0;
@@ -68,7 +70,34 @@
 .down { color: var(--color-change-down); }
 .flat { color: var(--color-text-subtle); }
 
-.chart { margin-top: var(--space-8); }
+.chart { display: block; margin-top: var(--space-8); }
+
+/* Toggle button (onSelect): flat until hovered or picked. */
+.selectable {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: var(--space-8) var(--space-12);
+  font: inherit;
+  text-align: start;
+  background: none;
+  border: var(--border-width-default) solid transparent;
+  border-radius: var(--radius-control);
+  cursor: pointer;
+}
+
+.selectable:hover { background: var(--color-surface-subtle); }
+
+.selectable:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: 0;
+}
+
+.selected,
+.selected:hover {
+  background: var(--color-surface-accent);
+  border-color: var(--color-border-focus);
+}
 
 .visuallyHidden {
   position: absolute;

@@ -35,6 +35,11 @@
         "$type": "color",
         "$value": "{color.neutral.200}",
         "$description": "Dividers inside a card, table rows."
+      },
+      "separator": {
+        "$type": "color",
+        "$value": "{color.neutral.300}",
+        "$description": "Lines between the parts of a flat page frame (top bar, side nav, side panel). Between subtle and default; light has no step between neutral/200 and /300, so it equals default. Also in Figma (7 Dec), not exported yet."
       }
     },
     "text": {

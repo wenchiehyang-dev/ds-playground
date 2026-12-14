@@ -1,4 +1,4 @@
-import { useId, useState, type ReactNode } from 'react';
+import { createContext, useContext, useId, useState, type ReactNode } from 'react';
 import { ArrowLeftRight } from 'lucide-react';
 import {
   Button,
@@ -35,6 +35,12 @@ import styles from './FxDashboard.module.css';
 // Sizes follow the compact density tokens the screen opts into (data-density="compact").
 
 const CHART_HEIGHT = 90;
+
+/**
+ * Card look of every widget below: raised cards (this dashboard) or flat sections (a screen in
+ * `AppShell frame="flat"`, e.g. the v3 rebuild). Set once around the widgets with the provider.
+ */
+export const WidgetElevation = createContext<'raised' | 'flat'>('raised');
 
 /** Loading, error and empty states, shared by every widget. Returns null when the data is ready. */
 function NotReady<T>({
@@ -81,8 +87,9 @@ function Widget<T>({
   emptyTitle: string;
   children: (data: T) => ReactNode;
 }) {
+  const elevation = useContext(WidgetElevation);
   return (
-    <Card title={title} elevation="raised" density="compact" fullWidth>
+    <Card title={title} elevation={elevation} density="compact" fullWidth>
       {state.status === 'ready' ? children(state.data) : <NotReady state={state} onRetry={onRetry} loading={loading} emptyTitle={emptyTitle} />}
     </Card>
   );
@@ -111,14 +118,28 @@ export function KpiTile({ pair, state, onRetry }: { pair: string; state: Loadabl
 
 // --- EUR/USD line chart with range switch ------------------------------------------------------
 
-export function RateChart({ state, onRetry }: { state: Loadable<ChartData>; onRetry: () => void }) {
+export function RateChart({
+  state,
+  onRetry,
+  height = CHART_HEIGHT,
+  valueAxis,
+  pair = 'EUR/USD',
+}: {
+  state: Loadable<ChartData>;
+  /** The pair shown while loading or empty (once ready, the data names it). */
+  pair?: string;
+  onRetry: () => void;
+  /** Chart height in px (default 90, this dashboard's compact chart). */
+  height?: number;
+  valueAxis?: 'left' | 'right';
+}) {
   return (
     <Widget
-      title={state.status === 'ready' ? state.data.pair : 'EUR/USD'}
+      title={state.status === 'ready' ? state.data.pair : pair}
       state={state}
       onRetry={onRetry}
-      loading={<Skeleton variant="block" height={CHART_HEIGHT} label="Loading chart" />}
-      emptyTitle="No EUR/USD history"
+      loading={<Skeleton variant="block" height={height} label="Loading chart" />}
+      emptyTitle={`No ${pair} history`}
     >
       {(data) => (
         <Tabs
@@ -136,7 +157,7 @@ export function RateChart({ state, onRetry }: { state: Loadable<ChartData>; onRe
                   <div><dt>High</dt><dd>{range.high}</dd></div>
                   <div><dt>Chg</dt><dd><Delta value={range.changePct} /></dd></div>
                 </dl>
-                <LineChart points={range.points} label={data.pair} height={CHART_HEIGHT} />
+                <LineChart points={range.points} label={data.pair} height={height} valueAxis={valueAxis} />
               </div>
             ),
           }))}

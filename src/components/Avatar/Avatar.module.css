@@ -1,0 +1,16 @@
+.avatar {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--size-icon) * 1.5);
+  height: calc(var(--size-icon) * 1.5);
+  font-family: var(--typography-label-xs-font-family);
+  font-size: var(--typography-label-xs-font-size);
+  line-height: var(--typography-label-xs-line-height);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--typography-label-xs-letter-spacing);
+  color: var(--color-text-default);
+  background: var(--color-surface-accent);
+  border-radius: var(--radius-9999);
+}

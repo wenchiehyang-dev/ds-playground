@@ -175,6 +175,7 @@
   --color-surface-subtle: var(--color-neutral-100); /** Fills inside a card: table header, row hover. */
   --color-surface-raised: var(--color-neutral-0); /** Tooltips, popovers, active nav item, selected segment. Light: white, lifted by shadow/raised. */
   --color-border-subtle: var(--color-neutral-200); /** Dividers inside a card, table rows. */
+  --color-border-separator: var(--color-neutral-300); /** Lines between the parts of a flat page frame (top bar, side nav, side panel). Between subtle and default; light has no step between neutral/200 and /300, so it equals default. Also in Figma (7 Dec), not exported yet. */
   --color-text-danger: var(--color-red-600); /** Error text (field errors, messages). status/danger stays for backgrounds and borders. */
   --color-change-up: var(--color-green-700); /** Price change values only (up), always with ▲ or +. */
   --color-change-down: var(--color-red-700); /** Price change values only (down), always with ▼ or −. */

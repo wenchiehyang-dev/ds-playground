@@ -1,0 +1,86 @@
+/* One row: product | search | links | actions (right). Heights use --size-nav-item, not the density scale. */
+.bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-24);
+  box-sizing: border-box;
+  min-width: 0;
+  padding: var(--space-8) var(--space-16);
+  color: var(--color-text-default);
+}
+
+.product {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-8);
+  font-family: var(--typography-display-xs-font-family);
+  font-size: var(--typography-display-xs-font-size);
+  line-height: var(--typography-display-xs-line-height);
+  font-weight: var(--typography-display-xs-font-weight);
+  letter-spacing: var(--typography-display-xs-letter-spacing);
+  font-stretch: var(--typography-display-xs-font-stretch);
+  white-space: nowrap;
+}
+
+/* Product mark: inverted circle, so it reads in every brand and theme without a brand color. */
+.mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--size-icon) * 1.5);
+  height: calc(var(--size-icon) * 1.5);
+  color: var(--color-surface-default);
+  background: var(--color-text-default);
+  border-radius: var(--radius-9999);
+}
+
+.search {
+  flex: 0 1 var(--size-nav-width);
+  min-width: 0;
+}
+
+.links {
+  display: flex;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link {
+  box-sizing: border-box;
+  height: var(--size-nav-item);
+  padding: 0 var(--space-12);
+  font-family: var(--typography-label-m-font-family);
+  font-size: var(--typography-label-m-font-size);
+  line-height: var(--typography-label-m-line-height);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--typography-label-m-letter-spacing);
+  color: var(--color-text-subtle);
+  white-space: nowrap;
+  background: none;
+  border: none;
+  border-bottom: var(--border-width-focus) solid transparent;
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.link:hover { color: var(--color-text-default); }
+
+.link:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: calc(-1 * var(--border-width-focus));
+}
+
+.active {
+  color: var(--color-text-default);
+  border-bottom-color: var(--color-border-focus);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  margin-left: auto;
+}

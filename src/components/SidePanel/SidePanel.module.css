@@ -105,3 +105,12 @@
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-raised);
 }
+
+/* Inside AppShell frame="flat": no card, the panel sits on the page surface next to a separator line. */
+:global([data-frame='flat']) .panel {
+  background: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+:global([data-frame='flat']) .footer { border-top: none; }

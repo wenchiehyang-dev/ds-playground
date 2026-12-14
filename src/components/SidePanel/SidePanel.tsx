@@ -114,7 +114,7 @@ export function SidePanel({
     return (
       <aside ref={ref} className={styles.rail} aria-label={title}>
         <Button
-          variant="secondary"
+          variant="ghost"
           size="sm"
           icon={PanelRightOpen}
           iconOnly
@@ -155,7 +155,7 @@ export function SidePanel({
         {actions && <div className={styles.actions}>{actions}</div>}
         <Button
           className={styles.toggle}
-          variant="secondary"
+          variant="ghost"
           size="sm"
           icon={PanelRightClose}
           iconOnly

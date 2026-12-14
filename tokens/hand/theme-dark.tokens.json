@@ -55,6 +55,11 @@
         "$type": "color",
         "$value": "{color.alpha.white-6}",
         "$description": "Dark theme. Card outlines and dividers: a 6% white hairline."
+      },
+      "separator": {
+        "$type": "color",
+        "$value": "{color.neutral.700}",
+        "$description": "Dark theme. Lines between the parts of a flat page frame: between the 6% hairline (subtle) and neutral/500 (default), the same step as chart gridlines."
       }
     },
     "change": {

@@ -10,8 +10,11 @@ export type CardProps = Omit<HTMLAttributes<HTMLElement>, 'title'> & {
   actions?: ReactNode;
   /** Drop the max width and fill the container. For dashboards and data-dense layouts (charts, tables). */
   fullWidth?: boolean;
-  /** outline = 1px border (default). raised = `--shadow-raised`, no border: for cards on `--color-surface-page`. */
-  elevation?: 'outline' | 'raised';
+  /**
+   * outline = 1px border (default). raised = `--shadow-raised`, no border: for cards on `--color-surface-page`.
+   * flat = no surface, border or padding: a titled section in an `AppShell frame="flat"`, grouped by white space.
+   */
+  elevation?: 'outline' | 'raised' | 'flat';
   /** compact = dense layouts like dashboards: less padding, 14px semibold title. */
   density?: 'default' | 'compact';
 };
@@ -41,6 +44,7 @@ export function Card({
         styles.card,
         fullWidth ? styles.fullWidth : '',
         elevation === 'raised' ? styles.raised : '',
+        elevation === 'flat' ? styles.flat : '',
         density === 'compact' ? styles.compact : '',
         className,
       ]

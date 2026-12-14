@@ -98,3 +98,23 @@
   gap: var(--space-8);
   justify-content: flex-end;
 }
+
+/* Flat: a titled section, no box. After compact so the padding reset wins. The title stays Display S
+   in every density: on a flat page it is the only thing that marks the group. */
+.flat,
+.flat.compact {
+  padding: 0;
+  background: none;
+  border-color: transparent;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.flat .title {
+  font-family: var(--typography-display-s-font-family);
+  font-size: var(--typography-display-s-font-size);
+  line-height: var(--typography-display-s-line-height);
+  font-weight: var(--typography-display-s-font-weight);
+  letter-spacing: var(--typography-display-s-letter-spacing);
+  font-stretch: var(--typography-display-s-font-stretch);
+}
