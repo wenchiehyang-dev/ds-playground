@@ -106,8 +106,8 @@
   --space-16: 16px;
   --space-24: 24px;
   --space-32: 32px;
-  --space-48: 48px; /** Hand-added (14 Dec 2026), not in Figma Primitives yet: large padding and section gaps. Compact: 24px (Figma Density · Compact space/48). */
-  --space-64: 64px; /** Hand-added (14 Dec 2026), not in Figma Primitives yet: the largest gap. Compact: 32px (Figma Density · Compact space/64). */
+  --space-48: 48px; /** Hand-added (14 Dec 2026), not in Figma Primitives yet: large padding and section gaps. Compact: 30px (Figma Density · Compact space/48). */
+  --space-64: 64px; /** Hand-added (14 Dec 2026), not in Figma Primitives yet: the largest gap. Compact: 40px (Figma Density · Compact space/64). */
   --radius-0: 0px;
   --radius-4: 4px;
   --radius-8: 8px;

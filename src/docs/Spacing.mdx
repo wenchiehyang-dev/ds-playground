@@ -23,7 +23,7 @@ export const Bar = ({ token }) => (
 <Bar token="--space-64" />
 
 `--space-48` and `--space-64` are hand-added (14 Dec 2026) for larger padding and gaps between groups.
-Names are the default-density px value, in code and in Figma: in a compact screen `--space-48` is 24px.
+Names are the default-density px value, in code and in Figma: in a compact screen `--space-48` is 30px.
 
 Semantic: `--space-control-x` (16) and `--space-control-y` (8) are the padding inside buttons, inputs and tabs.
 
@@ -81,15 +81,16 @@ Hand-written in `tokens/hand/density-compact.tokens.json`, built to `src/tokens/
 
 | Token | Default | Compact |
 |---|---|---|
-| `--space-4 / 8 / 12 / 16 / 24 / 32` | 4 / 8 / 12 / 16 / 24 / 32 | 2 / 4 / 6 / 8 / 12 / 16 (½) |
-| `--space-control-x / -y` | 16 / 8 | 8 / 3 |
-| Display xl / l / m / s / xs | 40 / 32 / 24 / 20 / 16 | 28 / 22 / 18 / 15 / 12 |
-| Body l / m / s / xs | 16 / 14 / 13 / 12 | 12 / 11 / 11 / 10 |
-| Label l / m / s / xs | 16 / 14 / 13 / 11 | 12 / 11 / 10 / 10 |
-| Data l / m / s / xs | 40 / 24 / 14 / 12 | 28 / 18 / 11 / 10 |
+| `--space-4 / 8 / 12 / 16 / 24 / 32 / 48 / 64` | 4 / 8 / 12 / 16 / 24 / 32 / 48 / 64 | 2 / 5 / 8 / 10 / 15 / 20 / 30 / 40 (⅝) |
+| `--space-control-x / -y` | 16 / 8 | 10 / 4 |
+| Display xl / l / m / s / xs | 40 / 32 / 24 / 20 / 16 | 35 / 28 / 22 / 19 / 15 |
+| Body l / m / s / xs | 16 / 14 / 13 / 12 | 15 / 14 / 14 / 12 |
+| Label l / m / s / xs | 16 / 14 / 13 / 11 | 15 / 14 / 12 / 12 |
+| Data l / m / s / xs | 40 / 24 / 14 / 12 | 35 / 22 / 14 / 12 |
 
-Line heights shrink with the sizes (e.g. Data S 20 → 13), so a table row is about 22px instead of 37px.
-Text stops at 10px so it stays readable; spacing halves. The derived tokens (`--typography-*`,
+Line heights shrink with the sizes (e.g. Data S 20 → 16), so a table row is about 26px instead of 37px.
+Text stops at 12px so it stays readable. 14 Dec 2026: the whole compact scale was raised 25% (it was ½ spacing,
+10–11px text, which read too small at 100% zoom); values are ×1.25 rounded to whole px. The derived tokens (`--typography-*`,
 `--space-control-*`) are redeclared in the compact file because a custom property resolves where it is
 declared, so overriding only `--font-size-14` would not reach them.
 

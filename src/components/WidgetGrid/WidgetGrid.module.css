@@ -43,15 +43,25 @@
   gap: var(--widget-grid-gap, var(--space-16));
 }
 
-/* Narrow grid (container query: the grid's own width, not the window). Container queries can't read
-   custom properties, so the breakpoint is a number: 720px = where a 2-column KPI tile gets too small. */
+/* Medium grid (container query: the grid's own width, not the window). Container queries can't read
+   custom properties, so breakpoints are numbers. Under 960px two widgets side by side (8 + 4) are too narrow for
+   a table of numbers in compact text, so widgets stack full width; small tiles (KPI, pair picker) go 3 per row,
+   and the items of a subgrid go 2 per row. */
+@container widget-grid (max-width: 960px) {
+  .span1, .span2 { grid-column: span 4; }
+  .span3 { grid-column: span 6; }
+  .span4, .span5, .span6, .span7, .span8, .span9, .span10, .span11, .span12 { grid-column: span 12; }
+  .subgrid > .span1, .subgrid > .span2, .subgrid > .span3 { grid-column: span 6; }
+}
+
+/* Narrow grid: 720px = where a 4-column tile gets too small; tiles go 2 per row, wider items full width. */
 @container widget-grid (max-width: 720px) {
   .span1, .span2, .span3 { grid-column: span 6; }
   .span4, .span5, .span6, .span7, .span8, .span9, .span10, .span11, .span12 { grid-column: span 12; }
 }
 
-/* Narrow subgrid: under 320px wide, side-by-side items are too small for a table of numbers, so each takes the
-   subgrid's full width and they stack (e.g. two 2-column tables in a 4-column stack on a 1440px screen with a panel). */
-@container widget-subgrid (max-width: 320px) {
+/* Narrow subgrid: under 400px wide, side-by-side items are too small for a table of numbers, so each takes the
+   subgrid's full width and they stack (e.g. two 2-column tables in a 4-column stack on a 1680px screen with a panel). */
+@container widget-subgrid (max-width: 400px) {
   .subgrid > .item { grid-column: 1 / -1; }
 }

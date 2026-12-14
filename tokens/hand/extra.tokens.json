@@ -214,7 +214,7 @@
         "value": 48,
         "unit": "px"
       },
-      "$description": "Hand-added (14 Dec 2026), not in Figma Primitives yet: large padding and section gaps. Compact: 24px (Figma Density · Compact space/48)."
+      "$description": "Hand-added (14 Dec 2026), not in Figma Primitives yet: large padding and section gaps. Compact: 30px (Figma Density · Compact space/48)."
     },
     "64": {
       "$type": "dimension",
@@ -222,7 +222,7 @@
         "value": 64,
         "unit": "px"
       },
-      "$description": "Hand-added (14 Dec 2026), not in Figma Primitives yet: the largest gap. Compact: 32px (Figma Density · Compact space/64)."
+      "$description": "Hand-added (14 Dec 2026), not in Figma Primitives yet: the largest gap. Compact: 40px (Figma Density · Compact space/64)."
     }
   }
 }

@@ -72,8 +72,9 @@
 
 .chart { display: block; margin-top: var(--space-8); }
 
-/* Inline layout: the change sits on the value's baseline, after the value (pair tiles). */
-.valueRow > .change { margin-left: var(--space-8); }
+/* Inline layout: the change sits on the value's baseline, after the value (pair tiles). When the tile is
+   too narrow for both, the change wraps under the value instead of running into the next tile. */
+.valueRow:has(> .change) { flex-wrap: wrap; column-gap: var(--space-12); row-gap: 0; }
 
 /* Toggle button (onSelect): flat until hovered or picked. */
 .selectable {
