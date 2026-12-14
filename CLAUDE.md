@@ -16,7 +16,7 @@ not in Storybook. Storybook only documents the design system.
    or `<input>` for something a component covers.
    **Page layout comes from components too:** `AppShell` (the page frame: nav, top bar, header, main, side
    panel; it fills the viewer and decides what scrolls; dashboards use `frame="flat"`), `SideNav` (left navigation, full height;
-   add `collapsible`; `sections` for Favorites/Dashboards, `footer` for status), `TopNav` (the app bar over main: section links
+   add `collapsible` and the product `mark`; `sections` for Favorites/Dashboards, `footer` for status, with `<ViewerControls />` from `src/ViewerControls` at its top so the viewer's settings sit in the nav), `TopNav` (the app bar over main: section links
    as tabs, search, alerts, account), `SidePanel` (a right-hand panel that
    collapses and resizes) and `WidgetGrid` (the 12-column widget grid, gap built in). Never build
    your own page frame, top bar, scroll container, panel or widget grid.

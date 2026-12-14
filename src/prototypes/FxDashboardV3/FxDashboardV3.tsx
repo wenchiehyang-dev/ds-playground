@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Bell, ChartLine, LayoutDashboard, LayoutTemplate, Plus, Search, Settings, Table2, UserRound } from 'lucide-react';
 import { AppShell, Avatar, Button, SideNav, Skeleton, Stat, TextField, TopNav, WidgetGrid, type SideNavSection } from 'ds-playground';
+import { ViewerControls } from '../../ViewerControls';
 import { chartFor, useFxData, type FxData, type Loadable, type Quote } from '../FxDashboard/data';
 import { AssistantPanel } from './AssistantPanel';
 import { buildV3 } from './data';
@@ -80,11 +81,17 @@ export function FxDashboardV3View({ state, onRetry }: { state: Loadable<FxData>;
           aria-label="Evenrate"
           collapsible
           header={<Logo />}
+          mark={<LogoMark />}
           items={NAV}
           sections={SECTIONS}
           value={page}
           onChange={setPage}
-          footer={<MarketStatus nextFixing={w.nextFixing.status === 'ready' ? w.nextFixing.data : '–'} />}
+          footer={
+            <>
+              <ViewerControls />
+              <MarketStatus nextFixing={w.nextFixing.status === 'ready' ? w.nextFixing.data : '–'} />
+            </>
+          }
         />
       }
       topBar={
@@ -167,12 +174,19 @@ export function FxDashboardV3View({ state, onRetry }: { state: Loadable<FxData>;
 function Logo() {
   return (
     <span className={styles.logo}>
-      <svg className={styles.logoMark} viewBox="0 0 20 20" aria-hidden="true">
-        <rect x="1" y="4" width="18" height="4.5" rx="1.25" />
-        <rect x="1" y="11.5" width="12" height="4.5" rx="1.25" />
-      </svg>
+      <LogoMark />
       <span className={styles.logoWord}>evenrate</span>
     </span>
+  );
+}
+
+/** The spread mark alone: the collapsed nav's expand button shows it. */
+function LogoMark() {
+  return (
+    <svg className={styles.logoMark} viewBox="0 0 20 20" aria-hidden="true">
+      <rect x="1" y="4" width="18" height="4.5" rx="1.25" />
+      <rect x="1" y="11.5" width="12" height="4.5" rx="1.25" />
+    </svg>
   );
 }
 

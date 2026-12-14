@@ -117,3 +117,34 @@
   color: var(--color-text-default);
   text-decoration: underline;
 }
+
+.viewer-toolbar[hidden] { display: none; }
+
+/* Docked in a screen (<ViewerControls />, at the top of the SideNav footer): stacked design system Selects,
+   Brand and Theme side by side, a divider under them before the screen's own footer content. */
+.viewer-docked {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  margin-bottom: var(--space-24);
+  padding-bottom: var(--space-24);
+  border-bottom: var(--border-width-default) solid var(--color-border-default);
+}
+
+.viewer-docked-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-12);
+}
+
+.viewer-docked .viewer-docked-home {
+  font-family: var(--typography-label-s-font-family);
+  font-size: var(--typography-label-s-font-size);
+  line-height: var(--typography-label-s-line-height);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--typography-label-s-letter-spacing);
+  color: var(--color-text-subtle);
+  text-decoration: none;
+}
+
+.viewer-docked .viewer-docked-home:hover { color: var(--color-text-default); }

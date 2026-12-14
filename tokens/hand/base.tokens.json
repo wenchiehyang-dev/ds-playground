@@ -697,6 +697,14 @@
         "$description": "SidePanel: widest width when resized."
       }
     },
+    "rail": {
+      "$type": "dimension",
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      },
+      "$description": "Collapsed SideNav and SidePanel: width of the slim rail. Not part of the density scale."
+    },
     "nav": {
       "width": {
         "$type": "dimension",

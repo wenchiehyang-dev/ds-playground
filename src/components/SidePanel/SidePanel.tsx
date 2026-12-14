@@ -36,7 +36,7 @@ function readPx(el: HTMLElement, name: string) {
 
 /**
  * Right-hand panel for supporting content: an assistant chat, details, filters. Put it in `AppShell`'s `panel`.
- * - **Collapse:** the button next to the title (`aria-expanded`); collapsed, a slim rail keeps one button to open it again.
+ * - **Collapse:** the button next to the title (`aria-expanded`); collapsed, a slim rail (`--size-rail`, 24px) keeps one button to open it again.
  * - **Resize:** drag the handle on the left edge, or focus it and use ←/→ (16px), Home/End (min/max);
  *   double-click resets the width. Widths come from `--size-panel-min/default/max` (240/320/480px) and don't
  *   follow density.

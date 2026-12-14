@@ -1,4 +1,4 @@
-import { useId, useState, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { ChevronDown, ChevronUp, PanelLeftClose, PanelLeftOpen } from 'lucide-react';
 import { Button } from '../Button/Button';
 import { iconProps, type IconComponent } from '../icons';
@@ -39,9 +39,14 @@ export type SideNavProps = {
   onChange: (value: string) => void;
   /** Slot above the items, e.g. the product logo. Shares the top row with the collapse button. */
   header?: ReactNode;
+  /**
+   * Icon-sized product mark (e.g. the logo without its wordmark, about 18px, `aria-hidden`). Collapsed, it replaces
+   * the expand icon: the mark is the button that opens the nav again. Needs `collapsible`.
+   */
+  mark?: ReactNode;
   /** Slot pinned to the bottom, full width with a `--color-border-strong` line above, e.g. market status or data source. */
   footer?: ReactNode;
-  /** Show a button at the top that collapses the nav to icons only and expands it again. */
+  /** Show a button at the top that collapses the nav to an icon rail (`--size-rail`, 24px) and expands it again. */
   collapsible?: boolean;
   /** Icons only. Labels stay available to screen readers and as a tooltip. Controlled: use with `onCollapsedChange`. */
   collapsed?: boolean;
@@ -59,7 +64,8 @@ export type SideNavProps = {
  * items are subtle until active, the active one sits on `--color-surface-raised` with `aria-current="page"`.
  * Optional `sections` (heading, optional action, items, optional "Show all"), `header` (top row, e.g. the logo) and
  * `footer` (full width at the bottom). The item lists scroll if the nav is too short; header and footer stay.
- * `collapsible`: a button at the top switches to icons only and back, and keeps focus.
+ * `collapsible`: a button at the top switches to an icon rail (`--size-rail`) and back, and keeps focus; with `mark`
+ * the collapsed rail shows the product mark as its expand button.
  */
 export function SideNav({
   items,
@@ -67,6 +73,7 @@ export function SideNav({
   value,
   onChange,
   header,
+  mark,
   footer,
   collapsible = false,
   collapsed: collapsedProp,
@@ -77,7 +84,17 @@ export function SideNav({
   const [collapsedState, setCollapsedState] = useState(defaultCollapsed);
   const collapsed = collapsedProp ?? collapsedState;
 
+  // The toggle can change element (icon button <-> mark), so focus moves to the new one after a toggle.
+  const topRef = useRef<HTMLDivElement>(null);
+  const refocus = useRef(false);
+  useEffect(() => {
+    if (!refocus.current) return;
+    refocus.current = false;
+    topRef.current?.querySelector('button')?.focus();
+  }, [collapsed]);
+
   function toggle() {
+    refocus.current = true;
     if (collapsedProp === undefined) setCollapsedState(!collapsed);
     onCollapsedChange?.(!collapsed);
   }
@@ -88,10 +105,20 @@ export function SideNav({
     <nav className={[styles.nav, collapsed ? styles.collapsed : ''].join(' ')} aria-label={ariaLabel}>
       <div className={styles.main}>
         {(header || collapsible) && (
-          <div className={styles.top}>
+          <div ref={topRef} className={styles.top}>
             {header && !collapsed && <div className={styles.header}>{header}</div>}
-            {collapsible && (
-              // One button for both states, so it keeps focus when the nav changes.
+            {collapsible && collapsed && mark ? (
+              <button
+                type="button"
+                className={styles.mark}
+                aria-label="Expand navigation"
+                aria-expanded={false}
+                title="Expand navigation"
+                onClick={toggle}
+              >
+                {mark}
+              </button>
+            ) : collapsible && (
               <Button
                 className={styles.toggle}
                 variant="ghost"
@@ -116,7 +143,8 @@ export function SideNav({
           ))}
         </div>
       </div>
-      {footer && !collapsed && <div className={styles.footer}>{footer}</div>}
+      {/* Hidden, not unmounted, while collapsed: the footer's own state survives. */}
+      {footer && <div className={styles.footer} hidden={collapsed}>{footer}</div>}
     </nav>
   );
 }
