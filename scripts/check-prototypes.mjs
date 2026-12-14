@@ -10,7 +10,7 @@ const RULES = [
   { re: /overflow(-x|-y)?\s*:\s*[^;]*\b(auto|scroll)\b/, why: 'own scroll area: AppShell main and SidePanel scroll' },
   { re: /\b100(cqh|vh|dvh|svh|lvh)\b/, why: 'full height: AppShell fills the viewer' },
   { re: /repeat\(\s*12\s*,/, why: '12-column grid: use WidgetGrid' },
-  { re: /scrollbar-width|::-webkit-scrollbar/, why: 'hidden scrollbar: scrollbars stay visible' },
+  { re: /scrollbar-width|::-webkit-scrollbar/, why: 'scrollbar styling: AppShell, SidePanel and SideNav own their scroll areas (bars hidden)' },
   { re: /--size-panel-/, why: 'panel width: SidePanel owns it' },
 ];
 

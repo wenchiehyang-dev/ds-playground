@@ -31,8 +31,8 @@ export type AppShellProps = HTMLAttributes<HTMLDivElement> & {
  * main area (with optional `header`) and optional `panel` (right). `frame="flat"` makes it one surface divided by lines.
  * It owns the layout so screens don't write it: full stage height (`100cqh`), the page background,
  * one outer padding and one gap (`--space-16`, the same gap as `WidgetGrid`, so widget edges line up with the
- * header and the panel), and the scroll rules: the page never scrolls, the main area scrolls with a visible
- * scrollbar, the panel scrolls on its own.
+ * header and the panel), and the scroll rules: the page never scrolls, the main area scrolls (no visible
+ * scrollbar: wheel, trackpad and keyboard), the panel scrolls on its own.
  * Several `WidgetGrid`s in the main area stack with the same gap; give the last one `fill` to reach the bottom.
  * Density is not a prop: put `data-density="compact"` on the AppShell, like any screen root.
  */

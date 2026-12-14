@@ -45,7 +45,7 @@ not in Storybook. Storybook only documents the design system.
    - **States worth reviewing** (loading, error, empty) go in `variants`, each a small component
      that renders the screen with a fixed state (see `src/prototypes/MarketDashboard/variants.tsx`).
    - **Page frame:** a screen with more than one widget is an `AppShell`. It fills the viewer's stage
-     and only its main area and the panel body scroll, with a visible scrollbar. Put the widgets in
+     and only its main area and the panel body scroll (scrollbars hidden; wheel, trackpad and keyboard scroll). Put the widgets in
      `WidgetGrid`s inside it (`fill` on the last one) and supporting content (chat, details) in a
      `SidePanel` as its `panel`.
    - **Density: always compact.** Every screen's root element (the `AppShell`) sets
@@ -69,8 +69,8 @@ not in Storybook. Storybook only documents the design system.
       button, Enter).
    2. Drag the panel's resize handle, then focus it and press ←/→: the width changes and stops at
       240px and 480px.
-   3. At 1280×720, scroll the main area: only main scrolls, the header and panel stay put, the
-      scrollbar is visible.
+   3. At 1280×720, scroll the main area: only main scrolls, the header and panel stay put
+      (scrollbars are hidden by design).
    4. Tab through the whole screen: every focused element shows a focus ring and the order follows
       the layout (nav, header, widgets left to right and top to bottom, panel).
    Report each check as pass or fail; fix every fail and check again before reporting done.

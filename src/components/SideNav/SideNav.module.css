@@ -36,7 +36,10 @@
   gap: var(--space-16);
   min-height: 0;
   overflow-y: auto;
+  scrollbar-width: none; /* no visible bar, like AppShell main */
 }
+
+.scroll::-webkit-scrollbar { display: none; }
 
 /* A section: divider above, heading row (label + optional action), items. */
 .section {
