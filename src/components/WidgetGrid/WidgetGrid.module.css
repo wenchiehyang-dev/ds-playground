@@ -36,9 +36,9 @@
 .span11 { grid-column: span 11; }
 .span12 { grid-column: span 12; }
 
-/* Subgrid: the item takes the parent's column lines, so its children line up with the rows above. */
+/* Subgrid: the item takes the parent's column lines, so its children line up with the rows above. It must not be a
+   size container: containment gives it layout containment, which turns subgrid off (its items then stack). */
 .subgrid {
-  container: widget-subgrid / inline-size;
   grid-template-columns: subgrid;
   gap: var(--widget-grid-gap, var(--space-16));
 }
@@ -77,8 +77,33 @@
   .span4, .span5, .span6, .span7, .span8, .span9, .span10, .span11, .span12 { grid-column: span 12; }
 }
 
-/* Narrow subgrid: under 400px wide, side-by-side items are too small for a table of numbers, so each takes the
-   subgrid's full width and they stack (e.g. two 2-column tables in a 4-column stack on a 1680px screen with a panel). */
-@container widget-subgrid (max-width: 400px) {
+/* Narrow subgrid: under about 400px wide, side-by-side items are too small for a table of numbers, so each takes the
+   subgrid's full width and they stack (e.g. two 2-column tables in a 4-column stack on a 1680px screen with a panel).
+   The subgrid can't be measured itself (see .subgrid), so its width comes from the grid's: c of 12 columns is under
+   400px when the grid is under 4800/c px. Three classes, so this wins over an item's own span and spanMedium. */
+@container widget-grid (width > 960px) {
+  .item.subgrid.span1 > .item, .item.subgrid.span2 > .item { grid-column: 1 / -1; }
+}
+@container widget-grid (960px < width < 1600px) {
+  .item.subgrid.span3 > .item { grid-column: 1 / -1; }
+}
+@container widget-grid (960px < width < 1200px) {
+  .item.subgrid.span4 > .item { grid-column: 1 / -1; }
+}
+/* Medium: a subgrid of 1–2 columns takes 4 (under 320px), of 3 takes 6 (under 400px below an 800px grid); with
+   spanMedium, 1–5 columns are always under 400px and 6 below an 800px grid. */
+@container widget-grid (720px < width <= 960px) {
+  .item.subgrid.span1 > .item, .item.subgrid.span2 > .item,
+  .item.subgrid.medium1 > .item, .item.subgrid.medium2 > .item, .item.subgrid.medium3 > .item,
+  .item.subgrid.medium4 > .item, .item.subgrid.medium5 > .item { grid-column: 1 / -1; }
+}
+@container widget-grid (720px < width < 800px) {
+  .item.subgrid.span3 > .item, .item.subgrid.medium6 > .item { grid-column: 1 / -1; }
+}
+/* Narrow: a subgrid of 1–3 columns takes 6 (under 360px); a wider one takes all 12, under 400px only on a tiny grid. */
+@container widget-grid (max-width: 720px) {
+  .item.subgrid.span1 > .item, .item.subgrid.span2 > .item, .item.subgrid.span3 > .item { grid-column: 1 / -1; }
+}
+@container widget-grid (width < 400px) {
   .subgrid > .item { grid-column: 1 / -1; }
 }
