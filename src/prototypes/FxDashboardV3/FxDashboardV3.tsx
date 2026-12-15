@@ -191,7 +191,7 @@ export function LogoMark() {
 }
 
 /** Nav footer: market status (a mock: always open) and the next ECB fixing. */
-export function MarketStatus({ nextFixing }: { nextFixing: string }) {
+function MarketStatus({ nextFixing }: { nextFixing: string }) {
   return (
     <div className={styles.status}>
       <span className={styles.statusOpen}>

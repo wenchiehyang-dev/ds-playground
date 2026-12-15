@@ -46,7 +46,7 @@
   font-family: var(--typography-label-s-font-family);
   font-size: var(--typography-label-s-font-size);
   line-height: var(--typography-label-s-line-height);
-  font-weight: var(--typography-label-s-font-weight);
+  font-weight: var(--font-weight-medium); /* Label S, medium: headers read as headers, a step above the cells */
   letter-spacing: var(--typography-label-s-letter-spacing);
   color: var(--color-text-subtle);
   white-space: nowrap;
@@ -66,7 +66,85 @@
 
 .row:last-child .td { border-bottom: none; }
 
+/* Tall rows (rowHeight="tall"): 80% taller than default rows (50px in compact, 64px at default density). Every
+   row is two lines of body text high, so a cell may wrap to a second line (a long name in a narrow table) and
+   still keep the row the same height as the others; a 24px logo or a tag fits as well. In a table cell,
+   `height` is a minimum. */
+.tall .td,
+.tall .groupHead {
+  height: calc(var(--typography-body-m-line-height) * 2);
+  padding-block: calc(var(--space-8) + var(--space-4));
+}
+
+/* Groups (groupBy): a heading row on top of each group's rows; the group's last row keeps its divider. */
+.group .row:last-child .td { border-bottom: var(--border-width-default) solid var(--color-border-subtle); }
+.group:last-child .row:last-child .td { border-bottom: none; }
+
+/* As tall as a row: same padding, Label M semibold, a stronger divider under it. */
+.groupHead {
+  padding: var(--space-8) 0;
+  vertical-align: middle;
+  text-align: start;
+  font-family: var(--typography-label-m-font-family);
+  font-size: var(--typography-label-m-font-size);
+  line-height: var(--typography-label-m-line-height);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--typography-label-m-letter-spacing);
+  color: var(--color-text-default);
+  border-bottom: var(--border-width-default) solid var(--color-border-default);
+}
+
+/* Block-level flex: no inline line box around it, so the heading row is exactly as tall as the rows below. */
+.groupLabel,
+.groupToggle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.groupToggle {
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  border-radius: var(--radius-4);
+  cursor: pointer;
+}
+
+.groupToggle:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--space-4);
+}
+
+.groupChevron {
+  flex: none;
+  color: var(--color-text-subtle);
+  transition: transform 120ms ease;
+}
+
+.groupCollapsed .groupChevron { transform: rotate(-90deg); }
+
+.groupCount {
+  font-weight: var(--typography-label-m-font-weight);
+  color: var(--color-text-subtle);
+}
+
 .row:hover .td { background: var(--color-surface-subtle); }
+
+/* A collapsed group's rows: out of view and out of the accessibility tree, but still sizing the columns. */
+.collapsedRow { visibility: collapse; }
+
+/* The last column is always right-aligned (a straight right edge, even when a text column is moved there);
+   its sort arrow hangs into the left padding, like a number column's. */
+.lastColumn { text-align: end; }
+
+.lastColumn .sortIcon {
+  left: auto;
+  right: 100%;
+  margin-left: 0;
+  margin-right: var(--space-4);
+}
 
 /* Icon after the label, hanging into the cell padding so labels stay flush with the numbers below. */
 .sortButton {
@@ -114,3 +192,36 @@
 .sortButton:focus-visible .sortIcon:not(.sortIconActive) { color: var(--color-text-subtle); }
 
 [aria-sort] .sortButton { color: var(--color-text-default); }
+
+/* --- Reordering (reorderable) ------------------------------------------------------------------------- */
+.movable { cursor: grab; user-select: none; touch-action: pan-y; }
+
+.dragging,
+.dragging .movable,
+.dragging .sortButton { cursor: grabbing; }
+
+/* The header being dragged fades; a 2px focus-colored line shows where it will land. */
+.dragged { opacity: 0.5; }
+
+.dropBefore { box-shadow: inset var(--border-width-focus) 0 0 var(--color-border-focus); }
+.dropAfter { box-shadow: inset calc(-1 * var(--border-width-focus)) 0 0 var(--color-border-focus); }
+
+/* A header that can't sort, focusable so it can be moved with Alt+arrows. */
+.headerLabel { border-radius: var(--radius-4); }
+
+.headerLabel:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--space-4);
+}
+
+/* Live region for reorder announcements: visually hidden, pinned so it adds no scrollable overflow. */
+.live {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px; /* gap: standard visually-hidden pattern, not a design value */
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

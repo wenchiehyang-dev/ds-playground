@@ -5,8 +5,11 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  position: relative; /* holds the resize handle */
   box-sizing: border-box;
   width: var(--size-nav-width);
+  min-width: var(--size-nav-min);
+  max-width: var(--size-nav-max);
   height: 100%;
   min-height: 0;
   overflow: hidden;
@@ -17,7 +20,38 @@
   box-shadow: var(--shadow-raised);
 }
 
-.collapsed { width: var(--size-rail); }
+.collapsed {
+  width: var(--size-rail);
+  min-width: 0;
+}
+
+/* Resize handle on the right edge, the same as SidePanel's on its left edge: half an icon wide, inside the nav
+   (the nav clips its overflow), a focus-colored line on hover and focus. */
+.handle {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  width: calc(var(--size-icon) / 2);
+  cursor: col-resize;
+  touch-action: none;
+}
+
+.handle::after {
+  content: '';
+  position: absolute;
+  top: var(--space-12);
+  right: 0;
+  bottom: var(--space-12);
+  width: var(--border-width-focus);
+  background: transparent;
+}
+
+.handle:hover::after,
+.handle:focus-visible::after { background: var(--color-border-focus); }
+
+.handle:focus-visible { outline: none; }
 
 .main {
   display: flex;
@@ -86,14 +120,14 @@
 .toggle { margin-left: auto; }
 .collapsed .toggle { margin-left: 0; }
 
-/* Collapsed with `mark`: the product mark is the expand button, rail-wide and square. */
+/* Collapsed with `mark`: the product mark is the expand button, an item-high square centered in the rail. */
 .mark {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
-  width: var(--size-rail);
-  height: var(--size-rail);
+  width: var(--size-nav-item);
+  height: var(--size-nav-item);
   padding: 0;
   color: var(--color-text-default);
   background: none;

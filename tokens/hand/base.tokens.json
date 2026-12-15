@@ -700,7 +700,7 @@
     "rail": {
       "$type": "dimension",
       "$value": {
-        "value": 24,
+        "value": 48,
         "unit": "px"
       },
       "$description": "Collapsed SideNav and SidePanel: width of the slim rail. Not part of the density scale."
@@ -712,7 +712,23 @@
           "value": 224,
           "unit": "px"
         },
-        "$description": "SideNav: expanded width. Not part of the density scale, so the nav keeps its width in compact screens."
+        "$description": "SideNav: expanded width, and its width after a double-click on its resize handle. Not part of the density scale, so the nav keeps its width in compact screens."
+      },
+      "min": {
+        "$type": "dimension",
+        "$value": {
+          "value": 192,
+          "unit": "px"
+        },
+        "$description": "SideNav: narrowest width when resized."
+      },
+      "max": {
+        "$type": "dimension",
+        "$value": {
+          "value": 320,
+          "unit": "px"
+        },
+        "$description": "SideNav: widest width when resized."
       },
       "item": {
         "$type": "dimension",

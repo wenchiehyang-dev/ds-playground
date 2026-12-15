@@ -86,7 +86,7 @@ export const prototypes: Prototype[] = [
   {
     slug: 'watchlist',
     name: 'Watchlist (Evenrate)',
-    description: 'Watched euro pairs, biggest move today first, with alert levels and how close each rate is to its level.',
+    description: 'Watched European stocks and indices, biggest move today first, with price alerts and how close each is (sample prices).',
     component: Watchlist,
     variants: [
       { slug: 'loading', name: 'Loading', component: WatchlistLoading },

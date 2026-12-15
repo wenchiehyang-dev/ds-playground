@@ -178,8 +178,10 @@
   --size-panel-min: 240px; /** SidePanel: narrowest width when resized. */
   --size-panel-default: 320px; /** SidePanel: width on first open and after a double-click on its resize handle. */
   --size-panel-max: 480px; /** SidePanel: widest width when resized. */
-  --size-rail: 24px; /** Collapsed SideNav and SidePanel: width of the slim rail. Not part of the density scale. */
-  --size-nav-width: 224px; /** SideNav: expanded width. Not part of the density scale, so the nav keeps its width in compact screens. */
+  --size-rail: 48px; /** Collapsed SideNav and SidePanel: width of the slim rail. Not part of the density scale. */
+  --size-nav-width: 224px; /** SideNav: expanded width, and its width after a double-click on its resize handle. Not part of the density scale, so the nav keeps its width in compact screens. */
+  --size-nav-min: 192px; /** SideNav: narrowest width when resized. */
+  --size-nav-max: 320px; /** SideNav: widest width when resized. */
   --size-nav-item: 32px; /** SideNav: item height (a comfortable click target). Not part of the density scale. */
   --shadow-raised: 0px 1px 2px 0px rgba(0,0,0,0.06), 0px 1px 3px 0px rgba(0,0,0,0.10); /** Cards on surface/page. */
   --color-surface-page: var(--color-neutral-100); /** Page background behind cards. */
@@ -194,6 +196,11 @@
   --color-change-down: var(--color-red-700); /** Price change values only (down), always with ▼ or −. */
   --color-dataviz-grid: var(--color-neutral-200); /** Chart gridlines. */
   --color-dataviz-muted: var(--color-neutral-400); /** Secondary chart series. */
+  --color-dataviz-category-1: var(--color-blue-500); /** Categorical color 1 of 5 (blue): tells kinds apart (asset classes, e.g. Stocks on the watchlist), in RingChart parts and Tag tints. Fixed per kind, never by rank. Validated as a set (CVD and normal-vision separation, 15 Dec 2026). */
+  --color-dataviz-category-2: var(--color-orange-600); /** Categorical color 2 of 5 (orange): tells kinds apart (asset classes, e.g. Futures on the watchlist), in RingChart parts and Tag tints. Fixed per kind, never by rank. Validated as a set (CVD and normal-vision separation, 15 Dec 2026). */
+  --color-dataviz-category-3: var(--color-teal-600); /** Categorical color 3 of 5 (teal): tells kinds apart (asset classes, e.g. Forex on the watchlist), in RingChart parts and Tag tints. Fixed per kind, never by rank. Validated as a set (CVD and normal-vision separation, 15 Dec 2026). */
+  --color-dataviz-category-4: var(--color-violet-800); /** Categorical color 4 of 5 (violet): tells kinds apart (asset classes, e.g. Indices on the watchlist), in RingChart parts and Tag tints. Fixed per kind, never by rank. Validated as a set (CVD and normal-vision separation, 15 Dec 2026). */
+  --color-dataviz-category-5: var(--color-yellow-800); /** Categorical color 5 of 5 (yellow): tells kinds apart (asset classes, e.g. Crypto on the watchlist), in RingChart parts and Tag tints. Fixed per kind, never by rank. Validated as a set (CVD and normal-vision separation, 15 Dec 2026). */
   --color-status-notification: var(--color-red-600); /** Notification dots and unread counts (bell, nav badge). Not for errors: status/danger stays errors-only. */
   --typography-display-xl-font-family: var(--font-family-display);
   --typography-display-xl-font-size: var(--font-size-40);

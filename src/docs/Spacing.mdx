@@ -49,7 +49,8 @@ export const Corner = ({ brand }) => (
 
 ## Fixed sizes in components
 
-`SideNav` items are `--size-nav-item` (32px) high and the expanded nav is `--size-nav-width` (224px) wide, in every density.
+`SideNav` items are `--size-nav-item` (32px) high and the expanded nav is `--size-nav-width` (224px) wide, in every density;
+a `resizable` nav can be dragged between `--size-nav-min` and `--size-nav-max`. Collapsed, `SideNav` and `SidePanel` are a `--size-rail` (48px) rail.
 
 ## Sizes
 
@@ -62,6 +63,9 @@ export const Corner = ({ brand }) => (
 | `--size-panel-default` | 320px | Side panel width when it opens |
 | `--size-panel-max` | 480px | Widest a side panel can be dragged |
 | `--size-nav-width` | 224px | Expanded SideNav; stays 224px in compact density |
+| `--size-nav-min` | 192px | Narrowest a resizable SideNav can be dragged |
+| `--size-nav-max` | 320px | Widest a resizable SideNav can be dragged |
+| `--size-rail` | 48px | Collapsed SideNav and SidePanel |
 | `--size-nav-item` | 32px | SideNav item height, a comfortable click target; stays 32px in compact |
 
 TextField and Card fill their container up to these widths.

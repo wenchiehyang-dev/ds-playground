@@ -10,15 +10,261 @@
   color: var(--color-text-subtle);
 }
 
-/* --- Table --------------------------------------------------------------------------------------- */
-.pair { text-decoration: none; }
+/* --- Exchange status (SideNav footer) ----------------------------------------------------------- */
+.status {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
 
-.none { color: var(--color-text-subtle); }
+.statusClosed {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  font-family: var(--typography-label-s-font-family);
+  font-size: var(--typography-label-s-font-size);
+  line-height: var(--typography-label-s-line-height);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--typography-label-s-letter-spacing);
+  color: var(--color-text-default);
+}
+
+/* Closed = a neutral dot (open would be the up color, as in FxDashboardV3). */
+.statusDot {
+  width: calc(var(--size-icon) * 0.375); /* 6px */
+  height: calc(var(--size-icon) * 0.375);
+  background: var(--color-text-subtle);
+  border-radius: var(--radius-9999);
+}
+
+.statusTerm {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--typography-label-xs-font-family);
+  font-size: var(--typography-label-xs-font-size);
+  line-height: var(--typography-label-xs-line-height);
+  font-weight: var(--typography-label-xs-font-weight);
+  letter-spacing: var(--typography-label-xs-letter-spacing);
+  color: var(--color-text-subtle);
+}
+
+.statusValue {
+  font-family: var(--typography-data-xs-font-family);
+  font-size: var(--typography-data-xs-font-size);
+  line-height: var(--typography-data-xs-line-height);
+  font-weight: var(--typography-data-xs-font-weight);
+  letter-spacing: var(--typography-data-xs-letter-spacing);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-default);
+}
+
+/* --- Table --------------------------------------------------------------------------------------- */
+.nowrap { white-space: nowrap; }
+
+.toAlert {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  white-space: nowrap;
+}
+
+.level {
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.subtle { color: var(--color-text-subtle); }
+
+/* Symbol cell: logo and tag on one line. */
+.symbol {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  white-space: nowrap;
+}
+
+/* Name and last price: a step bolder than the other cells (medium), so the eye lands on what and how much. */
+.name {
+  font-family: var(--typography-body-m-font-family);
+  font-size: var(--typography-body-m-font-size);
+  line-height: var(--typography-body-m-line-height);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--typography-body-m-letter-spacing);
+  /* Wide enough that the longest names ("US dollar / Japanese yen") take two lines at most in a narrow table. */
+  display: block;
+  min-width: calc(var(--size-icon) * 6.25);
+}
+
+.last {
+  font-family: var(--typography-data-s-font-family);
+  font-size: var(--typography-data-s-font-size);
+  line-height: var(--typography-data-s-line-height);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--typography-data-s-letter-spacing);
+}
+
+/* Market: exchange and quote currency (or contract month), secondary. */
+.market {
+  font-family: var(--typography-label-s-font-family);
+  font-size: var(--typography-label-s-font-size);
+  line-height: var(--typography-label-s-line-height);
+  font-weight: var(--typography-label-s-font-weight);
+  letter-spacing: var(--typography-label-s-letter-spacing);
+  display: inline-flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-8);
+  color: var(--color-text-subtle);
+}
+
+.marketPart { white-space: nowrap; }
+
+.venue {
+  font-family: var(--typography-label-xs-font-family);
+  font-size: var(--typography-label-xs-font-size);
+  line-height: var(--typography-label-xs-line-height);
+  font-weight: var(--typography-label-xs-font-weight);
+  letter-spacing: var(--typography-label-xs-letter-spacing);
+  color: var(--color-text-subtle);
+  white-space: nowrap;
+}
+
+/* --- Biggest move ---------------------------------------------------------------------------------- */
+.biggest {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-32);
+}
+
+.biggestHead {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+}
+
+.biggestName {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* The instrument's name: Label L, medium, so it reads at a glance above the big number. */
+.instrument {
+  font-family: var(--typography-label-l-font-family);
+  font-size: var(--typography-label-l-font-size);
+  line-height: var(--typography-label-l-line-height);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--typography-label-l-letter-spacing);
+  color: var(--color-text-default);
+}
+
+/* --- AI summary ---------------------------------------------------------------------------------- */
+/* Fills the card body, so the disclaimer sits at the bottom of the widget however tall the row is. */
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  min-height: 100%;
+}
+
+.summaryList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Icon, then the point. The icon sits on the first line of text. */
+.summaryPoint {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-12);
+}
+
+.summaryIcon {
+  flex: none;
+  margin-top: calc((var(--typography-body-l-line-height) - var(--size-icon)) / 2);
+  color: var(--color-text-subtle);
+}
+
+/* Body L, medium: the summary reads a step bolder than running text. */
+.summaryText {
+  font-family: var(--typography-body-l-font-family);
+  font-size: var(--typography-body-l-font-size);
+  line-height: var(--typography-body-l-line-height);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--typography-body-l-letter-spacing);
+  color: var(--color-text-default);
+}
+
+.footnote {
+  margin: auto 0 0; /* pinned to the bottom of the widget */
+  font-family: var(--typography-body-xs-font-family);
+  font-size: var(--typography-body-xs-font-size);
+  line-height: var(--typography-body-xs-line-height);
+  font-weight: var(--typography-body-xs-font-weight);
+  letter-spacing: var(--typography-body-xs-letter-spacing);
+  color: var(--color-text-subtle);
+}
+
+/* --- News ---------------------------------------------------------------------------------------- */
+/* Two columns of headlines (2 × 2), one when the widget is too narrow for two. */
+.news {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(max(calc(var(--size-icon) * 11), calc((100% - var(--space-32)) / 2)), 1fr));
+  gap: var(--space-24) var(--space-32);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.newsItem {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.newsMeta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  font-family: var(--typography-label-xs-font-family);
+  font-size: var(--typography-label-xs-font-size);
+  line-height: var(--typography-label-xs-line-height);
+  font-weight: var(--typography-label-xs-font-weight);
+  letter-spacing: var(--typography-label-xs-letter-spacing);
+  color: var(--color-text-subtle);
+}
+
+/* Headline: the link to the article; two lines at most. Two classes, so the viewer's link underline doesn't win. */
+.news .newsLink {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-family: var(--typography-body-m-font-family);
+  font-size: var(--typography-body-m-font-size);
+  line-height: var(--typography-body-m-line-height);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--typography-body-m-letter-spacing);
+  color: var(--color-text-default);
+  text-decoration: none;
+  border-radius: var(--radius-4);
+}
+
+.news .newsLink:hover { text-decoration: underline; }
+
+.newsLink:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--space-4);
+}
 
 /* The sparkline column needs a width: a table cell sizes to its content. 96px, like FxDashboardV3. */
 .trend {
   display: block;
-  width: calc(var(--size-icon) * 6);
+  width: calc(var(--size-icon) * 4.5);
   margin-inline-start: auto;
 }
 
@@ -52,7 +298,7 @@
   gap: var(--space-8);
 }
 
-.alertPair {
+.alertName {
   font-family: var(--typography-label-m-font-family);
   font-size: var(--typography-label-m-font-size);
   line-height: var(--typography-label-m-line-height);

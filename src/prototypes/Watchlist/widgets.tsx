@@ -1,8 +1,21 @@
-import type { ReactNode } from 'react';
-import { Plus } from 'lucide-react';
-import { Badge, Button, Card, Delta, Skeleton, Sparkline, Stat, StateMessage, Table } from 'ds-playground';
-import { CURRENCY_NAMES, formatPct, formatPctPlain, formatRate, type Loadable } from '../FxDashboard/data';
-import { formatDistance, formatLevel, NEAR_PCT, type Alert, type WatchRow } from './data';
+import type { MouseEvent, ReactNode } from 'react';
+import { ArrowUpDown, BellRing, ChartPie, Plus } from 'lucide-react';
+import { Badge, Button, Card, Delta, iconProps, RingChart, Skeleton, Sparkline, Stat, StateMessage, SymbolLogo, Table, Tag } from 'ds-playground';
+import type { Loadable } from '../FxDashboard/data';
+import {
+  formatLevel,
+  formatLevelShort,
+  formatPct,
+  formatPrice,
+  formatVolume,
+  kindCategory,
+  kindLabel,
+  type Alert,
+  type Distribution,
+  type NewsItem,
+  type SummaryPoint,
+  type WatchRow,
+} from './data';
 import styles from './Watchlist.module.css';
 
 // Watchlist widgets: outlined cards (Card, default density) in a flat frame, like FxDashboardV3.
@@ -20,135 +33,250 @@ export function NotReady<T>({ state, onRetry, loading, emptyTitle, emptyDescript
     return (
       <StateMessage
         tone="error"
-        title="Couldn't load rates"
+        title="Couldn't load prices"
         description={state.message}
         action={<Button variant="secondary" size="sm" onClick={onRetry}>Retry</Button>}
       />
     );
   }
   if (state.status === 'empty') {
-    return <StateMessage tone="empty" title={emptyTitle} description={emptyDescription ?? 'The ECB publishes on business days only.'} />;
+    return <StateMessage tone="empty" title={emptyTitle} description={emptyDescription ?? 'Add a symbol to follow it here.'} />;
   }
   return null;
 }
 
-function Widget<T>({ title, actions, state, onRetry, loading, emptyTitle, children }: {
+function Widget<T>({ title, actions, state, onRetry, loading, emptyTitle, emptyDescription, children }: {
   title: string;
   actions?: ReactNode;
   state: Loadable<T>;
   onRetry: () => void;
   loading: ReactNode;
   emptyTitle: string;
+  emptyDescription?: string;
   children: (data: T) => ReactNode;
 }) {
   return (
     <Card title={title} actions={state.status === 'ready' ? actions : undefined} fullWidth>
-      {state.status === 'ready' ? children(state.data) : <NotReady state={state} onRetry={onRetry} loading={loading} emptyTitle={emptyTitle} />}
+      {state.status === 'ready' ? (
+        children(state.data)
+      ) : (
+        <NotReady state={state} onRetry={onRetry} loading={loading} emptyTitle={emptyTitle} emptyDescription={emptyDescription} />
+      )}
     </Card>
   );
 }
 
-/** "0.0123 (+0.84%)": the Stat change line, unsigned absolute change and signed percent. */
+/** "15.20 (+2.42%)": the Stat change line, unsigned absolute change and signed percent. */
 const changeLine = (r: WatchRow) => ({
-  value: `${Math.abs(r.change1d).toFixed(4)} (${formatPct(r.change1dPct)})`,
+  value: `${formatPrice(Math.abs(r.change1d), r.decimals)} (${formatPct(r.change1dPct)})`,
   direction: r.change1dPct > 0 ? ('up' as const) : r.change1dPct < 0 ? ('down' as const) : ('flat' as const),
 });
 
-export const NoAlerts = () => <StateMessage tone="empty" title="No alerts set" description="Set a level on a watched pair to hear when it gets close." />;
+export const NoAlerts = () => <StateMessage tone="empty" title="No alerts set" description="Set a price level on a symbol to hear when it gets close." />;
 
 export const StatusBadge = ({ alert }: { alert?: Alert }) =>
   alert?.status === 'triggered' ? <Badge variant="neutral">Triggered</Badge> : alert?.status === 'near' ? <Badge variant="neutral">Near</Badge> : null;
 
+/** Logo and tag: how a symbol is shown in the table. */
+const SymbolMark = ({ row }: { row: Pick<WatchRow, 'symbol' | 'logo' | 'kind'> }) => (
+  <span className={styles.symbol}>
+    <SymbolLogo symbol={row.symbol} {...row.logo} />
+    <Tag category={kindCategory(row.kind)}>{row.symbol}</Tag>
+  </span>
+);
+
+const SINGULAR = { stock: 'Stock', index: 'Index', future: 'Future', forex: 'Forex', crypto: 'Crypto' } as const;
+
 // --- Headline: the biggest move today -----------------------------------------------------------
 
-export function BiggestMove({ state, onRetry }: { state: Loadable<WatchRow[]>; onRetry: () => void }) {
+export function BiggestMove({ state, onRetry }: { state: Loadable<WatchRow>; onRetry: () => void }) {
   return (
-    <Widget title="Biggest move today" state={state} onRetry={onRetry} loading={<Skeleton lines={2} label="Loading moves" />} emptyTitle="No moves yet">
-      {(rows) => <Stat label={rows[0].pair} value={formatRate(rows[0].rate)} change={changeLine(rows[0])} size="lg" />}
-    </Widget>
-  );
-}
-
-// --- The open alert nearest to its level ----------------------------------------------------------
-
-type AlertRows = Loadable<(WatchRow & { alert: Alert })[]>;
-
-export function ClosestAlert({ state, onRetry }: { state: AlertRows; onRetry: () => void }) {
-  return (
-    <Widget title="Closest to an alert" state={state} onRetry={onRetry} loading={<Skeleton lines={2} label="Loading alerts" />} emptyTitle="No rates yet">
-      {(rows) => {
-        if (!rows.length) return <NoAlerts />;
-        const open = rows.find((r) => r.alert.status !== 'triggered');
-        if (!open) return <StateMessage tone="empty" title="No open alerts" description="Every alert has reached its level." />;
-        return <Stat label={`${open.pair} · distance to ${formatRate(open.alert.level)}`} value={formatPctPlain(open.alert.distancePct)} />;
+    <Widget title="Biggest move today" state={state} onRetry={onRetry} loading={<Skeleton lines={3} label="Loading moves" />} emptyTitle="Nothing watched yet">
+      {(top) => {
+        return (
+          <div className={styles.biggest}>
+            <div className={styles.biggestHead}>
+              <SymbolLogo symbol={top.symbol} {...top.logo} />
+              <div className={styles.biggestName}>
+                <span className={styles.instrument}>{top.name}</span>
+                <span className={styles.venue}>{SINGULAR[top.kind]} · {top.venue}</span>
+              </div>
+              <Tag category={kindCategory(top.kind)}>{top.symbol}</Tag>
+            </div>
+            <Stat label="Last price" value={formatPrice(top.price, top.decimals)} change={changeLine(top)} size="lg" />
+          </div>
+        );
       }}
     </Widget>
   );
 }
 
-// --- Alert counts: triggered, and near their level ------------------------------------------------
+// --- Symbol distribution by asset class ------------------------------------------------------------
 
-export function AlertCount({ status, state, onRetry }: { status: 'triggered' | 'near'; state: AlertRows; onRetry: () => void }) {
+export function SymbolDistribution({ state, onRetry }: { state: Loadable<Distribution>; onRetry: () => void }) {
   return (
     <Widget
-      title={status === 'triggered' ? 'Triggered alerts' : 'Near an alert'}
+      title="Symbol distribution"
       state={state}
       onRetry={onRetry}
-      loading={<Skeleton lines={2} label="Loading alerts" />}
-      emptyTitle="No rates yet"
+      loading={<Skeleton variant="block" height={144} label="Loading distribution" />}
+      emptyTitle="Nothing watched yet"
     >
-      {(rows) => !rows.length ? <NoAlerts /> : (
-        <Stat
-          label={status === 'triggered' ? `of ${rows.length} alerts` : `within ${NEAR_PCT.toFixed(2)}% of the level`}
-          value={String(rows.filter((r) => r.alert.status === status).length)}
+      {(parts) => (
+        <RingChart
+          size={144}
+          label="Watched symbols by asset class"
+          segments={parts.map((p) => ({ label: p.label, value: p.count, category: p.category }))}
+          centerValue={String(parts.reduce((s, p) => s + p.count, 0))}
+          centerLabel="symbols"
         />
       )}
     </Widget>
   );
 }
 
-// --- Every watched pair --------------------------------------------------------------------------
+// --- AI summary (mock: written from the numbers) -------------------------------------------------
+
+/** What each summary point is about: the day's moves, the asset classes, the alert levels. */
+const TOPIC_ICON = { moves: ArrowUpDown, classes: ChartPie, alerts: BellRing } as const;
+
+export function AiSummary({ state, onRetry }: { state: Loadable<SummaryPoint[]>; onRetry: () => void }) {
+  return (
+    <Widget
+      title="AI summary"
+      actions={<Badge variant="neutral">Beta</Badge>}
+      state={state}
+      onRetry={onRetry}
+      loading={<Skeleton lines={5} label="Writing summary" />}
+      emptyTitle="Nothing to summarize"
+    >
+      {(points) => (
+        <div className={styles.summary}>
+          <ul className={styles.summaryList}>
+            {points.map((p) => {
+              const Icon = TOPIC_ICON[p.topic];
+              return (
+                <li key={p.topic} className={styles.summaryPoint}>
+                  <Icon {...iconProps} className={styles.summaryIcon} />
+                  <span className={styles.summaryText}>{p.text}</span>
+                </li>
+              );
+            })}
+          </ul>
+          <p className={styles.footnote}>From sample prices, close 14 Dec 2026. AI summaries can be wrong. Not investment advice.</p>
+        </div>
+      )}
+    </Widget>
+  );
+}
+
+// --- News about watched symbols ------------------------------------------------------------------
+
+/** Mock: the articles don't exist, so a link only shows where reading would start. */
+const noNavigation = (event: MouseEvent<HTMLAnchorElement>) => event.preventDefault();
+
+export function News({ state, onRetry }: { state: Loadable<NewsItem[]>; onRetry: () => void }) {
+  return (
+    <Widget
+      title="News"
+      actions={<Button variant="ghost" size="sm">View all</Button>}
+      state={state}
+      onRetry={onRetry}
+      loading={<Skeleton lines={8} label="Loading news" />}
+      emptyTitle="No news yet"
+      emptyDescription="Headlines about your symbols show up here."
+    >
+      {(items) => (
+        <ul className={styles.news} aria-label="Latest news about watched symbols">
+          {items.slice(0, 4).map((n) => (
+            <li key={n.id} className={styles.newsItem}>
+              <span className={styles.newsMeta}>
+                <SymbolLogo symbol={n.symbol} {...n.logo} />
+                {n.when} · {n.source}
+              </span>
+              <a className={styles.newsLink} href={`#news-${n.id}`} onClick={noNavigation}>
+                {n.headline}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </Widget>
+  );
+}
+
+// --- Every watched symbol, grouped by asset class ---------------------------------------------------
 
 export function WatchTable({ state, onRetry }: { state: Loadable<WatchRow[]>; onRetry: () => void }) {
   return (
     <Widget
-      title={state.status === 'ready' ? `Watched pairs · ${state.data.length}` : 'Watched pairs'}
-      actions={<Button size="sm" icon={Plus}>Add pair</Button>}
+      title={state.status === 'ready' ? `Watchlist · ${state.data.length}` : 'Watchlist'}
+      actions={<Button icon={Plus}>Add symbol</Button>}
       state={state}
       onRetry={onRetry}
-      loading={<Skeleton lines={10} label="Loading watchlist" />}
-      emptyTitle="No rates yet"
+      loading={<Skeleton lines={16} label="Loading watchlist" />}
+      emptyTitle="Nothing watched yet"
     >
       {(rows) => (
         <Table<WatchRow>
-          caption="Watched pairs, biggest 1-day move first: rate, 1-day and 30-day change, 30-day trend, alert level, distance to it and alert status"
+          caption="Watched symbols grouped by asset class, biggest 1-day move first in each group: market, last price, change, change in percent, volume, 30-day trend and alert level. Groups can be collapsed; columns can be reordered with Alt and the arrow keys."
           rows={rows}
-          getRowKey={(r) => r.code}
+          getRowKey={(r) => r.symbol}
+          groupBy={(r) => kindLabel(r.kind)}
+          collapsibleGroups
+          reorderable
+          rowHeight="tall"
           columns={[
-            { key: 'pair', header: 'Pair', render: (r) => <abbr title={`Euro / ${CURRENCY_NAMES[r.code]}`} className={styles.pair}>{r.pair}</abbr>, sortValue: (r) => r.pair },
-            { key: 'rate', header: 'Rate', align: 'end', render: (r) => formatRate(r.rate), sortValue: (r) => r.rate },
-            { key: 'd1', header: '1D', align: 'end', render: (r) => <Delta value={r.change1d} format="number" percentChange={r.change1dPct} />, sortValue: (r) => Math.abs(r.change1dPct) },
-            { key: 'd30', header: '30D', align: 'end', render: (r) => <Delta value={r.change30dPct} />, sortValue: (r) => r.change30dPct },
+            { key: 'symbol', header: 'Symbol', render: (r) => <SymbolMark row={r} />, sortValue: (r) => r.symbol },
+            { key: 'name', header: 'Name', render: (r) => <span className={styles.name}>{r.name}</span>, sortValue: (r) => r.name },
+            {
+              key: 'market',
+              header: 'Market',
+              // Each part stays whole ("Euronext Amsterdam"), so a narrow table breaks only between parts.
+              render: (r) => (
+                <span className={styles.market}>
+                  {r.venue.split(' · ').map((part, i) => (
+                    <span key={part} className={styles.marketPart}>{i > 0 ? `· ${part}` : part}</span>
+                  ))}
+                </span>
+              ),
+              sortValue: (r) => r.venue,
+            },
+            { key: 'price', header: 'Last', align: 'end', render: (r) => <span className={styles.last}>{formatPrice(r.price, r.decimals)}</span>, sortValue: (r) => r.price },
+            { key: 'chg', header: 'Chg', align: 'end', render: (r) => <Delta value={r.change1d} format="number" decimals={r.decimals} />, sortValue: (r) => r.change1d },
+            { key: 'chgPct', header: 'Chg%', align: 'end', render: (r) => <Delta value={r.change1dPct} />, sortValue: (r) => r.change1dPct },
+            {
+              key: 'volume',
+              header: 'Volume',
+              align: 'end',
+              render: (r) => <span className={r.volume === undefined ? styles.subtle : undefined}>{formatVolume(r.volume)}</span>,
+              sortValue: (r) => r.volume ?? -1,
+            },
             {
               key: 'trend',
               header: '30D trend',
               align: 'end',
-              // Colored by the 30-day change (the 30D column), with a dotted line where the 30 days started.
+              // Colored by the 30-day change, with a dotted line where the 30 days started.
               render: (r) => (
                 <span className={styles.trend}>
-                  <Sparkline points={r.points30} label={`${r.pair}, last 30 days`} height={14} tone="change" baseline />
+                  <Sparkline points={r.points30} label={`${r.name}, last 30 days, ${formatPct(r.change30dPct)}`} height={16} tone="change" baseline />
                 </span>
               ),
+              sortValue: (r) => r.change30dPct,
             },
-            { key: 'alert', header: 'Alert', align: 'end', render: (r) => (r.alert ? formatLevel(r.alert) : <span className={styles.none}>None</span>) },
             {
-              key: 'to',
-              header: 'To alert',
+              key: 'alert',
+              header: 'Alert',
               align: 'end',
-              render: (r) => (r.alert ? formatDistance(r.alert) : <span className={styles.none}>–</span>),
-              sortValue: (r) => r.alert?.distancePct ?? Number.POSITIVE_INFINITY,
+              render: (r) =>
+                r.alert ? (
+                  <abbr title={formatLevel(r.alert, r.decimals)} className={styles.level}>{formatLevelShort(r.alert, r.decimals)}</abbr>
+                ) : (
+                  <span className={styles.subtle}>None</span>
+                ),
+              // Nearest level first; symbols without an alert last.
+              sortValue: (r) => r.alert?.distancePct ?? Number.MAX_VALUE,
             },
-            { key: 'status', header: 'Status', render: (r) => <StatusBadge alert={r.alert} /> },
           ]}
         />
       )}

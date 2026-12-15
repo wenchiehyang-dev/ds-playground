@@ -9,7 +9,13 @@
   white-space: nowrap;
 }
 
-.arrow { font-size: 0.75em; } /* relative to the surrounding text size */
+/* Smaller than the figures (relative to the surrounding text size) and centered on them, not sitting on the
+   baseline. align-self keeps it out of baseline alignment, so the Delta still lines up with text beside it. */
+.arrow {
+  align-self: center;
+  font-size: 0.75em;
+  line-height: 1;
+}
 
 .up { color: var(--color-change-up); }
 .down { color: var(--color-change-down); }

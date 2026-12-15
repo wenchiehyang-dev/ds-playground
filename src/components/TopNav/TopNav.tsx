@@ -28,7 +28,7 @@ export type TopNavProps = {
 
 /**
  * The product's top bar, for `AppShell`'s `topBar`: optional product name (and mark), top-level section links as
- * tabs, then search and actions on the right. One row, 40px high in every density, never scrolls.
+ * tabs, then search and actions on the right. One row, 56px high in every density, never scrolls.
  * Links are page links, not an ARIA tablist: buttons with `aria-current="page"` on the active one. Subtle text;
  * the active one in `--color-border-focus` with a 2px underline at the bar's bottom edge.
  */

@@ -99,7 +99,7 @@
 
 .handle:focus-visible { outline: none; }
 
-/* Collapsed: a slim rail (`--size-rail`, 24px, same as a collapsed SideNav) with one button. */
+/* Collapsed: a slim rail (`--size-rail`, 48px, same as a collapsed SideNav) with one button. */
 .rail {
   display: flex;
   flex-direction: column;

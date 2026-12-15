@@ -1,11 +1,11 @@
-/* One row, 40px high: [product] | link tabs (full bar height) | search + actions (right).
-   The height is a size (--size-nav-item x 1.25), not the density scale, like SideNav items. */
+/* One row, 56px high: [product] | link tabs (full bar height) | search + actions (right).
+   The height is a size (--size-nav-item x 1.75), not the density scale, like SideNav items. */
 .bar {
   display: flex;
   align-items: stretch;
   gap: var(--space-32);
   box-sizing: border-box;
-  height: calc(var(--size-nav-item) * 1.25);
+  height: calc(var(--size-nav-item) * 1.75);
   min-width: 0;
   padding: 0 var(--space-24);
   color: var(--color-text-default);

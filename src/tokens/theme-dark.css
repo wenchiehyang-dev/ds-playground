@@ -20,6 +20,11 @@
   --color-change-down: var(--color-red-400); /** Dark theme. Price change values only (down), with ▼ or −. */
   --color-dataviz-grid: var(--color-neutral-700); /** Dark theme. Chart gridlines. */
   --color-dataviz-muted: var(--color-neutral-500); /** Dark theme. Secondary chart series. */
+  --color-dataviz-category-1: var(--color-blue-500); /** Dark theme. Categorical color 1 of 5 (blue): tells kinds apart (asset classes, e.g. Stocks on the watchlist), in RingChart parts and Tag tints. Fixed per kind, never by rank. Validated as a set (CVD and normal-vision separation, 15 Dec 2026). */
+  --color-dataviz-category-2: var(--color-orange-700); /** Dark theme. Categorical color 2 of 5 (orange): tells kinds apart (asset classes, e.g. Futures on the watchlist), in RingChart parts and Tag tints. Fixed per kind, never by rank. Validated as a set (CVD and normal-vision separation, 15 Dec 2026). */
+  --color-dataviz-category-3: var(--color-teal-600); /** Dark theme. Categorical color 3 of 5 (teal): tells kinds apart (asset classes, e.g. Forex on the watchlist), in RingChart parts and Tag tints. Fixed per kind, never by rank. Validated as a set (CVD and normal-vision separation, 15 Dec 2026). */
+  --color-dataviz-category-4: var(--color-violet-700); /** Dark theme. Categorical color 4 of 5 (violet): tells kinds apart (asset classes, e.g. Indices on the watchlist), in RingChart parts and Tag tints. Fixed per kind, never by rank. Validated as a set (CVD and normal-vision separation, 15 Dec 2026). */
+  --color-dataviz-category-5: var(--color-yellow-600); /** Dark theme. Categorical color 5 of 5 (yellow): tells kinds apart (asset classes, e.g. Crypto on the watchlist), in RingChart parts and Tag tints. Fixed per kind, never by rank. Validated as a set (CVD and normal-vision separation, 15 Dec 2026). */
   --color-status-notification: var(--color-red-400); /** Dark theme. Notification dots and unread counts. */
   --shadow-raised: 0px 0px 0px 1px var(--color-alpha-white-6); /** Dark theme. A 1px hairline ring instead of a shadow. Depth comes from surface/page vs surface/default. */
 }

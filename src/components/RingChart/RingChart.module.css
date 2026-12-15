@@ -1,0 +1,104 @@
+/* Ring beside its labeled list; the list wraps under the ring when there is no room. */
+.figure {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-24);
+  margin: 0;
+  color: var(--color-text-default);
+}
+
+.ring {
+  position: relative;
+  flex: none;
+}
+
+.ring svg { display: block; }
+
+.track { stroke: var(--color-dataviz-grid); }
+
+/* Categorical colors 1–5 (fixed per kind via `category`), then muted for a 6th "Other" part. */
+.tone1 { --ring-tone: var(--color-dataviz-category-1); }
+.tone2 { --ring-tone: var(--color-dataviz-category-2); }
+.tone3 { --ring-tone: var(--color-dataviz-category-3); }
+.tone4 { --ring-tone: var(--color-dataviz-category-4); }
+.tone5 { --ring-tone: var(--color-dataviz-category-5); }
+.tone6 { --ring-tone: var(--color-dataviz-muted); }
+
+.arc { stroke: var(--ring-tone); }
+
+.center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.centerValue {
+  font-family: var(--typography-data-m-font-family);
+  font-size: var(--typography-data-m-font-size);
+  line-height: var(--typography-data-m-line-height);
+  font-weight: var(--typography-data-m-font-weight);
+  letter-spacing: var(--typography-data-m-letter-spacing);
+  font-variant-numeric: tabular-nums;
+}
+
+.centerLabel {
+  font-family: var(--typography-label-xs-font-family);
+  font-size: var(--typography-label-xs-font-size);
+  line-height: var(--typography-label-xs-line-height);
+  font-weight: var(--typography-label-xs-font-weight);
+  letter-spacing: var(--typography-label-xs-letter-spacing);
+  color: var(--color-text-subtle);
+}
+
+.list {
+  display: grid;
+  flex: 0 1 auto;
+  grid-template-columns: auto auto auto auto; /* swatch, label, value, share: each value sits right after its label */
+  align-items: center;
+  column-gap: var(--space-12);
+  row-gap: var(--space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Each item spans the list's 4 columns, so values and shares line up across items. */
+.item {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: center;
+}
+
+.swatch {
+  margin-inline-end: calc(-1 * var(--space-4)); /* the swatch hugs its label */
+  width: calc(var(--size-icon) * 0.5);
+  height: calc(var(--size-icon) * 0.5);
+  background: var(--ring-tone);
+  border-radius: var(--radius-9999);
+}
+
+.itemLabel {
+  font-family: var(--typography-label-s-font-family);
+  font-size: var(--typography-label-s-font-size);
+  line-height: var(--typography-label-s-line-height);
+  font-weight: var(--typography-label-s-font-weight);
+  letter-spacing: var(--typography-label-s-letter-spacing);
+}
+
+.itemValue,
+.itemShare {
+  text-align: end;
+  font-family: var(--typography-data-xs-font-family);
+  font-size: var(--typography-data-xs-font-size);
+  line-height: var(--typography-data-xs-line-height);
+  font-weight: var(--typography-data-xs-font-weight);
+  letter-spacing: var(--typography-data-xs-letter-spacing);
+  font-variant-numeric: tabular-nums;
+}
+
+.itemShare { color: var(--color-text-subtle); }
