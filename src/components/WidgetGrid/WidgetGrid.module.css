@@ -54,6 +54,23 @@
   .subgrid > .span1, .subgrid > .span2, .subgrid > .span3 { grid-column: span 6; }
 }
 
+/* spanMedium: an item's own width on a medium grid only (720–960px), over the defaults above (two classes, so it
+   also wins over the subgrid rule). Under 720px the narrow rules below apply again. */
+@container widget-grid (720px < width <= 960px) {
+  .item.medium1 { grid-column: span 1; }
+  .item.medium2 { grid-column: span 2; }
+  .item.medium3 { grid-column: span 3; }
+  .item.medium4 { grid-column: span 4; }
+  .item.medium5 { grid-column: span 5; }
+  .item.medium6 { grid-column: span 6; }
+  .item.medium7 { grid-column: span 7; }
+  .item.medium8 { grid-column: span 8; }
+  .item.medium9 { grid-column: span 9; }
+  .item.medium10 { grid-column: span 10; }
+  .item.medium11 { grid-column: span 11; }
+  .item.medium12 { grid-column: span 12; }
+}
+
 /* Narrow grid: 720px = where a 4-column tile gets too small; tiles go 2 per row, wider items full width. */
 @container widget-grid (max-width: 720px) {
   .span1, .span2, .span3 { grid-column: span 6; }

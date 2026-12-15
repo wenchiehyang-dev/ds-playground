@@ -27,7 +27,8 @@ and gives Claude its component docs.
    pickers in the top bar, and check all four combinations. Some prototypes open in dark by
    default (e.g. the market dashboard). In Storybook, the toolbar has the same Brand and Theme
    switches.
-   If the screen has states (loading, error, empty), the State picker shows them.
+   If the screen has states (loading, error, empty), open them from the links on http://localhost:5173
+   or the URL (`#/<slug>/loading`).
 6. Review it as a designer: wrong component? invented prop? raw values? missing component it
    should have flagged? Note it in LEARNINGS.md. That list becomes the comparison table.
 

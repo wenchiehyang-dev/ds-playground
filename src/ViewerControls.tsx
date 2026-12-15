@@ -2,7 +2,7 @@ import { useContext, useLayoutEffect } from 'react';
 import { ViewerContext } from './viewerContext';
 
 /**
- * The prototype viewer's controls (prototype, state, brand, theme) inside a screen: put it at the top of the
+ * The prototype viewer's controls (prototype, brand, theme) inside a screen: put it at the top of the
  * `SideNav` footer. While it is shown, the viewer hides its top bar, so the screen gets the whole window.
  * Not part of the design system and not part of the product: it renders nothing outside the viewer.
  */

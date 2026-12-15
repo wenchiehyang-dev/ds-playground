@@ -106,3 +106,30 @@ export const Narrow: Story = {
     </div>
   ),
 };
+
+/**
+ * Medium grid (720–960px wide) with `spanMedium`: a narrow headline stack (4) beside a text widget (8), then a
+ * full-width list. Without `spanMedium`, a 4-column item would take all 12 here. At 1920 the same items use `span`.
+ */
+export const MediumSpans: Story = {
+  render: (args) => (
+    <div style={{ width: 860 }}>
+      <WidgetGrid {...args}>
+        <WidgetGrid.Item span={3} spanMedium={4} subgrid>
+          <WidgetGrid.Item span={3} spanMedium={4}>
+            <Widget title="Headline number" />
+          </WidgetGrid.Item>
+          <WidgetGrid.Item span={3} spanMedium={4}>
+            <Widget title="Breakdown" />
+          </WidgetGrid.Item>
+        </WidgetGrid.Item>
+        <WidgetGrid.Item span={4} spanMedium={8}>
+          <Widget title="Summary" />
+        </WidgetGrid.Item>
+        <WidgetGrid.Item span={5} spanMedium={12}>
+          <Widget title="News" />
+        </WidgetGrid.Item>
+      </WidgetGrid>
+    </div>
+  ),
+};

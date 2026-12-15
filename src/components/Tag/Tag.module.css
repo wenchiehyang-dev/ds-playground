@@ -1,0 +1,35 @@
+.tag {
+  /* Neutral: the text color at 12%, so it shows on any surface in both themes (surface-subtle can equal the page). */
+  --tag-tint: color-mix(in srgb, var(--color-text-default) 12%, transparent);
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  padding: var(--space-8) var(--space-12);
+  font-family: var(--typography-data-xs-font-family);
+  font-size: var(--typography-data-xs-font-size);
+  line-height: var(--typography-data-xs-line-height);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--typography-data-xs-letter-spacing);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--color-text-default);
+  background: var(--tag-tint);
+  border-radius: var(--radius-control);
+}
+
+/* Small: less room around the same text (19px high in compact), for table rows. */
+.sm { padding: var(--space-4) var(--space-8); }
+
+/* The categorical color at 32% over the raised surface (white in light, a lighter gray in dark): it stands out from
+   the page in both themes (at least 1.3:1) and the text keeps at least 9:1. */
+.category1,
+.category2,
+.category3,
+.category4,
+.category5 { background: color-mix(in srgb, var(--tag-category) 32%, var(--color-surface-raised)); }
+
+.category1 { --tag-category: var(--color-dataviz-category-1); }
+.category2 { --tag-category: var(--color-dataviz-category-2); }
+.category3 { --tag-category: var(--color-dataviz-category-3); }
+.category4 { --tag-category: var(--color-dataviz-category-4); }
+.category5 { --tag-category: var(--color-dataviz-category-5); }

@@ -23,3 +23,6 @@ export * from './Avatar/Avatar';
 export * from './Textarea/Textarea';
 export * from './Flag/Flag';
 export * from './StackedBar/StackedBar';
+export * from './Tag/Tag';
+export * from './SymbolLogo/SymbolLogo';
+export * from './RingChart/RingChart';

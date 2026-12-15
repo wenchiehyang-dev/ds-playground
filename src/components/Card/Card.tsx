@@ -1,9 +1,15 @@
 import type { HTMLAttributes, ReactNode } from 'react';
+import { iconProps, type IconComponent } from '../icons';
 import styles from './Card.module.css';
 
 export type CardProps = Omit<HTMLAttributes<HTMLElement>, 'title'> & {
-  /** Heading at the top of the card. */
+  /**
+   * Heading at the top of the card. Can hold a small `Badge` after the text (e.g. "Beta"): the title lays its parts
+   * out in a row with a gap.
+   */
   title?: ReactNode;
+  /** A lucide icon before the title, e.g. `Sparkles` to mark AI-written content. Decorative (the title names the card). */
+  icon?: IconComponent;
   /** Optional row under the content, e.g. actions. */
   footer?: ReactNode;
   /** Optional slot top-right, next to the title: small buttons, a segmented filter, a menu. */
@@ -21,7 +27,8 @@ export type CardProps = Omit<HTMLAttributes<HTMLElement>, 'title'> & {
 };
 
 /**
- * Groups related content on a surface. Optional `title`, `actions` (top-right) and `footer`.
+ * Groups related content on a surface. Optional `title` (with an `icon` before it), `actions` (top-right, e.g. a
+ * "More actions" icon button) and `footer`.
  * Corners use `--radius-card` (Brand A soft 12px, Brand B sharp 4px); the outline is `--color-border-default`
  * (a 12% white line in dark). Padding and the title-to-content gap are both `--space-24`.
  * Grows to fill its container up to `--size-card-max-width`; pass `fullWidth` to drop that limit.
@@ -30,6 +37,7 @@ export type CardProps = Omit<HTMLAttributes<HTMLElement>, 'title'> & {
  */
 export function Card({
   title,
+  icon: Icon,
   footer,
   actions,
   fullWidth = false,
@@ -55,7 +63,12 @@ export function Card({
     >
       {(title || actions) && (
         <div className={styles.header}>
-          {title && <h3 className={styles.title}>{title}</h3>}
+          {title && (
+            <h3 className={styles.title}>
+              {Icon && <Icon {...iconProps} className={styles.icon} />}
+              {title}
+            </h3>
+          )}
           {actions && <div className={styles.actions}>{actions}</div>}
         </div>
       )}

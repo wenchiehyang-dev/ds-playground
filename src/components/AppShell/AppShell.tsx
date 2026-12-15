@@ -61,15 +61,18 @@ export function AppShell({ topBar, frame = 'cards', nav, header, panel, children
 export type AppShellHeaderProps = {
   /** Page title: the screen's one `h1`. */
   title: ReactNode;
-  /** Title size: sm = Display S (default, a slim bar over cards). md = Display M, lg = Display L: a flat page, where the title alone marks the page. */
-  size?: 'sm' | 'md' | 'lg';
+  /**
+   * Title size: sm = Display S (default, a slim bar over cards). md = Display M, lg = Display L, xl = Display XL:
+   * a flat page, where the title alone marks the page.
+   */
+  size?: 'sm' | 'md' | 'lg' | 'xl';
   /** Optional one line of context after the title, e.g. data source and as-of date. Body XS, subtle. */
   meta?: ReactNode;
   /** Optional controls on the right, e.g. a search field or a small button. */
   actions?: ReactNode;
 };
 
-/** Top bar for `AppShell`'s `header`: title (Heading level 1, `size` sm or md), optional `meta` text and `actions` on the right. */
+/** Top bar for `AppShell`'s `header`: title (Heading level 1, `size` sm to xl), optional `meta` text and `actions` on the right. */
 function AppShellHeader({ title, size = 'sm', meta, actions }: AppShellHeaderProps) {
   return (
     <div className={styles.headerBar}>

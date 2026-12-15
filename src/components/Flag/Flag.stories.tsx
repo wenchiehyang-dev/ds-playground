@@ -7,7 +7,7 @@ const meta = {
   parameters: { layout: 'centered' },
   args: { country: 'FR', label: 'France' },
   argTypes: {
-    country: { control: 'inline-radio', options: ['DE', 'FR', 'IT', 'BE', 'ES'] },
+    country: { control: 'inline-radio', options: ['DE', 'FR', 'IT', 'BE', 'ES', 'EU', 'US', 'GB', 'CH', 'JP', 'DK'] },
     label: { control: 'text', description: 'Accessible name. Leave out when the country name is written next to the flag.' },
   },
 } satisfies Meta<typeof Flag>;
@@ -21,7 +21,7 @@ export const Default: Story = {};
 export const All: Story = {
   render: () => (
     <div style={{ display: 'flex', gap: 8 }}>
-      {(['DE', 'FR', 'IT', 'BE', 'ES'] as const).map((c) => (
+      {(['DE', 'FR', 'IT', 'BE', 'ES', 'EU', 'US', 'GB', 'CH', 'JP', 'DK'] as const).map((c) => (
         <Flag key={c} country={c} label={c} />
       ))}
     </div>

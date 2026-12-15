@@ -3,11 +3,15 @@
 //                                                   plus hand-added shared tokens from extra)
 //   src/tokens/brand-a.css     -> [data-brand="a"] (semantic tokens as var(--primitive))
 //   src/tokens/brand-b.css     -> [data-brand="b"]
-//   src/tokens/theme-dark.css          -> [data-brand][data-theme="dark"]      (shared dark overrides + color-scheme)
-//   src/tokens/theme-dark-brand-a.css  -> [data-brand="a"][data-theme="dark"]
-//   src/tokens/theme-dark-brand-b.css  -> [data-brand="b"][data-theme="dark"]
+//   src/tokens/theme-dark.css          -> [data-brand]:is([data-theme="dark"], [data-theme="glow"])  (shared dark overrides + color-scheme)
+//   src/tokens/theme-dark-brand-a.css  -> [data-brand="a"]:is([data-theme="dark"], [data-theme="glow"])
+//   src/tokens/theme-dark-brand-b.css  -> [data-brand="b"]:is([data-theme="dark"], [data-theme="glow"])
+//   src/tokens/theme-glow.css          -> [data-brand][data-theme="glow"]     (glow = dark + page glow + frosted widgets)
+//   src/tokens/theme-glow-brand-a.css  -> [data-brand="a"][data-theme="glow"]
+//   src/tokens/theme-glow-brand-b.css  -> [data-brand="b"][data-theme="glow"]
 //   src/tokens/density-compact.css     -> [data-density="compact"]          (sizes and spacing ~2/3, opt-in per screen)
-// Dark selectors have two attributes, so they beat the light :root / [data-brand] values.
+// Dark and glow selectors have two attributes, so they beat the light :root / [data-brand] values; glow files come
+// after the dark ones in index.css, so on a glow page they win where both set a token.
 // Run with: npm run tokens
 import fs from 'node:fs';
 import StyleDictionary from 'style-dictionary';
@@ -28,6 +32,13 @@ const DARK_BRANDS = {
   a: 'tokens/hand/theme-dark-brand-a.tokens.json',
   b: 'tokens/hand/theme-dark-brand-b.tokens.json',
 };
+// Glow theme: the dark theme (its files apply to glow too) plus its own overrides, shared and per brand.
+const GLOW = 'tokens/hand/theme-glow.tokens.json';
+const GLOW_BRANDS = {
+  a: 'tokens/hand/theme-glow-brand-a.tokens.json',
+  b: 'tokens/hand/theme-glow-brand-b.tokens.json',
+};
+const DARK_OR_GLOW = ':is([data-theme="dark"], [data-theme="glow"])';
 
 const fromFiles = (files) => (token) => files.includes(token.filePath);
 
@@ -95,15 +106,19 @@ async function buildDark(file, destination, selector) {
   }).buildAllPlatforms();
 }
 
-await buildDark(DARK, 'theme-dark.css', '[data-brand][data-theme="dark"]');
+await buildDark(DARK, 'theme-dark.css', `[data-brand]${DARK_OR_GLOW}`);
 // Native controls (select, checkbox, scrollbars) follow the theme.
 const darkCss = 'src/tokens/theme-dark.css';
 fs.writeFileSync(
   darkCss,
-  fs.readFileSync(darkCss, 'utf8').replace('[data-brand][data-theme="dark"] {\n', '[data-brand][data-theme="dark"] {\n  color-scheme: dark;\n'),
+  fs.readFileSync(darkCss, 'utf8').replace(`[data-brand]${DARK_OR_GLOW} {\n`, `[data-brand]${DARK_OR_GLOW} {\n  color-scheme: dark;\n`),
 );
 for (const [brand, file] of Object.entries(DARK_BRANDS)) {
-  await buildDark(file, `theme-dark-brand-${brand}.css`, `[data-brand="${brand}"][data-theme="dark"]`);
+  await buildDark(file, `theme-dark-brand-${brand}.css`, `[data-brand="${brand}"]${DARK_OR_GLOW}`);
+}
+await buildDark(GLOW, 'theme-glow.css', '[data-brand][data-theme="glow"]');
+for (const [brand, file] of Object.entries(GLOW_BRANDS)) {
+  await buildDark(file, `theme-glow-brand-${brand}.css`, `[data-brand="${brand}"][data-theme="glow"]`);
 }
 
 // Compact density: hand-written px values only (no references), so it builds from its own file.
@@ -121,4 +136,4 @@ await new StyleDictionary({
   },
 }).buildAllPlatforms();
 
-console.log('built src/tokens/{primitives,brand-a,brand-b,theme-dark,theme-dark-brand-a,theme-dark-brand-b,density-compact}.css');
+console.log('built src/tokens/{primitives,brand-a,brand-b,theme-dark,theme-dark-brand-a,theme-dark-brand-b,theme-glow,theme-glow-brand-a,theme-glow-brand-b,density-compact}.css');

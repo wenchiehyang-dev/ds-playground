@@ -1,0 +1,67 @@
+/* The same 24px circle and control ring as Flag, so flags and symbol logos can share a column. */
+.logo {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: calc(var(--size-icon) * 1.5);
+  height: calc(var(--size-icon) * 1.5);
+  font-family: var(--typography-label-xs-font-family);
+  font-size: var(--typography-label-xs-font-size);
+  line-height: 1;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0;
+  color: var(--color-text-default);
+  background: var(--color-surface-subtle);
+  border: var(--border-width-default) solid var(--color-border-control);
+  border-radius: var(--radius-9999);
+  user-select: none;
+}
+
+/* Logos keep their own brand colors, so they sit on a fixed white plate (like a flag, not themed). */
+.plate {
+  overflow: hidden;
+  background: var(--color-neutral-0);
+}
+
+.image {
+  display: block;
+  width: 86%; /* a wordmark (ASML, LVMH) gets as much of the circle's width as it can */
+  height: 86%;
+  object-fit: contain;
+}
+
+/* A currency pair: base flag top-left, quote flag bottom-right on top of it, in the same 24px box. */
+.pair {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: calc(var(--size-icon) * 1.5);
+  height: calc(var(--size-icon) * 1.5);
+}
+
+.pair .base,
+.pair .quote {
+  position: absolute;
+  width: var(--size-icon);
+  height: var(--size-icon);
+}
+
+.pair .base { top: 0; left: 0; }
+
+.pair .quote { right: 0; bottom: 0; }
+
+/* Large: 30px (the icon size x 1.875), for table rows; a pair's flags grow with it (20px each). Also sizes a single
+   Flag, which gets this class from SymbolLogo. */
+.lg,
+.pair.lg {
+  width: calc(var(--size-icon) * 1.875);
+  height: calc(var(--size-icon) * 1.875);
+}
+
+.pair.lg .base,
+.pair.lg .quote {
+  width: calc(var(--size-icon) * 1.25);
+  height: calc(var(--size-icon) * 1.25);
+}

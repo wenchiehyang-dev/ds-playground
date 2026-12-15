@@ -17,8 +17,16 @@ export type DeltaProps = Omit<HTMLAttributes<HTMLSpanElement>, 'children'> & {
  * For price changes only; never color the value itself.
  * Pass `percentChange` for the "▼ 0.0018 (−0.16%)" pattern: one arrow, absolute change, percent in brackets.
  * The sign and arrow carry the meaning too, so it never relies on color alone.
- * Uses tabular figures so values line up in tables and lists.
+ * Uses tabular figures and thousands separators (2,535.00) so values line up in tables and lists.
+ * The arrow is smaller than the figures and centered on them.
  */
+const formats = new Map<number, Intl.NumberFormat>();
+/** Fixed decimals with thousands separators: 2,535.00. */
+function fixed(n: number, decimals: number) {
+  if (!formats.has(decimals)) formats.set(decimals, new Intl.NumberFormat('en-GB', { minimumFractionDigits: decimals, maximumFractionDigits: decimals }));
+  return formats.get(decimals)!.format(n);
+}
+
 export function Delta({ value, format = 'percent', decimals, percentChange, className, ...rest }: DeltaProps) {
   const places = decimals ?? (format === 'percent' ? 2 : 4);
   const rounded = Number(Math.abs(value).toFixed(places));
@@ -28,12 +36,12 @@ export function Delta({ value, format = 'percent', decimals, percentChange, clas
   const signed = (n: number, d: number, suffix: string) => {
     const r = Number(Math.abs(n).toFixed(d));
     const s = r === 0 ? '' : n > 0 ? '+' : '\u2212';
-    return `${s}${r.toFixed(d)}${suffix}`;
+    return `${s}${fixed(r, d)}${suffix}`;
   };
   const text =
     percentChange === undefined
-      ? `${sign}${rounded.toFixed(places)}${format === 'percent' ? '%' : ''}`
-      : `${rounded.toFixed(places)}${format === 'percent' ? '%' : ''} (${signed(percentChange, 2, '%')})`;
+      ? `${sign}${fixed(rounded, places)}${format === 'percent' ? '%' : ''}`
+      : `${fixed(rounded, places)}${format === 'percent' ? '%' : ''} (${signed(percentChange, 2, '%')})`;
 
   return (
     <span className={[styles.delta, styles[direction], className].filter(Boolean).join(' ')} {...rest}>
