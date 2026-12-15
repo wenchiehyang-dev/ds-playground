@@ -1,0 +1,58 @@
+# Publishes the prototype viewer and Storybook to GitHub Pages on every push to main.
+#   https://wenchiehyang-dev.github.io/ds-playground/            prototype viewer (hash routes: #/<slug>)
+#   https://wenchiehyang-dev.github.io/ds-playground/storybook/  Storybook (design system docs)
+# One-time setup in GitHub: Settings > Pages > Build and deployment > Source = "GitHub Actions".
+# Run it by hand from the Actions tab (workflow_dispatch) if a deploy needs repeating.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deploy at a time; a newer push replaces a queued one but never cancels one in progress.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - id: pages
+        uses: actions/configure-pages@v6
+
+      # base_path is "/ds-playground" for this repo; assets then load from /ds-playground/.
+      - name: Build prototype viewer
+        run: npx tsc -b && npx vite build --base="${{ steps.pages.outputs.base_path }}/"
+
+      - name: Build Storybook into dist/storybook
+        run: npx storybook build --output-dir dist/storybook --quiet
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

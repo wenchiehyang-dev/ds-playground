@@ -205,10 +205,16 @@ function ToolbarSelect({
   );
 }
 
+// Storybook (design system docs): the dev server on :6006 locally; on GitHub Pages it is built into /storybook/.
+const STORYBOOK_URL = import.meta.env.DEV ? 'http://localhost:6006' : `${import.meta.env.BASE_URL}storybook/`;
+
 function PrototypeIndex({ brand }: { brand: Brand }) {
   return (
     <main className="viewer-index">
       <h1 className="viewer-heading">Prototypes</h1>
+      <p className="viewer-description">
+        Components and tokens: <a href={STORYBOOK_URL}>design system docs (Storybook)</a>
+      </p>
       <ul className="viewer-list">
         {prototypes.map((p: Prototype) => (
           <li key={p.slug}>
