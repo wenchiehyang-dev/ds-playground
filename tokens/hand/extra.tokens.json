@@ -20,7 +20,7 @@
       "white-40": {
         "$type": "color",
         "$value": "#ffffff66",
-        "$description": "Hand-added, mirrors Figma color/alpha/white-40 (14 Dec 2026). White at 40%: dark border/control (inputs, secondary buttons, badges)."
+        "$description": "Hand-added, mirrors Figma color/alpha/white-40 (14 Dec 2026). White at 40%: dark border/control (secondary buttons, badges, flag rings; form fields use border/strong since 15 Dec 2026)."
       },
       "neutral-12": {
         "$type": "color",

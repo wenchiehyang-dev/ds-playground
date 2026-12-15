@@ -107,8 +107,8 @@ the rules above describe *what* it may be built from.
    and panel share `--color-surface-page` and are divided by 1px `--color-border-strong` lines. Widgets are
    `Card`s with the default `elevation="outline"` (1px `--color-border-default`, radius 12), so they read as
    groups without a second background. Borders go by strength: `--color-border-subtle` for rows and hairlines
-   inside a card, `-default` for card outlines and dividers, `-strong` for app frame lines, `-control` for
-   inputs, selects, secondary buttons and badges, `-focus` for focus rings and the selected state. A pair or KPI
+   inside a card, `-default` for card outlines and dividers, `-strong` for app frame lines and form fields
+   (inputs, selects, textareas), `-control` for secondary buttons and badges, `-focus` for focus rings and the selected state. A pair or KPI
    picker is a row of `Stat`s with `onSelect` (the picked one is raised); selected nav items and tabs come
    styled by their components.
 6. **Numbers.** A Data style (Roboto Mono); tabular figures; right-aligned in tables; fixed decimals (4 for FX rates, 2 for %);
