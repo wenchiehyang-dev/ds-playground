@@ -38,7 +38,7 @@ export type WidgetGridItemProps = HTMLAttributes<HTMLDivElement> & {
  * - **Medium** (the grid 720–960px wide): items of 1–2 columns take 4, 3 take 6, wider items all 12, unless an item
  *   sets `spanMedium`.
  * - **Narrow** (the grid itself under 720px wide): items of 1–3 columns take 6, wider items take all 12.
- *   Inside a `subgrid` under 320px wide, items take its full width and stack.
+ *   Inside a `subgrid` under about 400px wide, items take its full width and stack.
  * Several grids stack in the main area with the same gap; their columns line up because they share the width.
  */
 export function WidgetGrid({ fill = false, className, children, ...rest }: WidgetGridProps) {

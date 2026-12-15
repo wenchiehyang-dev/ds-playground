@@ -3,5 +3,5 @@
  */
 
 [data-brand="a"][data-theme="glow"] {
-  --color-glow-primary: var(--color-teal-500); /** Glow theme. Main color of the page glow (teal/500). */
+  --color-glow-primary: var(--color-teal-700); /** Glow theme. Main color of the page glow (teal/700; was 500, darkened 15 Dec 2026 so text over the glow stays readable). */
 }

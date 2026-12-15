@@ -19,8 +19,8 @@ const preview: Preview = {
         title: 'Brand',
         icon: 'paintbrush',
         items: [
-          { value: 'a', title: 'Brand A' },
-          { value: 'b', title: 'Brand B' },
+          { value: 'a', title: 'Evenrate (A)' },
+          { value: 'b', title: 'Northcurve (B)' },
         ],
         dynamicTitle: true,
       },

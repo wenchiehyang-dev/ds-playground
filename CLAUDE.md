@@ -1,6 +1,6 @@
 # DS Playground: rules for AI
 
-A made-up two-brand design system (Brand A, Brand B). Tokens come from Figma variables;
+A made-up two-brand design system: Brand A (product name Evenrate) and Brand B (Northcurve). Tokens come from Figma variables;
 components live in `src/components` and are documented in Storybook.
 Prototypes (screens built from the components) live in the Vite app, the prototype viewer,
 not in Storybook. Storybook only documents the design system.
@@ -40,13 +40,16 @@ not in Storybook. Storybook only documents the design system.
    `Missing component: <name>, needed for <purpose>` and ask how to proceed.
 6. **Where screens go:** `src/prototypes/<ScreenName>/` with `<ScreenName>.tsx` and
    `<ScreenName>.module.css`. No `.stories.tsx`: prototypes are not in Storybook.
-   Follow `src/prototypes/ExampleSignIn` for a single form and `src/prototypes/FxDashboardV3` for a
+   **Every screen's frame is `ProductShell`** (`src/prototypes/shared/ProductShell.tsx`): AppShell flat, compact, with the
+   product's one SideNav and TopNav (`shared/nav.ts`, whose values are prototype slugs: the nav is how a reviewer moves
+   between prototypes; there is no prototype picker) and the brand's logo (`shared/brand.tsx`). Add a new screen to
+   `shared/nav.ts` as well as to the registry. Follow `src/prototypes/FxDashboardV3` for a
    dashboard (AppShell flat + TopNav + SideNav + WidgetGrid + SidePanel). FxDashboardV3 is the code twin of the
    designer's Figma v3 frame: when a guideline below is unclear, copy what it does.
    - **Register it** in `src/prototypes/index.ts`: a kebab-case `slug` (used in the URL), a `name`,
      a one-line `description` and the `component`.
    - **States worth reviewing** (loading, error, empty) go in `variants`, each a small component
-     that renders the screen with a fixed state (see `src/prototypes/MarketDashboard/variants.tsx`).
+     that renders the screen with a fixed state (see `src/prototypes/Watchlist/variants.tsx`, or `stateVariants` in `src/prototypes/shared/variants.tsx`).
    - **Page frame:** a screen with more than one widget is an `AppShell`. It fills the viewer's stage
      and only its main area and the panel body scroll (scrollbars hidden; wheel, trackpad and keyboard scroll). Put the widgets in
      `WidgetGrid`s inside it (`fill` on the last one) and supporting content (chat, details) in a

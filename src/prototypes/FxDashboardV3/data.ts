@@ -17,7 +17,7 @@ import {
   type Quote,
   QUOTES,
   type Widgets,
-} from '../FxDashboard/data';
+} from '../shared/fxData';
 
 /** Pair picker order in the v3 design. */
 export const PICKER_QUOTES: Quote[] = ['GBP', 'USD', 'CHF', 'JPY', 'CNY', 'SEK'];

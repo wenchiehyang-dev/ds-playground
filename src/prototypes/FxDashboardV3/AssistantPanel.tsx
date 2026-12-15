@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
 import { ArrowUp, Ellipsis, Plus, Sparkles } from 'lucide-react';
 import { Badge, Button, SidePanel, Skeleton, Sparkline, Stat, StateMessage, Textarea } from 'ds-playground';
-import type { Loadable, Quote } from '../FxDashboard/data';
+import type { Loadable, Quote } from '../shared/fxData';
 import type { ChatTurn, ChatV3 } from './data';
 import styles from './FxDashboardV3.module.css';
 

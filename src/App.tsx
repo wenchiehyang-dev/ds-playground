@@ -4,8 +4,9 @@ import { prototypes, type Prototype } from './prototypes';
 import { ViewerContext } from './viewerContext';
 import './App.css';
 
-// Prototype viewer: a top bar (prototype, brand, theme) and the selected screen. States (loading, error, empty)
-// open from the index page's links or the URL; there is no State picker (Wen, 15 Dec 2026).
+// Prototype viewer: a top bar (brand, theme) and the selected screen. States (loading, error, empty) open from the
+// index page's links or the URL; there is no State picker (Wen, 15 Dec 2026). There is no Prototype picker either:
+// every screen shares one navigation (shared/nav.ts), and its links open the other prototypes (Wen, 15 Dec 2026).
 // A screen can show the same controls itself (<ViewerControls /> in its SideNav footer); the top bar then hides.
 // Routes live in the hash so they work with the plain Vite dev server:
 //   #/                         index of all prototypes
@@ -15,6 +16,16 @@ import './App.css';
 // data-brand and data-theme go on <html>, so the whole page (body background included) switches.
 
 type Brand = 'a' | 'b';
+/** The two brands' product names (data-brand stays a/b: the tokens key on it). */
+const BRANDS: { value: Brand; label: string }[] = [
+  { value: 'a', label: 'Evenrate' },
+  { value: 'b', label: 'Northcurve' },
+];
+const THEMES: { value: Theme; label: string }[] = [
+  { value: 'light', label: 'Light' },
+  { value: 'dark', label: 'Dark' },
+  { value: 'glow', label: 'Glow' },
+];
 type Theme = 'light' | 'dark' | 'glow';
 /** `theme` is only set when chosen explicitly; otherwise the prototype's default applies. */
 type Route = { slug: string; variant: string; brand: Brand; theme?: Theme };
@@ -79,83 +90,51 @@ export default function App() {
   const viewer = useMemo(
     () => ({
       dock,
+      current: route.slug,
+      // Keeps brand and theme, so a review can walk every screen in one combo.
+      open: (slug: string) => navigate({ ...route, slug, variant: '' }),
       controls: (
         <div className="viewer-docked">
           <a className="viewer-docked-home" href={home}>
             DS Playground
           </a>
           <Select
-            label="Prototype"
-            value={prototype?.slug ?? ''}
-            onChange={(e) => navigate({ ...route, slug: e.target.value, variant: '', theme: undefined })}
-            options={[{ value: '', label: 'All prototypes' }, ...prototypes.map((p) => ({ value: p.slug, label: p.name }))]}
+            label="Brand"
+            value={route.brand}
+            onChange={(e) => navigate({ ...route, brand: e.target.value as Brand })}
+            options={BRANDS}
           />
-          <div className="viewer-docked-row">
-            <Select
-              label="Brand"
-              value={route.brand}
-              onChange={(e) => navigate({ ...route, brand: e.target.value as Brand })}
-              options={[
-                { value: 'a', label: 'A' },
-                { value: 'b', label: 'B' },
-              ]}
-            />
-            <Select
-              label="Theme"
-              value={theme}
-              onChange={(e) => navigate({ ...route, theme: e.target.value as Theme })}
-              options={[
-                { value: 'light', label: 'Light' },
-                { value: 'dark', label: 'Dark' },
-                { value: 'glow', label: 'Glow' },
-              ]}
-            />
-          </div>
+          <Select label="Theme" value={theme} onChange={(e) => navigate({ ...route, theme: e.target.value as Theme })} options={THEMES} />
         </div>
       ),
     }),
     // navigate is recreated each render but only writes the hash; route parts cover what the fields show.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [dock, home, prototype, route.slug, route.variant, route.brand, route.theme, theme],
+    [dock, home, route.slug, route.variant, route.brand, route.theme, theme],
   );
 
   return (
     <ViewerContext.Provider value={viewer}>
       <div className="viewer">
         {/* Viewer chrome: a slim neutral toolbar, visually separate from the prototype below.
-            Native selects on purpose: the design system Select has no small/inline-label size yet. */}
+            Native selects on purpose: the design system Select has no small/inline-label size yet.
+            Only the index page shows it: every screen docks the controls in its nav. */}
         <header className="viewer-toolbar" hidden={docked > 0}>
           <a className="viewer-home" href={toHash({ ...route, slug: '', variant: '', theme: undefined })}>
             DS Playground
           </a>
           <div className="viewer-controls">
             <ToolbarSelect
-              label="Prototype"
-              value={prototype?.slug ?? ''}
-              onChange={(value) => navigate({ ...route, slug: value, variant: '', theme: undefined })}
-              options={[
-                { value: '', label: 'All prototypes' },
-                ...prototypes.map((p) => ({ value: p.slug, label: p.name })),
-              ]}
-            />
-            <ToolbarSelect
               label="Brand"
               value={route.brand}
               onChange={(value) => navigate({ ...route, brand: value as Brand })}
-              options={[
-                { value: 'a', label: 'Brand A' },
-                { value: 'b', label: 'Brand B' },
-              ]}
+              options={BRANDS}
             />
             <ToolbarSelect
               label="Theme"
               value={theme}
               onChange={(value) => navigate({ ...route, theme: value as Theme })}
-              options={[
-                { value: 'light', label: 'Light' },
-                { value: 'dark', label: 'Dark' },
-                { value: 'glow', label: 'Glow' },
-              ]}
+              options={THEMES}
             />
           </div>
         </header>
