@@ -99,14 +99,15 @@
 
 .handle:focus-visible { outline: none; }
 
-/* Collapsed: a slim rail with one button. */
+/* Collapsed: a slim rail (`--size-rail`, 24px, same as a collapsed SideNav) with one button. */
 .rail {
   display: flex;
   flex-direction: column;
   align-items: center;
   box-sizing: border-box;
+  width: var(--size-rail);
   height: 100%;
-  padding: var(--space-12) var(--space-8);
+  padding: var(--space-12) 0;
   background: var(--color-surface-default);
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-raised);

@@ -195,6 +195,18 @@
         },
         "$description": "Everything else."
       }
+    },
+    "weight": {
+      "bold": {
+        "$type": "fontWeight",
+        "$value": 700,
+        "$description": "Hand-added (14 Dec 2026), not in Figma Primitives yet: a pair picker's values (Figma v3 uses Bold there)."
+      },
+      "extrabold": {
+        "$type": "fontWeight",
+        "$value": 800,
+        "$description": "Hand-added (14 Dec 2026), not in Figma Primitives yet: the product wordmark only (Archivo ExtraBold in Figma v3)."
+      }
     }
   },
   "radius": {

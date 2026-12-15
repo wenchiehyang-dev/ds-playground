@@ -17,7 +17,7 @@
   box-shadow: var(--shadow-raised);
 }
 
-.collapsed { width: auto; }
+.collapsed { width: var(--size-rail); }
 
 .main {
   display: flex;
@@ -27,7 +27,7 @@
   padding: var(--space-16);
 }
 
-.collapsed .main { padding-inline: var(--space-8); }
+.collapsed .main { padding-inline: 0; }
 
 /* Item lists and sections: the part that scrolls when the nav is shorter than its items. */
 .scroll {
@@ -86,6 +86,29 @@
 .toggle { margin-left: auto; }
 .collapsed .toggle { margin-left: 0; }
 
+/* Collapsed with `mark`: the product mark is the expand button, rail-wide and square. */
+.mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--size-rail);
+  height: var(--size-rail);
+  padding: 0;
+  color: var(--color-text-default);
+  background: none;
+  border: none;
+  border-radius: var(--radius-control);
+  cursor: pointer;
+}
+
+.mark:hover { background: var(--color-surface-subtle); }
+
+.mark:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: calc(-1 * var(--border-width-focus));
+}
+
 .list {
   display: flex;
   flex-direction: column;
@@ -119,7 +142,7 @@
 
 .collapsed .item {
   justify-content: center;
-  padding: 0 var(--space-8);
+  padding: 0;
 }
 
 .item:hover { color: var(--color-text-default); }

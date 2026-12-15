@@ -1,9 +1,11 @@
-import { Component, useEffect, useSyncExternalStore, type ReactNode } from 'react';
-import { Card } from 'ds-playground';
+import { Component, useCallback, useEffect, useMemo, useState, useSyncExternalStore, type ReactNode } from 'react';
+import { Card, Select } from 'ds-playground';
 import { prototypes, type Prototype } from './prototypes';
+import { ViewerContext } from './viewerContext';
 import './App.css';
 
 // Prototype viewer: a top bar (prototype, variant, brand, theme) and the selected screen.
+// A screen can show the same controls itself (<ViewerControls /> in its SideNav footer); the top bar then hides.
 // Routes live in the hash so they work with the plain Vite dev server:
 //   #/                         index of all prototypes
 //   #/<slug>[/<variant>]       a prototype, optionally one of its variants
@@ -65,72 +67,132 @@ export default function App() {
     document.title = parts.filter(Boolean).join(' · ');
   }, [prototype, variant, route.slug]);
 
-  return (
-    <div className="viewer">
-      {/* Viewer chrome: a slim neutral toolbar, visually separate from the prototype below.
-          Native selects on purpose: the design system Select has no small/inline-label size yet. */}
-      <header className="viewer-toolbar">
-        <a className="viewer-home" href={toHash({ ...route, slug: '', variant: '', theme: undefined })}>
-          DS Playground
-        </a>
-        <div className="viewer-controls">
-          <ToolbarSelect
+  // Screens that show <ViewerControls /> dock the controls; while any does, the top bar is hidden.
+  const [docked, setDocked] = useState(0);
+  const dock = useCallback(() => {
+    setDocked((n) => n + 1);
+    return () => setDocked((n) => n - 1);
+  }, []);
+
+  const home = toHash({ ...route, slug: '', variant: '', theme: undefined });
+  const viewer = useMemo(
+    () => ({
+      dock,
+      controls: (
+        <div className="viewer-docked">
+          <a className="viewer-docked-home" href={home}>
+            DS Playground
+          </a>
+          <Select
             label="Prototype"
             value={prototype?.slug ?? ''}
-            onChange={(value) => navigate({ ...route, slug: value, variant: '', theme: undefined })}
-            options={[
-              { value: '', label: 'All prototypes' },
-              ...prototypes.map((p) => ({ value: p.slug, label: p.name })),
-            ]}
+            onChange={(e) => navigate({ ...route, slug: e.target.value, variant: '', theme: undefined })}
+            options={[{ value: '', label: 'All prototypes' }, ...prototypes.map((p) => ({ value: p.slug, label: p.name }))]}
           />
           {prototype?.variants && (
-            <ToolbarSelect
+            <Select
               label="State"
               value={variant?.slug ?? ''}
-              onChange={(value) => navigate({ ...route, variant: value })}
-              options={[
-                { value: '', label: 'Default' },
-                ...prototype.variants.map((v) => ({ value: v.slug, label: v.name })),
-              ]}
+              onChange={(e) => navigate({ ...route, variant: e.target.value })}
+              options={[{ value: '', label: 'Default' }, ...prototype.variants.map((v) => ({ value: v.slug, label: v.name }))]}
             />
           )}
-          <ToolbarSelect
-            label="Brand"
-            value={route.brand}
-            onChange={(value) => navigate({ ...route, brand: value as Brand })}
-            options={[
-              { value: 'a', label: 'Brand A' },
-              { value: 'b', label: 'Brand B' },
-            ]}
-          />
-          <ToolbarSelect
-            label="Theme"
-            value={theme}
-            onChange={(value) => navigate({ ...route, theme: value as Theme })}
-            options={[
-              { value: 'light', label: 'Light' },
-              { value: 'dark', label: 'Dark' },
-            ]}
-          />
+          <div className="viewer-docked-row">
+            <Select
+              label="Brand"
+              value={route.brand}
+              onChange={(e) => navigate({ ...route, brand: e.target.value as Brand })}
+              options={[
+                { value: 'a', label: 'A' },
+                { value: 'b', label: 'B' },
+              ]}
+            />
+            <Select
+              label="Theme"
+              value={theme}
+              onChange={(e) => navigate({ ...route, theme: e.target.value as Theme })}
+              options={[
+                { value: 'light', label: 'Light' },
+                { value: 'dark', label: 'Dark' },
+              ]}
+            />
+          </div>
         </div>
-      </header>
+      ),
+    }),
+    // navigate is recreated each render but only writes the hash; route parts cover what the fields show.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [dock, home, prototype, variant, route.slug, route.variant, route.brand, route.theme, theme],
+  );
 
-      <div className="viewer-stage">
-        {!route.slug ? (
-          <PrototypeIndex brand={route.brand} />
-        ) : Screen ? (
-          <ErrorBoundary key={toHash(route)}>
-            <Screen />
-          </ErrorBoundary>
-        ) : (
-          <Message title="Prototype not found">
-            No prototype is registered as “{route.slug}
-            {route.variant && `/${route.variant}`}”.{' '}
-            <a href={toHash({ ...route, slug: '', variant: '', theme: undefined })}>See all prototypes</a>.
-          </Message>
-        )}
+  return (
+    <ViewerContext.Provider value={viewer}>
+      <div className="viewer">
+        {/* Viewer chrome: a slim neutral toolbar, visually separate from the prototype below.
+            Native selects on purpose: the design system Select has no small/inline-label size yet. */}
+        <header className="viewer-toolbar" hidden={docked > 0}>
+          <a className="viewer-home" href={toHash({ ...route, slug: '', variant: '', theme: undefined })}>
+            DS Playground
+          </a>
+          <div className="viewer-controls">
+            <ToolbarSelect
+              label="Prototype"
+              value={prototype?.slug ?? ''}
+              onChange={(value) => navigate({ ...route, slug: value, variant: '', theme: undefined })}
+              options={[
+                { value: '', label: 'All prototypes' },
+                ...prototypes.map((p) => ({ value: p.slug, label: p.name })),
+              ]}
+            />
+            {prototype?.variants && (
+              <ToolbarSelect
+                label="State"
+                value={variant?.slug ?? ''}
+                onChange={(value) => navigate({ ...route, variant: value })}
+                options={[
+                  { value: '', label: 'Default' },
+                  ...prototype.variants.map((v) => ({ value: v.slug, label: v.name })),
+                ]}
+              />
+            )}
+            <ToolbarSelect
+              label="Brand"
+              value={route.brand}
+              onChange={(value) => navigate({ ...route, brand: value as Brand })}
+              options={[
+                { value: 'a', label: 'Brand A' },
+                { value: 'b', label: 'Brand B' },
+              ]}
+            />
+            <ToolbarSelect
+              label="Theme"
+              value={theme}
+              onChange={(value) => navigate({ ...route, theme: value as Theme })}
+              options={[
+                { value: 'light', label: 'Light' },
+                { value: 'dark', label: 'Dark' },
+              ]}
+            />
+          </div>
+        </header>
+
+        <div className="viewer-stage">
+          {!route.slug ? (
+            <PrototypeIndex brand={route.brand} />
+          ) : Screen ? (
+            <ErrorBoundary key={toHash(route)}>
+              <Screen />
+            </ErrorBoundary>
+          ) : (
+            <Message title="Prototype not found">
+              No prototype is registered as “{route.slug}
+              {route.variant && `/${route.variant}`}”.{' '}
+              <a href={toHash({ ...route, slug: '', variant: '', theme: undefined })}>See all prototypes</a>.
+            </Message>
+          )}
+        </div>
       </div>
-    </div>
+    </ViewerContext.Provider>
   );
 }
 

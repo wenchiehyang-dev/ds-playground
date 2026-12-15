@@ -81,7 +81,7 @@
   box-sizing: border-box;
   width: 100%;
   margin: 0;
-  padding: var(--space-16) var(--space-24);
+  padding: var(--space-24);
   font: inherit;
   text-align: start;
   background: none;
@@ -92,8 +92,8 @@
 
 .selectable:hover { background: var(--color-surface-subtle); }
 
-/* A picker's values are the screen's headline numbers: same size, heavier, so the row reads first. */
-.selectable .value { font-weight: var(--font-weight-semibold); }
+/* A picker's values are the screen's headline numbers: same size, bold, so the row reads first (Figma v3). */
+.selectable .value { font-weight: var(--font-weight-bold); }
 
 .selectable:focus-visible {
   outline: var(--border-width-focus) solid var(--color-border-focus);

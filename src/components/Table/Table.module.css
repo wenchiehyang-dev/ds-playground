@@ -26,9 +26,11 @@
   white-space: nowrap;
 }
 
+/* Columns sit --space-16 apart (8px each side; 5px each side in compact, like the Figma v3 table cells), so a
+   3-column table of 4-decimal rates fits in a 2-column widget at 1920px. */
 .th,
 .td {
-  padding: var(--space-8) var(--space-12);
+  padding: var(--space-8);
   text-align: start;
   border-bottom: var(--border-width-default) solid var(--color-border-subtle);
 }

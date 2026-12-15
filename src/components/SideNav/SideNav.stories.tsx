@@ -30,6 +30,7 @@ const meta = {
     collapsed: { control: 'boolean', description: 'Icons only; labels become tooltips and screen-reader text.' },
     header: { control: 'text' },
     footer: { control: 'text' },
+    mark: { control: false, description: 'Icon-sized product mark; collapsed, it replaces the expand icon.' },
     items: { control: false },
     onChange: { table: { category: 'Events' } },
     onCollapsedChange: { table: { category: 'Events' } },
@@ -59,8 +60,21 @@ type Story = StoryObj<typeof meta>;
 /** Use the controls for the active item, collapsed mode and the header/footer slots. The button at the top collapses it. */
 export const Default: Story = {};
 
-/** Icons only: header and footer hide, labels become tooltips and screen-reader text. */
+/** Icons only, a 24px rail (`--size-rail`): header and footer hide, labels become tooltips and screen-reader text. */
 export const Collapsed: Story = { args: { collapsed: true } };
+
+/** With `mark`: the collapsed rail shows the product mark instead of the expand icon; pressing it opens the nav. */
+export const CollapsedWithMark: Story = {
+  args: {
+    collapsed: true,
+    mark: (
+      <svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor" aria-hidden="true">
+        <rect x="1" y="4" width="18" height="4.5" rx="1.25" />
+        <rect x="1" y="11.5" width="12" height="4.5" rx="1.25" />
+      </svg>
+    ),
+  },
+};
 
 // Interaction test: hidden from the sidebar, docs and the MCP manifest; kept for the test runner.
 export const SelectTest: Story = {

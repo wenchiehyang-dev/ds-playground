@@ -129,6 +129,8 @@
   --font-weight-regular: 400;
   --font-weight-medium: 500; /** Only on buttons, tabs and nav items (on top of a Label style). */
   --font-weight-semibold: 600; /** Display styles only. */
+  --font-weight-bold: 700; /** Hand-added (14 Dec 2026), not in Figma Primitives yet: a pair picker's values (Figma v3 uses Bold there). */
+  --font-weight-extrabold: 800; /** Hand-added (14 Dec 2026), not in Figma Primitives yet: the product wordmark only (Archivo ExtraBold in Figma v3). */
   --font-line-height-tight: 1.25;
   --font-line-height-normal: 1.5;
   --font-stretch-display: 80%; /** Archivo width for Display styles: slightly narrower than Roboto Condensed. */
@@ -176,6 +178,7 @@
   --size-panel-min: 240px; /** SidePanel: narrowest width when resized. */
   --size-panel-default: 320px; /** SidePanel: width on first open and after a double-click on its resize handle. */
   --size-panel-max: 480px; /** SidePanel: widest width when resized. */
+  --size-rail: 24px; /** Collapsed SideNav and SidePanel: width of the slim rail. Not part of the density scale. */
   --size-nav-width: 224px; /** SideNav: expanded width. Not part of the density scale, so the nav keeps its width in compact screens. */
   --size-nav-item: 32px; /** SideNav: item height (a comfortable click target). Not part of the density scale. */
   --shadow-raised: 0px 1px 2px 0px rgba(0,0,0,0.06), 0px 1px 3px 0px rgba(0,0,0,0.10); /** Cards on surface/page. */
