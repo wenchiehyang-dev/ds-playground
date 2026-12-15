@@ -12,12 +12,11 @@ import allianzLogo from '../../assets/logos/allianz.svg';
 import sapLogo from '../../assets/logos/sap.svg';
 import bitcoinLogo from '../../assets/logos/bitcoin.svg';
 import ethereumLogo from '../../assets/logos/ethereum.svg';
-import type { Loadable } from '../FxDashboard/data';
+import type { Loadable } from '../shared/fxData';
 
 /** Within this distance of its level (in %), an alert counts as near. */
 export const NEAR_PCT = 0.5;
 export const AS_OF = 'Sample prices · close 14 Dec 2026, 17:30 CET';
-export const NEXT_OPEN = 'Tue 15 Dec, 09:00 CET';
 
 /** What SymbolLogo shows for a symbol, besides the symbol itself. */
 export type Logo = Pick<SymbolLogoProps, 'src' | 'flags' | 'icon'>;
@@ -179,7 +178,8 @@ function alertFor(price: number, a: { side: 'above' | 'below'; level: number }):
   return { ...a, distancePct, status: triggered ? 'triggered' : distancePct <= NEAR_PCT ? 'near' : 'far' };
 }
 
-function buildRows(): WatchRow[] {
+/** Every watched symbol, in watchlist order (also used by Alerts and Overview). */
+export function buildRows(): WatchRow[] {
   return WATCHED.map((s, i) => ({
     symbol: s.symbol,
     name: s.name,
@@ -197,7 +197,7 @@ function buildRows(): WatchRow[] {
   }));
 }
 
-const SOURCE = 'Evenrate Newsdesk (sample)';
+const SOURCE = 'Newsdesk (sample)';
 const NEWS: NewsItem[] = [
   { id: 'n2', symbol: 'ASML', logo: { src: asmlLogo }, when: '3 hours ago', source: SOURCE, headline: 'ASML climbs 2.4% as chip equipment orders beat forecasts; shares near €645' },
   { id: 'n4', symbol: 'BRN G7', logo: { icon: Droplet }, when: '2 days ago', source: SOURCE, headline: 'Brent falls toward $72 as OPEC+ output talk weighs on crude' },

@@ -1,6 +1,6 @@
 import { BellRing, Plus } from 'lucide-react';
 import { Button, SidePanel, Skeleton } from 'ds-playground';
-import type { Loadable } from '../FxDashboard/data';
+import type { Loadable } from '../shared/fxData';
 import { formatDistance, formatLevel, NEAR_PCT, type AlertRow } from './data';
 import { NoAlerts, NotReady, StatusBadge } from './widgets';
 import styles from './Watchlist.module.css';

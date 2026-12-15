@@ -1,0 +1,23 @@
+/* Equity indices. Only the inside of widgets and the panel: layout comes from ProductShell (AppShell),
+   WidgetGrid and SidePanel. */
+
+.plain {
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+}
+
+.note {
+  margin: 0;
+  font-family: var(--typography-body-xs-font-family);
+  font-size: var(--typography-body-xs-font-size);
+  line-height: var(--typography-body-xs-line-height);
+  font-weight: var(--typography-body-xs-font-weight);
+  letter-spacing: var(--typography-body-xs-letter-spacing);
+  color: var(--color-text-subtle);
+}

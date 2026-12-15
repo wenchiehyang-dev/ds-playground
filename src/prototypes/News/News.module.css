@@ -1,0 +1,89 @@
+/* News. Only the inside of widgets and the panel: layout comes from ProductShell (AppShell), WidgetGrid and
+   SidePanel. */
+
+.headlines {
+  display: flex;
+  flex-direction: column;
+  margin: var(--space-16) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.headline {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-12);
+  padding: var(--space-16) 0;
+  border-bottom: var(--border-width-default) solid var(--color-border-subtle);
+}
+
+.headline:last-child { border-bottom: 0; }
+
+.headlineBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.meta {
+  margin: 0;
+  font-family: var(--typography-label-xs-font-family);
+  font-size: var(--typography-label-xs-font-size);
+  line-height: var(--typography-label-xs-line-height);
+  font-weight: var(--typography-label-xs-font-weight);
+  letter-spacing: var(--typography-label-xs-letter-spacing);
+  color: var(--color-text-subtle);
+}
+
+/* Two classes, so the viewer's link underline doesn't win. The picked story is marked in the selected color. */
+.headline .link {
+  font-family: var(--typography-body-m-font-family);
+  font-size: var(--typography-body-m-font-size);
+  line-height: var(--typography-body-m-line-height);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--typography-body-m-letter-spacing);
+  color: var(--color-text-default);
+  text-decoration: none;
+  border-radius: var(--radius-4);
+}
+
+.headline .link:hover { text-decoration: underline; }
+
+.headline .link[aria-current='true'] { color: var(--color-border-focus); }
+
+.link:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--space-4);
+}
+
+.story {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+.storyTop {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.storyTitle {
+  margin: 0;
+  font-family: var(--typography-display-xs-font-family);
+  font-size: var(--typography-display-xs-font-size);
+  line-height: var(--typography-display-xs-line-height);
+  font-weight: var(--typography-display-xs-font-weight);
+  letter-spacing: var(--typography-display-xs-letter-spacing);
+  font-stretch: var(--typography-display-xs-font-stretch);
+}
+
+.storyText {
+  margin: 0;
+  font-family: var(--typography-body-l-font-family);
+  font-size: var(--typography-body-l-font-size);
+  line-height: var(--typography-body-l-line-height);
+  font-weight: var(--typography-body-l-font-weight);
+  letter-spacing: var(--typography-body-l-letter-spacing);
+}

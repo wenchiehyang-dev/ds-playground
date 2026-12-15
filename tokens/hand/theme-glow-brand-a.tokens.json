@@ -4,8 +4,8 @@
     "glow": {
       "primary": {
         "$type": "color",
-        "$value": "{color.teal.500}",
-        "$description": "Glow theme. Main color of the page glow (teal/500)."
+        "$value": "{color.teal.700}",
+        "$description": "Glow theme. Main color of the page glow (teal/700; was 500, darkened 15 Dec 2026 so text over the glow stays readable)."
       }
     }
   }
