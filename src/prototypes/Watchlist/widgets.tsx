@@ -100,8 +100,6 @@ const SymbolMark = ({ row }: { row: Pick<WatchRow, 'symbol' | 'logo' | 'kind'> }
 
 const SINGULAR = { stock: 'Stock', index: 'Index', future: 'Future', forex: 'Forex', crypto: 'Crypto' } as const;
 
-/** The headline number sits in a 2-column widget: 5 digits or more get 1 decimal so it fits ("92,415.0", as in Figma). */
-const headlineDecimals = (r: WatchRow) => (r.price >= 10_000 ? Math.min(r.decimals, 1) : r.decimals);
 
 // --- Headline: the biggest move today -----------------------------------------------------------
 
@@ -117,7 +115,7 @@ export function BiggestMove({ state, onRetry }: { state: Loadable<WatchRow>; onR
               <span className={styles.venue}>{SINGULAR[top.kind]} · {top.venue}</span>
             </div>
           </div>
-          <Stat label="Last price" value={formatPrice(top.price, headlineDecimals(top))} change={changeLine(top)} size="lg" />
+          <Stat label="Last price" value={formatPrice(top.price, top.decimals)} change={changeLine(top)} size="lg" />
         </div>
       )}
     </Widget>

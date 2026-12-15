@@ -10,8 +10,8 @@ import { AiSummary, BiggestMove, News, SymbolDistribution, WatchTable } from './
 import styles from './Watchlist.module.css';
 
 // Evenrate multi-asset watchlist (stocks, indices, futures, forex, crypto). Job: "Which of the symbols I follow moved
-// the most today, and is anything near a price level I care about?" One overview row, as in the Figma glow frame
-// (134:2420): symbol distribution, AI summary (mock), the biggest move today (the largest number) and related news;
+// the most today, and is anything near a price level I care about?" One overview row of four, as in the Figma glow
+// frame (134:2420): symbol distribution, AI summary (mock), the biggest move today (the largest number) and news;
 // under them the watchlist grouped by asset class. The Alerts panel lists alerts nearest first. Frame: the same as
 // FxDashboardV3 (AppShell flat + TopNav + SideNav + WidgetGrid + SidePanel). Prices and news are static samples
 // (data.ts): no market feed is wired up. Looks its best in the Glow theme (?theme=glow).
@@ -120,8 +120,9 @@ export function WatchlistView({ state, onRetry }: { state: Loadable<WatchlistDat
       }
       panel={<AlertsPanel state={w.alerts} onRetry={onRetry} />}
     >
-      {/* One grid, so the gap above the table is the grid gap (Figma). Overview in one row at full width:
-          3 + 3 + 2 + 4 columns; on a medium grid (1440 with the panel open) two rows of two (6 + 6). */}
+      {/* One grid, so the gap above the table is the grid gap (Figma). Overview in one row of four equal widgets
+          (3 columns each: 2 were too narrow for the biggest move's number under ~1880px, Wen 15 Dec); on a medium
+          grid (1440 with the panel open) two rows of two (6 + 6). */}
       <WidgetGrid fill>
         <WidgetGrid.Item span={3} spanMedium={6}>
           <SymbolDistribution state={w.distribution} onRetry={onRetry} />
@@ -129,10 +130,10 @@ export function WatchlistView({ state, onRetry }: { state: Loadable<WatchlistDat
         <WidgetGrid.Item span={3} spanMedium={6}>
           <AiSummary state={w.summary} onRetry={onRetry} />
         </WidgetGrid.Item>
-        <WidgetGrid.Item span={2} spanMedium={6}>
+        <WidgetGrid.Item span={3} spanMedium={6}>
           <BiggestMove state={w.biggest} onRetry={onRetry} />
         </WidgetGrid.Item>
-        <WidgetGrid.Item span={4} spanMedium={6}>
+        <WidgetGrid.Item span={3} spanMedium={6}>
           <News state={w.news} onRetry={onRetry} />
         </WidgetGrid.Item>
         <WidgetGrid.Item span={12}>
