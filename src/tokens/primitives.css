@@ -100,6 +100,8 @@
   --color-alpha-neutral-20: rgba(100, 116, 141, 0.2); /** Hand-added, mirrors Figma color/alpha/neutral-20 (14 Dec 2026): neutral/500 at 20%, light border/default. */
   --color-alpha-neutral-26: rgba(100, 116, 141, 0.26); /** Hand-added, mirrors Figma color/alpha/neutral-26 (14 Dec 2026): neutral/500 at 26%, light border/strong. */
   --color-alpha-neutral-32: rgba(100, 116, 141, 0.32); /** Hand-added, mirrors Figma color/alpha/neutral-32 (14 Dec 2026): neutral/500 at 32%, light border/control. */
+  --color-alpha-neutral-900-50: rgba(11, 23, 41, 0.5); /** neutral/900 at 50%. Glow theme: frosted widget fill. */
+  --color-surface-widget: rgba(0, 0, 0, 0); /** Fill of an outline widget (Card) in AppShell frame="flat". Transparent in light and dark: the page runs through and the border draws the box. Glow theme: frosted glass. */
   --space-4: 4px;
   --space-8: 8px;
   --space-12: 12px;
@@ -184,6 +186,8 @@
   --size-nav-max: 320px; /** SideNav: widest width when resized. */
   --size-nav-item: 32px; /** SideNav: item height (a comfortable click target). Not part of the density scale. */
   --shadow-raised: 0px 1px 2px 0px rgba(0,0,0,0.06), 0px 1px 3px 0px rgba(0,0,0,0.10); /** Cards on surface/page. */
+  --effect-backdrop-widget: none; /** backdrop-filter of an outline widget in a flat frame. none in light and dark; glow theme blurs the page glow behind widgets. */
+  --gradient-page: none; /** Background image of AppShell, over --color-surface-page. none in light and dark; glow theme paints the page glow. */
   --color-surface-page: var(--color-neutral-100); /** Page background behind cards. */
   --color-surface-subtle: var(--color-neutral-100); /** Fills inside a card: table header, row hover. */
   --color-surface-raised: var(--color-neutral-0); /** Tooltips, popovers, active nav item, selected segment. Light: white, lifted by shadow/raised. */
@@ -258,4 +262,5 @@
   --typography-data-xs-font-family: var(--font-family-mono);
   --typography-data-xs-font-size: var(--font-size-12);
   --typography-data-xs-font-weight: var(--font-weight-light);
+  --color-surface-table-header: var(--color-surface-subtle); /** Table header band. surface/subtle in light and dark; transparent in glow, so the frosted widget shows through. */
 }

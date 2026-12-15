@@ -12,15 +12,22 @@ export type TagProps = HTMLAttributes<HTMLSpanElement> & {
    * Leave out for a neutral tag.
    */
   category?: TagCategory;
+  /** md (default): 25px high in compact, for a tag on its own (a widget header). sm: 19px, for table rows next to a `SymbolLogo`. */
+  size?: 'md' | 'sm';
 };
 
 /**
  * An identifier set apart from running text: a ticker, a currency pair, a contract code.
- * Data XS (Roboto Mono), medium, with room around the text, on a background with no border and `--radius-control`
+ * Data XS (Roboto Mono), medium, with room around the text (`size` md or the tighter sm), on a background with no border and `--radius-control`
  * corners (Brand A soft, Brand B sharp). Neutral: the text color at 12%; with `category`, that categorical color
  * at 32% over `--color-surface-raised`. Both stand out from the page in every theme; the text stays `--color-text-default`.
  * Not clickable, and not a status: use `Badge` for "Near", "Triggered" or "Beta". Put a `SymbolLogo` before it when the row has room.
  */
-export function Tag({ category, className, ...rest }: TagProps) {
-  return <span className={[styles.tag, category ? styles[`category${category}`] : '', className].filter(Boolean).join(' ')} {...rest} />;
+export function Tag({ category, size = 'md', className, ...rest }: TagProps) {
+  return (
+    <span
+      className={[styles.tag, size === 'sm' ? styles.sm : '', category ? styles[`category${category}`] : '', className].filter(Boolean).join(' ')}
+      {...rest}
+    />
+  );
 }

@@ -1,6 +1,6 @@
 import type { MouseEvent, ReactNode } from 'react';
-import { ArrowUpDown, BellRing, ChartPie, Plus } from 'lucide-react';
-import { Badge, Button, Card, Delta, iconProps, RingChart, Skeleton, Sparkline, Stat, StateMessage, SymbolLogo, Table, Tag } from 'ds-playground';
+import { ArrowUpDown, ChartPie, EllipsisVertical, Plus, Sparkles } from 'lucide-react';
+import { Badge, Button, Card, Delta, iconProps, RingChart, Skeleton, Sparkline, Stat, StateMessage, SymbolLogo, Table, Tag, type IconComponent } from 'ds-playground';
 import type { Loadable } from '../FxDashboard/data';
 import {
   formatLevel,
@@ -45,9 +45,15 @@ export function NotReady<T>({ state, onRetry, loading, emptyTitle, emptyDescript
   return null;
 }
 
-function Widget<T>({ title, actions, state, onRetry, loading, emptyTitle, emptyDescription, children }: {
+function Widget<T>({ title, icon, badge, actions, menu = false, state, onRetry, loading, emptyTitle, emptyDescription, children }: {
   title: string;
+  /** An icon before the title (Card `icon`). */
+  icon?: IconComponent;
+  /** A badge after the title, e.g. "Beta". */
+  badge?: ReactNode;
   actions?: ReactNode;
+  /** A "More actions" menu button, top-right after the actions (a mock: no menu opens). */
+  menu?: boolean;
   state: Loadable<T>;
   onRetry: () => void;
   loading: ReactNode;
@@ -55,8 +61,15 @@ function Widget<T>({ title, actions, state, onRetry, loading, emptyTitle, emptyD
   emptyDescription?: string;
   children: (data: T) => ReactNode;
 }) {
+  const ready = state.status === 'ready';
+  const more = menu && <Button variant="ghost" size="sm" icon={EllipsisVertical} iconOnly aria-label={`${title}: more actions`} />;
   return (
-    <Card title={title} actions={state.status === 'ready' ? actions : undefined} fullWidth>
+    <Card
+      title={badge ? <>{title} {badge}</> : title}
+      icon={icon}
+      actions={ready && (actions || more) ? <>{actions}{more}</> : undefined}
+      fullWidth
+    >
       {state.status === 'ready' ? (
         children(state.data)
       ) : (
@@ -77,36 +90,36 @@ export const NoAlerts = () => <StateMessage tone="empty" title="No alerts set" d
 export const StatusBadge = ({ alert }: { alert?: Alert }) =>
   alert?.status === 'triggered' ? <Badge variant="neutral">Triggered</Badge> : alert?.status === 'near' ? <Badge variant="neutral">Near</Badge> : null;
 
-/** Logo and tag: how a symbol is shown in the table. */
+/** Logo and tag: how a symbol is shown in the table. A large logo (30px) and a small tag, 12px apart (Figma). */
 const SymbolMark = ({ row }: { row: Pick<WatchRow, 'symbol' | 'logo' | 'kind'> }) => (
   <span className={styles.symbol}>
-    <SymbolLogo symbol={row.symbol} {...row.logo} />
-    <Tag category={kindCategory(row.kind)}>{row.symbol}</Tag>
+    <SymbolLogo symbol={row.symbol} {...row.logo} size="lg" />
+    <Tag category={kindCategory(row.kind)} size="sm">{row.symbol}</Tag>
   </span>
 );
 
 const SINGULAR = { stock: 'Stock', index: 'Index', future: 'Future', forex: 'Forex', crypto: 'Crypto' } as const;
 
+/** The headline number sits in a 2-column widget: 5 digits or more get 1 decimal so it fits ("92,415.0", as in Figma). */
+const headlineDecimals = (r: WatchRow) => (r.price >= 10_000 ? Math.min(r.decimals, 1) : r.decimals);
+
 // --- Headline: the biggest move today -----------------------------------------------------------
 
 export function BiggestMove({ state, onRetry }: { state: Loadable<WatchRow>; onRetry: () => void }) {
   return (
-    <Widget title="Biggest move today" state={state} onRetry={onRetry} loading={<Skeleton lines={3} label="Loading moves" />} emptyTitle="Nothing watched yet">
-      {(top) => {
-        return (
-          <div className={styles.biggest}>
-            <div className={styles.biggestHead}>
-              <SymbolLogo symbol={top.symbol} {...top.logo} />
-              <div className={styles.biggestName}>
-                <span className={styles.instrument}>{top.name}</span>
-                <span className={styles.venue}>{SINGULAR[top.kind]} · {top.venue}</span>
-              </div>
-              <Tag category={kindCategory(top.kind)}>{top.symbol}</Tag>
+    <Widget title="Biggest move today" menu state={state} onRetry={onRetry} loading={<Skeleton lines={3} label="Loading moves" />} emptyTitle="Nothing watched yet">
+      {(top) => (
+        <div className={styles.biggest}>
+          <div className={styles.biggestHead}>
+            <SymbolLogo symbol={top.symbol} {...top.logo} />
+            <div className={styles.biggestName}>
+              <span className={styles.instrument}>{top.name}</span>
+              <span className={styles.venue}>{SINGULAR[top.kind]} · {top.venue}</span>
             </div>
-            <Stat label="Last price" value={formatPrice(top.price, top.decimals)} change={changeLine(top)} size="lg" />
           </div>
-        );
-      }}
+          <Stat label="Last price" value={formatPrice(top.price, headlineDecimals(top))} change={changeLine(top)} size="lg" />
+        </div>
+      )}
     </Widget>
   );
 }
@@ -117,6 +130,7 @@ export function SymbolDistribution({ state, onRetry }: { state: Loadable<Distrib
   return (
     <Widget
       title="Symbol distribution"
+      menu
       state={state}
       onRetry={onRetry}
       loading={<Skeleton variant="block" height={144} label="Loading distribution" />}
@@ -138,33 +152,32 @@ export function SymbolDistribution({ state, onRetry }: { state: Loadable<Distrib
 // --- AI summary (mock: written from the numbers) -------------------------------------------------
 
 /** What each summary point is about: the day's moves, the asset classes, the alert levels. */
-const TOPIC_ICON = { moves: ArrowUpDown, classes: ChartPie, alerts: BellRing } as const;
+const TOPIC_ICON = { moves: ArrowUpDown, classes: ChartPie } as const;
 
 export function AiSummary({ state, onRetry }: { state: Loadable<SummaryPoint[]>; onRetry: () => void }) {
   return (
     <Widget
       title="AI summary"
-      actions={<Badge variant="neutral">Beta</Badge>}
+      icon={Sparkles}
+      badge={<Badge variant="neutral">Beta</Badge>}
+      menu
       state={state}
       onRetry={onRetry}
       loading={<Skeleton lines={5} label="Writing summary" />}
       emptyTitle="Nothing to summarize"
     >
       {(points) => (
-        <div className={styles.summary}>
-          <ul className={styles.summaryList}>
-            {points.map((p) => {
-              const Icon = TOPIC_ICON[p.topic];
-              return (
-                <li key={p.topic} className={styles.summaryPoint}>
-                  <Icon {...iconProps} className={styles.summaryIcon} />
-                  <span className={styles.summaryText}>{p.text}</span>
-                </li>
-              );
-            })}
-          </ul>
-          <p className={styles.footnote}>From sample prices, close 14 Dec 2026. AI summaries can be wrong. Not investment advice.</p>
-        </div>
+        <ul className={styles.summaryList}>
+          {points.map((p) => {
+            const Icon = TOPIC_ICON[p.topic];
+            return (
+              <li key={p.topic} className={styles.summaryPoint}>
+                <Icon {...iconProps} className={styles.summaryIcon} />
+                <span className={styles.summaryText}>{p.text}</span>
+              </li>
+            );
+          })}
+        </ul>
       )}
     </Widget>
   );
@@ -180,6 +193,7 @@ export function News({ state, onRetry }: { state: Loadable<NewsItem[]>; onRetry:
     <Widget
       title="News"
       actions={<Button variant="ghost" size="sm">View all</Button>}
+      menu
       state={state}
       onRetry={onRetry}
       loading={<Skeleton lines={8} label="Loading news" />}
@@ -188,7 +202,7 @@ export function News({ state, onRetry }: { state: Loadable<NewsItem[]>; onRetry:
     >
       {(items) => (
         <ul className={styles.news} aria-label="Latest news about watched symbols">
-          {items.slice(0, 4).map((n) => (
+          {items.slice(0, 2).map((n) => (
             <li key={n.id} className={styles.newsItem}>
               <span className={styles.newsMeta}>
                 <SymbolLogo symbol={n.symbol} {...n.logo} />

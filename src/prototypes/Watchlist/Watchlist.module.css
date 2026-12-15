@@ -75,11 +75,11 @@
 
 .subtle { color: var(--color-text-subtle); }
 
-/* Symbol cell: logo and tag on one line. */
+/* Symbol cell: logo and tag on one line, 12px apart in compact (Figma; off the spacing scale, which has 10 and 15). */
 .symbol {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-8);
+  gap: calc(var(--space-12) * 1.5);
   white-space: nowrap;
 }
 
@@ -90,9 +90,10 @@
   line-height: var(--typography-body-m-line-height);
   font-weight: var(--font-weight-medium);
   letter-spacing: var(--typography-body-m-letter-spacing);
-  /* Wide enough that the longest names ("US dollar / Japanese yen") take two lines at most in a narrow table. */
+  /* 94px: the longest names ("US dollar / Japanese yen") take two lines at most, and at 1440 with the panel open the
+     table fits its card with the 30px logos. */
   display: block;
-  min-width: calc(var(--size-icon) * 6.25);
+  min-width: calc(var(--size-icon) * 5.875);
 }
 
 .last {
@@ -159,14 +160,6 @@
 }
 
 /* --- AI summary ---------------------------------------------------------------------------------- */
-/* Fills the card body, so the disclaimer sits at the bottom of the widget however tall the row is. */
-.summary {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-16);
-  min-height: 100%;
-}
-
 .summaryList {
   display: flex;
   flex-direction: column;
@@ -199,22 +192,12 @@
   color: var(--color-text-default);
 }
 
-.footnote {
-  margin: auto 0 0; /* pinned to the bottom of the widget */
-  font-family: var(--typography-body-xs-font-family);
-  font-size: var(--typography-body-xs-font-size);
-  line-height: var(--typography-body-xs-line-height);
-  font-weight: var(--typography-body-xs-font-weight);
-  letter-spacing: var(--typography-body-xs-letter-spacing);
-  color: var(--color-text-subtle);
-}
-
 /* --- News ---------------------------------------------------------------------------------------- */
-/* Two columns of headlines (2 × 2), one when the widget is too narrow for two. */
+/* The two latest headlines, one under the other. */
 .news {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(max(calc(var(--size-icon) * 11), calc((100% - var(--space-32)) / 2)), 1fr));
-  gap: var(--space-24) var(--space-32);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-32);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -298,14 +281,17 @@
   gap: var(--space-8);
 }
 
+/* The name semibold, the symbol after it in the light Label M weight and subtle (Figma). */
 .alertName {
   font-family: var(--typography-label-m-font-family);
   font-size: var(--typography-label-m-font-size);
   line-height: var(--typography-label-m-line-height);
-  font-weight: var(--typography-label-m-font-weight);
+  font-weight: var(--font-weight-semibold);
   letter-spacing: var(--typography-label-m-letter-spacing);
   color: var(--color-text-default);
 }
+
+.alertName .subtle { font-weight: var(--typography-label-m-font-weight); }
 
 .alertValues {
   display: flex;

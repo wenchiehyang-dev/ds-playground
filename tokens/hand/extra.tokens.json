@@ -41,6 +41,11 @@
         "$type": "color",
         "$value": "#64748d52",
         "$description": "Hand-added, mirrors Figma color/alpha/neutral-32 (14 Dec 2026): neutral/500 at 32%, light border/control."
+      },
+      "neutral-900-50": {
+        "$type": "color",
+        "$value": "#0b172980",
+        "$description": "neutral/900 at 50%. Glow theme: frosted widget fill."
       }
     },
     "surface": {
@@ -58,6 +63,16 @@
         "$type": "color",
         "$value": "{color.neutral.0}",
         "$description": "Tooltips, popovers, active nav item, selected segment. Light: white, lifted by shadow/raised."
+      },
+      "widget": {
+        "$type": "color",
+        "$value": "#00000000",
+        "$description": "Fill of an outline widget (Card) in AppShell frame=\"flat\". Transparent in light and dark: the page runs through and the border draws the box. Glow theme: frosted glass."
+      },
+      "table-header": {
+        "$type": "color",
+        "$value": "{color.surface.subtle}",
+        "$description": "Table header band. surface/subtle in light and dark; transparent in glow, so the frosted widget shows through."
       }
     },
     "border": {
@@ -260,6 +275,20 @@
         "unit": "px"
       },
       "$description": "Hand-added (14 Dec 2026), not in Figma Primitives yet: the largest gap. Compact: 40px (Figma Density · Compact space/64)."
+    }
+  },
+  "effect": {
+    "backdrop": {
+      "widget": {
+        "$value": "none",
+        "$description": "backdrop-filter of an outline widget in a flat frame. none in light and dark; glow theme blurs the page glow behind widgets."
+      }
+    }
+  },
+  "gradient": {
+    "page": {
+      "$value": "none",
+      "$description": "Background image of AppShell, over --color-surface-page. none in light and dark; glow theme paints the page glow."
     }
   }
 }

@@ -8,7 +8,8 @@
   padding: var(--space-16);
   overflow: hidden; /* the page itself never scrolls; main, nav and panel bodies do */
   color: var(--color-text-default);
-  background: var(--color-surface-page);
+  /* --gradient-page is none except in the glow theme, which paints a glow over the top of the page. */
+  background: var(--gradient-page), var(--color-surface-page);
 }
 
 .column {
@@ -95,7 +96,6 @@
 .flat {
   gap: 0;
   padding: 0;
-  background: var(--color-surface-page);
 }
 
 .flat .column,

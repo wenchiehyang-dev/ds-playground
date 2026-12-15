@@ -22,6 +22,8 @@ export type SymbolLogoProps = {
    * it is then decorative.
    */
   label?: string;
+  /** md (default): 24px, like `Flag`, for lists and widget headers. lg: 30px, for table rows next to a small `Tag`. */
+  size?: 'md' | 'lg';
   className?: string;
 };
 
@@ -31,15 +33,15 @@ function monogram(symbol: string) {
 }
 
 /**
- * The mark of an instrument in a list row, a 24px circle with the same size and `--color-border-control` ring as
- * `Flag`. In order of preference it shows the issuer's logo (`src`), flags (`flags`: a country, or a currency
+ * The mark of an instrument in a list row, a 24px circle (30px with `size="lg"`) with the same size and
+ * `--color-border-control` ring as `Flag`. In order of preference it shows the issuer's logo (`src`), flags (`flags`: a country, or a currency
  * pair as two overlapping flags), an icon (`icon`, e.g. for a commodity) or a monogram in Label XS semibold on
  * `--color-surface-subtle`. The design system ships no logos: they are third-party trademarks, passed in per screen.
  */
-export function SymbolLogo({ symbol, src, flags, icon: Icon, text, label, className }: SymbolLogoProps) {
+export function SymbolLogo({ symbol, src, flags, icon: Icon, text, label, size = 'md', className }: SymbolLogoProps) {
   const [failed, setFailed] = useState<string | undefined>(undefined);
   const a11y = label ? { role: 'img' as const, 'aria-label': label } : { 'aria-hidden': true as const };
-  const cls = (...c: (string | undefined)[]) => [...c, className].filter(Boolean).join(' ');
+  const cls = (...c: (string | undefined)[]) => [...c, size === 'lg' ? styles.lg : undefined, className].filter(Boolean).join(' ');
 
   if (src && failed !== src) {
     return (
@@ -48,7 +50,7 @@ export function SymbolLogo({ symbol, src, flags, icon: Icon, text, label, classN
       </span>
     );
   }
-  if (flags?.length === 1) return <Flag country={flags[0]} className={className} {...(label ? { label } : {})} />;
+  if (flags?.length === 1) return <Flag country={flags[0]} className={cls()} {...(label ? { label } : {})} />;
   if (flags?.length === 2) {
     return (
       <span className={cls(styles.pair)} {...a11y}>

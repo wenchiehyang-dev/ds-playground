@@ -18,6 +18,7 @@ const meta = {
     icon: { control: false, description: 'A lucide icon for instruments with no issuer, e.g. a commodity.' },
     text: { control: 'text', description: 'Up to 2 characters instead of the monogram.' },
     label: { control: 'text', description: 'Accessible name. Leave out when the name is written next to the logo.' },
+    size: { control: 'inline-radio', options: ['md', 'lg'] },
   },
 } satisfies Meta<typeof SymbolLogo>;
 export default meta;
@@ -43,6 +44,20 @@ export const AssetClasses: Story = {
       <SymbolLogo symbol="GC" icon={Coins} label="Gold" />
       <SymbolLogo symbol="BTC/EUR" src={bitcoinLogo} label="Bitcoin" />
       <SymbolLogo symbol="ETH/EUR" src={ethereumLogo} label="Ether" />
+    </div>
+  ),
+};
+
+/** Sizes: md (24px, default) for lists and widget headers, lg (30px) for table rows. Flags and pairs grow with it. */
+export const Sizes: Story = {
+  render: () => (
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, auto)', alignItems: 'center', gap: 'var(--space-8)' }}>
+      {(['md', 'lg'] as const).flatMap((size) => [
+        <SymbolLogo key={`${size}-sap`} symbol="SAP" src={sapLogo} label="SAP" size={size} />,
+        <SymbolLogo key={`${size}-dax`} symbol="DAX" flags={['DE']} label="DAX" size={size} />,
+        <SymbolLogo key={`${size}-eurusd`} symbol="EUR/USD" flags={['EU', 'US']} label="Euro / US dollar" size={size} />,
+        <SymbolLogo key={`${size}-gc`} symbol="GC" icon={Coins} label="Gold" size={size} />,
+      ])}
     </div>
   ),
 };

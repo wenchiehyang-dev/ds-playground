@@ -10,6 +10,7 @@ const meta = {
   argTypes: {
     children: { control: 'text', description: 'The identifier: a ticker, a pair or a contract code.' },
     category: { control: 'inline-radio', options: [undefined, 1, 2, 3, 4, 5] },
+    size: { control: 'inline-radio', options: ['md', 'sm'] },
   },
 } satisfies Meta<typeof Tag>;
 export default meta;
@@ -33,12 +34,22 @@ export const Identifiers: Story = {
   ),
 };
 
-/** In a list row: a `SymbolLogo` first, then the tag, then the name in running text. */
-export const WithLogo: Story = {
+/** Sizes: md (default) for a tag on its own, sm for table rows (less room around the same Data XS text). */
+export const Sizes: Story = {
   render: () => (
     <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-8)' }}>
-      <SymbolLogo symbol="ASML" />
       <Tag category={1}>ASML</Tag>
+      <Tag category={1} size="sm">ASML</Tag>
+    </div>
+  ),
+};
+
+/** In a table row: a large `SymbolLogo` (30px), then a small tag, then the name in running text. */
+export const WithLogo: Story = {
+  render: () => (
+    <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-16)' }}>
+      <SymbolLogo symbol="ASML" size="lg" />
+      <Tag category={1} size="sm">ASML</Tag>
       <span>ASML Holding</span>
     </div>
   ),

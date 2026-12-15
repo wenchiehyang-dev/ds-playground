@@ -1,0 +1,12 @@
+{
+  "$description": "Glow theme overrides for Brand B. Built to [data-brand=\"b\"][data-theme=\"glow\"]. Hand-written, not in Figma variables.",
+  "color": {
+    "glow": {
+      "primary": {
+        "$type": "color",
+        "$value": "{color.violet.500}",
+        "$description": "Glow theme. Main color of the page glow (violet/500)."
+      }
+    }
+  }
+}

@@ -2,7 +2,7 @@
  * Do not edit directly, this file was auto-generated.
  */
 
-[data-brand][data-theme="dark"] {
+[data-brand]:is([data-theme="dark"], [data-theme="glow"]) {
   color-scheme: dark;
   --color-surface-page: var(--color-neutral-950); /** Dark theme. Page background behind cards. */
   --color-surface-default: var(--color-neutral-900); /** Dark theme. Card and control background. */

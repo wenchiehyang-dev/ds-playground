@@ -50,7 +50,7 @@
   letter-spacing: var(--typography-label-s-letter-spacing);
   color: var(--color-text-subtle);
   white-space: nowrap;
-  background: var(--color-surface-subtle);
+  background: var(--color-surface-table-header); /* surface/subtle; none in glow */
 }
 
 .end { text-align: end; }

@@ -61,6 +61,9 @@ not in Storybook. Storybook only documents the design system.
    `?theme=light` in the URL) switch them; check all four. The viewer opens every screen in dark;
    a screen meant to open in light sets `defaultTheme: 'light'` in its registry entry. Use `--color-text-danger` for error text and
    `--color-border-focus` for focus rings and selected states (not `--color-action-primary`).
+   **Glow** (`?theme=glow`, the Figma "Glow background" frame) is a third theme: dark plus a page glow behind the
+   top of the page and frosted widgets (`--gradient-page`, `--color-surface-widget`, `--effect-backdrop-widget`). It is
+   token-only too: a dashboard built from AppShell flat + Card needs nothing extra. Check dashboards in Glow (Brand A) as well.
 8. **Look at it before you say it's done.** After building or changing a screen, open it in the
    prototype viewer with the Playwright MCP and take a screenshot in each of the four combos
    (Brand A light, Brand A dark, Brand B light, Brand B dark). Look for visual defects: text or

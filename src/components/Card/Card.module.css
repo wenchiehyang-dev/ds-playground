@@ -56,6 +56,10 @@
 }
 
 .title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12); /* icon, text and a badge after it */
+  min-width: 0;
   margin: 0;
   font-family: var(--typography-display-s-font-family);
   font-size: var(--typography-display-s-font-size);
@@ -64,6 +68,8 @@
   letter-spacing: var(--typography-display-s-letter-spacing);
   font-stretch: var(--typography-display-s-font-stretch);
 }
+
+.icon { flex: none; }
 
 .body {
   flex: 1 1 auto;
@@ -120,5 +126,10 @@
 }
 
 /* Inside AppShell frame="flat": an outline card has no fill, so the page surface runs through it and the
-   border alone draws the box. */
+   border alone draws the box. The glow theme makes it frosted glass: --color-surface-widget (transparent in light
+   and dark) and --effect-backdrop-widget (none in light and dark) blur the page glow behind it. */
 :global([data-frame='flat']) .card:not(.raised) { background: none; }
+:global([data-frame='flat']) .card:not(.raised, .flat) {
+  background: var(--color-surface-widget);
+  backdrop-filter: var(--effect-backdrop-widget);
+}

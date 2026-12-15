@@ -10,10 +10,11 @@ import { AiSummary, BiggestMove, News, SymbolDistribution, WatchTable } from './
 import styles from './Watchlist.module.css';
 
 // Evenrate multi-asset watchlist (stocks, indices, futures, forex, crypto). Job: "Which of the symbols I follow moved
-// the most today, and is anything near a price level I care about?" Top-left: the biggest move today (the largest
-// number), then the symbol distribution, an AI summary (mock) and related news; under them the watchlist grouped by
-// asset class. The Alerts panel lists alerts nearest first. Frame: the same as FxDashboardV3 (AppShell flat + TopNav
-// + SideNav + WidgetGrid + SidePanel). Prices and news are static samples (data.ts): no market feed is wired up.
+// the most today, and is anything near a price level I care about?" One overview row, as in the Figma glow frame
+// (134:2420): symbol distribution, AI summary (mock), the biggest move today (the largest number) and related news;
+// under them the watchlist grouped by asset class. The Alerts panel lists alerts nearest first. Frame: the same as
+// FxDashboardV3 (AppShell flat + TopNav + SideNav + WidgetGrid + SidePanel). Prices and news are static samples
+// (data.ts): no market feed is wired up. Looks its best in the Glow theme (?theme=glow).
 
 const NAV = [
   { value: 'overview', label: 'Overview', icon: LayoutDashboard },
@@ -113,30 +114,27 @@ export function WatchlistView({ state, onRetry }: { state: Loadable<WatchlistDat
       header={
         <AppShell.Header
           title="My watchlist"
-          size="md"
+          size="xl"
           actions={state.status === 'ready' ? <span className={styles.asOf}>{AS_OF}</span> : undefined}
         />
       }
       panel={<AlertsPanel state={w.alerts} onRetry={onRetry} />}
     >
-      {/* Overview, two rows of 4 + 8 columns (1920 and 1440 alike): the biggest move (top-left, the largest number)
-          beside the AI summary, then the symbol distribution beside the news. News and summary share a width.
-          Its own grid, so only the table grows. */}
-      <WidgetGrid>
-        <WidgetGrid.Item span={4} spanMedium={4}>
-          <BiggestMove state={w.biggest} onRetry={onRetry} />
-        </WidgetGrid.Item>
-        <WidgetGrid.Item span={8} spanMedium={8}>
-          <AiSummary state={w.summary} onRetry={onRetry} />
-        </WidgetGrid.Item>
-        <WidgetGrid.Item span={4} spanMedium={4}>
+      {/* One grid, so the gap above the table is the grid gap (Figma). Overview in one row at full width:
+          3 + 3 + 2 + 4 columns; on a medium grid (1440 with the panel open) two rows of two (6 + 6). */}
+      <WidgetGrid fill>
+        <WidgetGrid.Item span={3} spanMedium={6}>
           <SymbolDistribution state={w.distribution} onRetry={onRetry} />
         </WidgetGrid.Item>
-        <WidgetGrid.Item span={8} spanMedium={8}>
+        <WidgetGrid.Item span={3} spanMedium={6}>
+          <AiSummary state={w.summary} onRetry={onRetry} />
+        </WidgetGrid.Item>
+        <WidgetGrid.Item span={2} spanMedium={6}>
+          <BiggestMove state={w.biggest} onRetry={onRetry} />
+        </WidgetGrid.Item>
+        <WidgetGrid.Item span={4} spanMedium={6}>
           <News state={w.news} onRetry={onRetry} />
         </WidgetGrid.Item>
-      </WidgetGrid>
-      <WidgetGrid fill>
         <WidgetGrid.Item span={12}>
           <WatchTable state={w.rows} onRetry={onRetry} />
         </WidgetGrid.Item>

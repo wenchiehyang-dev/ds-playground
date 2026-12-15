@@ -11,11 +11,11 @@ import './App.css';
 //   #/                         index of all prototypes
 //   #/<slug>[/<variant>]       a prototype, optionally one of its variants
 //   ...?brand=b                Brand B (default: Brand A)
-//   ...?theme=dark|light       theme (default: the prototype's defaultTheme, else dark)
+//   ...?theme=dark|light|glow  theme (default: the prototype's defaultTheme, else dark; glow = dark + page glow)
 // data-brand and data-theme go on <html>, so the whole page (body background included) switches.
 
 type Brand = 'a' | 'b';
-type Theme = 'light' | 'dark';
+type Theme = 'light' | 'dark' | 'glow';
 /** `theme` is only set when chosen explicitly; otherwise the prototype's default applies. */
 type Route = { slug: string; variant: string; brand: Brand; theme?: Theme };
 
@@ -25,7 +25,7 @@ function parseHash(hash: string): Route {
   const params = new URLSearchParams(query);
   const brand = params.get('brand') === 'b' ? 'b' : 'a';
   const themeParam = params.get('theme');
-  const theme = themeParam === 'dark' || themeParam === 'light' ? themeParam : undefined;
+  const theme = themeParam === 'dark' || themeParam === 'light' || themeParam === 'glow' ? themeParam : undefined;
   return { slug, variant, brand, theme };
 }
 
@@ -107,6 +107,7 @@ export default function App() {
               options={[
                 { value: 'light', label: 'Light' },
                 { value: 'dark', label: 'Dark' },
+                { value: 'glow', label: 'Glow' },
               ]}
             />
           </div>
@@ -153,6 +154,7 @@ export default function App() {
               options={[
                 { value: 'light', label: 'Light' },
                 { value: 'dark', label: 'Dark' },
+                { value: 'glow', label: 'Glow' },
               ]}
             />
           </div>

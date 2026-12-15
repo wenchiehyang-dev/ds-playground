@@ -1,0 +1,43 @@
+{
+  "$description": "Glow theme overrides shared by both brands: the dark theme plus a page glow and frosted widgets (Figma: Watchlist · Glow background, 134:2420). Built to [data-brand][data-theme=\"glow\"], after the dark files, which also apply to glow. Hand-written, not in Figma variables.",
+  "color": {
+    "surface": {
+      "widget": {
+        "$type": "color",
+        "$value": "{color.alpha.neutral-900-50}",
+        "$description": "Glow theme. Frosted widget: surface/default (neutral/900) at 50% over the page glow."
+      },
+      "table-header": {
+        "$type": "color",
+        "$value": "#00000000",
+        "$description": "Glow theme. No band: the frosted widget runs through the header."
+      }
+    },
+    "glow": {
+      "secondary": {
+        "$type": "color",
+        "$value": "{color.blue.600}",
+        "$description": "Glow theme. Second color of the page glow (top right)."
+      },
+      "accent": {
+        "$type": "color",
+        "$value": "{color.orange.500}",
+        "$description": "Glow theme. Warm spot in the page glow (top centre)."
+      }
+    }
+  },
+  "effect": {
+    "backdrop": {
+      "widget": {
+        "$value": "blur(12px)",
+        "$description": "Glow theme. Widgets blur the glow behind them (Figma background blur 24)."
+      }
+    }
+  },
+  "gradient": {
+    "page": {
+      "$value": "radial-gradient(ellipse 650px 260px at 41.7% 230px, color-mix(in srgb, var(--color-glow-primary) 28%, transparent), color-mix(in srgb, var(--color-glow-primary) 17%, transparent) 50%, transparent), radial-gradient(ellipse 480px 300px at 15.6% -110px, color-mix(in srgb, var(--color-glow-primary) 30%, transparent), color-mix(in srgb, var(--color-glow-primary) 18%, transparent) 50%, transparent), radial-gradient(ellipse 400px 250px at 46.9% -100px, color-mix(in srgb, var(--color-glow-accent) 58%, transparent), color-mix(in srgb, var(--color-glow-accent) 35%, transparent) 50%, transparent), radial-gradient(ellipse 600px 440px at 87.5% -60px, color-mix(in srgb, var(--color-glow-secondary) 82%, transparent), color-mix(in srgb, var(--color-glow-secondary) 49%, transparent) 50%, transparent), radial-gradient(ellipse 980px 440px at 54.7% -40px, color-mix(in srgb, var(--color-glow-primary) 98%, transparent), color-mix(in srgb, var(--color-glow-primary) 59%, transparent) 50%, transparent)",
+      "$description": "Glow theme. Page glow over --color-surface-page: five soft ellipses above the top edge, like the Figma frame's blurred shapes."
+    }
+  }
+}

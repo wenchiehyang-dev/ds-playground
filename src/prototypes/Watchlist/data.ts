@@ -114,7 +114,7 @@ export type NewsItem = { id: string; symbol: string; logo?: Logo; when: string; 
 export type WatchlistData = { rows: WatchRow[]; news: NewsItem[] };
 
 /** One point of the summary; the topic picks its icon. */
-export type SummaryPoint = { topic: 'moves' | 'classes' | 'alerts'; text: string };
+export type SummaryPoint = { topic: 'moves' | 'classes'; text: string };
 
 export type Distribution = { kind: Kind; label: string; category: 1 | 2 | 3 | 4 | 5; count: number }[];
 
@@ -199,9 +199,7 @@ function buildRows(): WatchRow[] {
 
 const SOURCE = 'Evenrate Newsdesk (sample)';
 const NEWS: NewsItem[] = [
-  { id: 'n1', symbol: 'BTC/EUR', logo: { src: bitcoinLogo }, when: '1 hour ago', source: SOURCE, headline: 'Bitcoin tops €92,000 as spot ETF inflows pick up for a third straight session' },
   { id: 'n2', symbol: 'ASML', logo: { src: asmlLogo }, when: '3 hours ago', source: SOURCE, headline: 'ASML climbs 2.4% as chip equipment orders beat forecasts; shares near €645' },
-  { id: 'n3', symbol: 'MC', logo: { src: lvmhLogo }, when: 'yesterday', source: SOURCE, headline: 'LVMH slides below €590 on softer luxury demand in Asia' },
   { id: 'n4', symbol: 'BRN G7', logo: { icon: Droplet }, when: '2 days ago', source: SOURCE, headline: 'Brent falls toward $72 as OPEC+ output talk weighs on crude' },
 ];
 
@@ -230,40 +228,33 @@ export function buildWatchlist(state: Loadable<WatchlistData>): WatchlistWidgets
     alerts: { status: 'ready', data: alerts },
     distribution: { status: 'ready', data: distribution },
     news: state.data.news.length ? { status: 'ready', data: state.data.news } : { status: 'empty' },
-    summary: { status: 'ready', data: summarize(rows, alerts) },
+    summary: { status: 'ready', data: summarize(rows) },
   };
 }
 
 /** The watchlist summary, written from the numbers (a mock of an AI summary: no model call). */
-function summarize(rows: WatchRow[], alerts: AlertRow[]): SummaryPoint[] {
+function summarize(rows: WatchRow[]): SummaryPoint[] {
   const up = rows.filter((r) => r.change1dPct > 0);
   const down = rows.filter((r) => r.change1dPct < 0);
   const best = [...rows].sort((a, b) => b.change1dPct - a.change1dPct);
   const worst = best.at(-1)!;
   const move = (r: WatchRow) => `${r.name} (${formatPct(r.change1dPct)})`;
-  const triggered = alerts.filter((a) => a.alert.status === 'triggered');
-  const near = alerts.filter((a) => a.alert.status === 'near');
   const kindsUp = KINDS.filter(({ kind }) => {
     const group = rows.filter((r) => r.kind === kind);
     return group.length && group.reduce((s, r) => s + r.change1dPct, 0) / group.length > 0;
   }).map((k) => k.label.toLowerCase());
 
-  const [moves, classes, levels] = [
+  const [moves, classes] = [
     `${up.length} of ${rows.length} symbols rose. ${move(best[0])} and ${move(best[1])} led; ${move(worst)} fell the most.`,
     kindsUp.length === 0
       ? `No asset class was up on average; ${down.length} symbols ended lower.`
       : kindsUp.length === 1
         ? `${kindsUp[0][0].toUpperCase()}${kindsUp[0].slice(1)} was the only asset class up on average; ${down.length} symbols ended lower.`
         : `Up on average: ${kindsUp.join(', ')}. ${down.length} symbols ended lower.`,
-    [
-      triggered.length ? `${triggered.map((a) => `${a.name} crossed ${formatPrice(a.alert.level, a.decimals)}`).join(', ')}.` : 'No alert triggered.',
-      near.length ? `Closest to a level: ${near.slice(0, 2).map((a) => `${a.name}, ${formatPctPlain(a.alert.distancePct)} from ${formatPrice(a.alert.level, a.decimals)}`).join('; ')}.` : '',
-    ].filter(Boolean).join(' '),
   ];
   return [
     { topic: 'moves', text: moves },
     { topic: 'classes', text: classes },
-    { topic: 'alerts', text: levels },
   ];
 }
 
