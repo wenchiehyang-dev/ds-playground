@@ -60,71 +60,7 @@
   white-space: nowrap;
 }
 
-/* --- Logo (SideNav header) --------------------------------------------------------------------- */
-.logo {
-  display: flex;
-  align-items: center;
-  gap: var(--space-12);
-  color: var(--color-text-default);
-}
-
-.logoMark {
-  flex: none;
-  width: calc(var(--size-icon) * 1.125); /* 18px */
-  height: calc(var(--size-icon) * 1.125);
-  fill: currentColor;
-}
-
-.logoWord {
-  font-family: var(--typography-display-m-font-family);
-  font-size: var(--typography-display-m-font-size);
-  line-height: var(--typography-display-m-line-height);
-  font-weight: var(--font-weight-extrabold);
-  letter-spacing: var(--typography-display-m-letter-spacing);
-}
-
-/* --- Market status (SideNav footer) ------------------------------------------------------------- */
-.status {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-12);
-}
-
-.statusOpen {
-  composes: textLabelS;
-  display: flex;
-  align-items: center;
-  gap: var(--space-12);
-  font-weight: var(--font-weight-medium);
-  color: var(--color-text-default);
-}
-
-/* Market open = up color, the same green as a rise (no status/success token yet). */
-.statusDot {
-  width: calc(var(--size-icon) * 0.375); /* 6px */
-  height: calc(var(--size-icon) * 0.375);
-  background: var(--color-change-up);
-  border-radius: var(--radius-9999);
-}
-
-.statusTerm {
-  composes: textLabelXs;
-  display: flex;
-  flex-direction: column;
-  color: var(--color-text-subtle);
-}
-
-.statusValue {
-  composes: textDataXs;
-  color: var(--color-text-default);
-}
-
 /* --- Page header and pair picker ----------------------------------------------------------------- */
-.asOf {
-  composes: textBodyXs;
-  color: var(--color-text-subtle);
-}
-
 .pairPlaceholder {
   display: flex;
   flex-direction: column;

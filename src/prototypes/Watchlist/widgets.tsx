@@ -1,7 +1,7 @@
 import type { MouseEvent, ReactNode } from 'react';
 import { ArrowUpDown, ChartPie, EllipsisVertical, Plus, Sparkles } from 'lucide-react';
 import { Badge, Button, Card, Delta, iconProps, RingChart, Skeleton, Sparkline, Stat, StateMessage, SymbolLogo, Table, Tag, type IconComponent } from 'ds-playground';
-import type { Loadable } from '../FxDashboard/data';
+import type { Loadable } from '../shared/fxData';
 import {
   formatLevel,
   formatLevelShort,

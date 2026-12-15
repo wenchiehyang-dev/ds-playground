@@ -1,4 +1,4 @@
-// All data for the FX dashboard: fetching, calculations, formatting and the mocked chat script.
+// FX data shared by the euro-rate screens (FX dashboard, Rates, Nordic currencies, CHF hedging, EM carry): fetching, calculations, formatting and the mocked chat script.
 // Components never fetch or calculate; they get props built here.
 //
 // Flow:

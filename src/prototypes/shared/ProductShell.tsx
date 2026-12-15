@@ -1,0 +1,131 @@
+import { useContext, useState, type ReactNode } from 'react';
+import { Bell, Search } from 'lucide-react';
+import { AppShell, Avatar, Button, SideNav, TextField, TopNav } from 'ds-playground';
+import { ViewerControls } from '../../ViewerControls';
+import { ViewerContext } from '../../viewerContext';
+import { Logo, LogoMark } from './brand';
+import { PRODUCT_NAME, useBrand } from './useBrand';
+import { LINK_TARGET, LINKS, linkFor, NAV } from './nav';
+import styles from './shared.module.css';
+
+// The page frame every screen shares, like FxDashboardV3 set it up: AppShell flat (compact), SideNav on the left
+// (collapsible, resizable, the product logo, the viewer's controls at the top of its footer), TopNav over main.
+// Nav items open other prototypes through the viewer (shared/nav.ts), keeping the brand and theme.
+
+// Mock account photo: Unsplash, free license (Vitaly Gariev). Falls back to the initials if it can't load.
+const AVATAR = 'https://images.unsplash.com/photo-1758518727888-ffa196002e59?auto=format&fit=facearea&facepad=3&w=96&h=96&q=80';
+
+/** Collapsed or not survives moving between screens (each screen mounts its own SideNav). */
+let navCollapsed = false;
+
+export type ProductShellProps = {
+  /** This screen's slug: marks its nav item and top link as current. */
+  page: string;
+  /** Page title (AppShell.Header). */
+  title: ReactNode;
+  /** Header size. Default md (the dashboard page title). */
+  titleSize?: 'md' | 'xl';
+  /** Right side of the header, e.g. the "as of" line or the screen's one primary action. */
+  headerActions?: ReactNode;
+  /** A SidePanel, or nothing. */
+  panel?: ReactNode;
+  /** Nav footer under the viewer controls: market status. Default: exchanges closed after the 14 Dec close. */
+  status?: ReactNode;
+  children: ReactNode;
+};
+
+export function ProductShell({ page, title, titleSize = 'md', headerActions, panel, status, children }: ProductShellProps) {
+  const viewer = useContext(ViewerContext);
+  const brand = useBrand();
+  const [collapsed, setCollapsed] = useState(navCollapsed);
+  // Outside the viewer (no context) the links only mark themselves current.
+  const [localPage, setLocalPage] = useState(page);
+  const current = viewer ? page : localPage;
+  const open = (slug: string) => (viewer ? viewer.open(slug) : setLocalPage(slug));
+
+  return (
+    <AppShell
+      data-density="compact"
+      frame="flat"
+      nav={
+        <SideNav
+          aria-label={PRODUCT_NAME[brand]}
+          collapsible
+          resizable
+          collapsed={collapsed}
+          onCollapsedChange={(next) => {
+            navCollapsed = next;
+            setCollapsed(next);
+          }}
+          header={<Logo />}
+          mark={<LogoMark />}
+          items={NAV}
+          value={current}
+          onChange={open}
+          footer={
+            <>
+              <ViewerControls />
+              {status ?? <ExchangeStatus />}
+            </>
+          }
+        />
+      }
+      topBar={
+        <TopNav
+          aria-label="Sections"
+          links={LINKS}
+          value={linkFor(current)}
+          onChange={(link) => open(LINK_TARGET[link])}
+          search={<TextField label="Search markets" hideLabel variant="search" icon={Search} placeholder="Search" shortcut="⌘K" />}
+          actions={
+            <>
+              <Button variant="ghost" size="sm" icon={Bell} iconOnly indicator aria-label="Alerts, 3 unread" />
+              <Avatar initials="WY" name="Your account" src={AVATAR} />
+            </>
+          }
+        />
+      }
+      header={<AppShell.Header title={title} size={titleSize} actions={headerActions} />}
+      panel={panel}
+    >
+      {children}
+    </AppShell>
+  );
+}
+
+/** Nav footer: exchange status (a mock: closed after the 14 Dec close) and the next open. */
+export function ExchangeStatus() {
+  return (
+    <div className={styles.status}>
+      <span className={styles.statusLine}>
+        <span className={styles.statusDotClosed} aria-hidden="true" />
+        Euronext · Xetra closed
+      </span>
+      <span className={styles.statusTerm}>
+        Next open
+        <span className={styles.statusValue}>Tue 15 Dec, 09:00 CET</span>
+      </span>
+      <span className={styles.statusTerm}>Sample prices, not live</span>
+    </div>
+  );
+}
+
+/** Nav footer for the screens on live ECB rates: markets open and the next fixing. */
+export function FixingStatus({ nextFixing }: { nextFixing: string }) {
+  return (
+    <div className={styles.status}>
+      <span className={styles.statusLine}>
+        <span className={styles.statusDotOpen} aria-hidden="true" />
+        Markets open
+      </span>
+      <span className={styles.statusTerm}>
+        Next ECB fixing
+        <span className={styles.statusValue}>{nextFixing}</span>
+      </span>
+      <span className={styles.statusTerm}>Source: ECB via Frankfurter</span>
+    </div>
+  );
+}
+
+/** Header "as of" line. */
+export const AsOf = ({ children }: { children: ReactNode }) => <span className={styles.asOf}>{children}</span>;

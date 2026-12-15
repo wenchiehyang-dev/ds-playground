@@ -1,0 +1,327 @@
+/* Shared by every screen: the logo, the nav footer status, and the inside of the shared widgets.
+   Only the inside of widgets: layout comes from AppShell, WidgetGrid and SidePanel. Tokens only. */
+
+/* --- Text styles (one of the 17, all tokens together) ------------------------------------------- */
+.textLabelS {
+  font-family: var(--typography-label-s-font-family);
+  font-size: var(--typography-label-s-font-size);
+  line-height: var(--typography-label-s-line-height);
+  font-weight: var(--typography-label-s-font-weight);
+  letter-spacing: var(--typography-label-s-letter-spacing);
+}
+
+.textLabelXs {
+  font-family: var(--typography-label-xs-font-family);
+  font-size: var(--typography-label-xs-font-size);
+  line-height: var(--typography-label-xs-line-height);
+  font-weight: var(--typography-label-xs-font-weight);
+  letter-spacing: var(--typography-label-xs-letter-spacing);
+}
+
+.textBodyXs {
+  font-family: var(--typography-body-xs-font-family);
+  font-size: var(--typography-body-xs-font-size);
+  line-height: var(--typography-body-xs-line-height);
+  font-weight: var(--typography-body-xs-font-weight);
+  letter-spacing: var(--typography-body-xs-letter-spacing);
+}
+
+.textBodyM {
+  font-family: var(--typography-body-m-font-family);
+  font-size: var(--typography-body-m-font-size);
+  line-height: var(--typography-body-m-line-height);
+  font-weight: var(--typography-body-m-font-weight);
+  letter-spacing: var(--typography-body-m-letter-spacing);
+}
+
+.textDataXs {
+  font-family: var(--typography-data-xs-font-family);
+  font-size: var(--typography-data-xs-font-size);
+  line-height: var(--typography-data-xs-line-height);
+  font-weight: var(--typography-data-xs-font-weight);
+  letter-spacing: var(--typography-data-xs-letter-spacing);
+  font-variant-numeric: tabular-nums;
+}
+
+.textDataS {
+  font-family: var(--typography-data-s-font-family);
+  font-size: var(--typography-data-s-font-size);
+  line-height: var(--typography-data-s-line-height);
+  font-weight: var(--typography-data-s-font-weight);
+  letter-spacing: var(--typography-data-s-letter-spacing);
+  font-variant-numeric: tabular-nums;
+}
+
+.subtle { color: var(--color-text-subtle); }
+
+/* --- Logo (SideNav header) --------------------------------------------------------------------- */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  color: var(--color-text-default);
+}
+
+.logoMark {
+  flex: none;
+  width: calc(var(--size-icon) * 1.125); /* 18px */
+  height: calc(var(--size-icon) * 1.125);
+  fill: currentColor;
+}
+
+/* Northcurve's frame and curve are lines, not shapes. */
+.logoStroke {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.25;
+  stroke-linecap: square;
+}
+
+/* Evenrate: lowercase, extrabold (the wordmark weight). */
+.logoWord {
+  font-family: var(--typography-display-m-font-family);
+  font-size: var(--typography-display-m-font-size);
+  line-height: var(--typography-display-m-line-height);
+  font-weight: var(--font-weight-extrabold);
+  letter-spacing: var(--typography-display-m-letter-spacing);
+}
+
+/* Northcurve: the same display face, set wide and a step lighter, so the two marks don't read as one product. */
+.logoWordB {
+  font-family: var(--typography-display-s-font-family);
+  font-size: var(--typography-display-s-font-size);
+  line-height: var(--typography-display-s-line-height);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--typography-display-s-letter-spacing);
+  font-stretch: var(--typography-display-s-font-stretch);
+}
+
+/* --- Nav footer status --------------------------------------------------------------------------- */
+.status {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+.statusLine {
+  composes: textLabelS;
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-default);
+}
+
+.statusDotClosed,
+.statusDotOpen {
+  width: calc(var(--size-icon) * 0.375); /* 6px */
+  height: calc(var(--size-icon) * 0.375);
+  border-radius: var(--radius-9999);
+}
+
+/* Closed = a neutral dot; open = the up color, the same green as a rise (no status/success token yet). */
+.statusDotClosed { background: var(--color-text-subtle); }
+.statusDotOpen { background: var(--color-change-up); }
+
+.statusTerm {
+  composes: textLabelXs;
+  display: flex;
+  flex-direction: column;
+  color: var(--color-text-subtle);
+}
+
+.statusValue {
+  composes: textDataXs;
+  color: var(--color-text-default);
+}
+
+/* --- Page header --------------------------------------------------------------------------------- */
+.asOf {
+  composes: textBodyXs;
+  color: var(--color-text-subtle);
+}
+
+/* --- Chart with ranges --------------------------------------------------------------------------- */
+.chartBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.rangeStats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-16);
+  margin: 0;
+}
+
+.rangeStats div {
+  display: flex;
+  gap: var(--space-8);
+  align-items: baseline;
+}
+
+.rangeStats dt {
+  font-family: var(--typography-label-s-font-family);
+  font-size: var(--typography-label-s-font-size);
+  line-height: var(--typography-label-s-line-height);
+  font-weight: var(--typography-label-s-font-weight);
+  letter-spacing: var(--typography-label-s-letter-spacing);
+  color: var(--color-text-subtle);
+}
+
+.rangeStats dd {
+  font-family: var(--typography-data-xs-font-family);
+  font-size: var(--typography-data-xs-font-size);
+  line-height: var(--typography-data-xs-line-height);
+  font-weight: var(--typography-data-xs-font-weight);
+  letter-spacing: var(--typography-data-xs-letter-spacing);
+  font-variant-numeric: tabular-nums;
+  margin: 0;
+}
+
+/* --- Picker row placeholder (loading, error) ---------------------------------------------------- */
+.pickerPlaceholder {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-4);
+  height: 100%;
+  padding: var(--space-16) var(--space-24);
+}
+
+/* --- Label / value list -------------------------------------------------------------------------- */
+.facts {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+
+.fact {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-16);
+  padding: var(--space-12) 0;
+  border-bottom: var(--border-width-default) solid var(--color-border-subtle);
+}
+
+.fact:last-child { border-bottom: 0; }
+
+.fact dt {
+  font-family: var(--typography-label-s-font-family);
+  font-size: var(--typography-label-s-font-size);
+  line-height: var(--typography-label-s-line-height);
+  font-weight: var(--typography-label-s-font-weight);
+  letter-spacing: var(--typography-label-s-letter-spacing);
+  color: var(--color-text-subtle);
+}
+
+.fact dd {
+  font-family: var(--typography-data-s-font-family);
+  font-size: var(--typography-data-s-font-size);
+  line-height: var(--typography-data-s-line-height);
+  font-weight: var(--typography-data-s-font-weight);
+  letter-spacing: var(--typography-data-s-letter-spacing);
+  font-variant-numeric: tabular-nums;
+  margin: 0;
+  text-align: end;
+  color: var(--color-text-default);
+}
+
+/* --- Symbol cell, numbers ------------------------------------------------------------------------ */
+.symbolCell {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-12);
+  white-space: nowrap;
+}
+
+.symbolName {
+  composes: textBodyM;
+  white-space: normal;
+}
+
+.num {
+  composes: textDataS;
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+}
+
+.numSubtle {
+  composes: textDataS;
+  white-space: nowrap;
+  color: var(--color-text-subtle);
+}
+
+/* --- Lists of rows inside a card (alerts, events, headlines) -------------------------------------- */
+.list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.listRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  padding: var(--space-12) 0;
+  border-bottom: var(--border-width-default) solid var(--color-border-subtle);
+}
+
+.listRow:first-child { padding-top: 0; }
+.listRow:last-child { border-bottom: 0; padding-bottom: 0; }
+
+.rowMain {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.rowTitle {
+  composes: textBodyM;
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-default);
+}
+
+.rowMeta {
+  composes: textLabelXs;
+  color: var(--color-text-subtle);
+}
+
+.rowValues {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  flex: none;
+}
+
+/* A small note under a widget's content, e.g. where sample values come from. */
+.note {
+  composes: textBodyXs;
+  margin: 0;
+  color: var(--color-text-subtle);
+}
+
+/* Stack of blocks inside a card or panel. */
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+}
+
+.stackTight {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+/* Sparkline column: a table cell sizes to its content. 72px. */
+.trend {
+  display: block;
+  width: calc(var(--size-icon) * 4.5);
+  margin-inline-start: auto;
+}

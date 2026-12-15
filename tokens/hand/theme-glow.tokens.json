@@ -16,13 +16,13 @@
     "glow": {
       "secondary": {
         "$type": "color",
-        "$value": "{color.blue.600}",
-        "$description": "Glow theme. Second color of the page glow (top right)."
+        "$value": "{color.blue.800}",
+        "$description": "Glow theme. Second color of the page glow (top right): blue/800 (was 600, darkened 15 Dec 2026)."
       },
       "accent": {
         "$type": "color",
-        "$value": "{color.orange.500}",
-        "$description": "Glow theme. Warm spot in the page glow (top centre)."
+        "$value": "{color.orange.700}",
+        "$description": "Glow theme. Warm spot in the page glow (top centre): orange/700 (was 500, darkened 15 Dec 2026)."
       }
     }
   },

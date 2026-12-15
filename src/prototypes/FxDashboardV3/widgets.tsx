@@ -12,7 +12,7 @@ import {
   Table,
   Tabs,
 } from 'ds-playground';
-import { formatPctPlain, formatRate, type ChartData, type Loadable, type MoverRow, type MoversData, type RangeRow, type RateRow } from '../FxDashboard/data';
+import { formatPctPlain, formatRate, type ChartData, type Loadable, type MoverRow, type MoversData, type RangeRow, type RateRow } from '../shared/fxData';
 import type { FixingRowV3, Spread, SpreadsData } from './data';
 import styles from './FxDashboardV3.module.css';
 
