@@ -134,6 +134,18 @@
   color: var(--color-text-default);
 }
 
+/* Card footer (pinned to the bottom by Card): the AI disclaimer, Body XS subtle, left-aligned across the footer. */
+.disclaimer {
+  flex: 1 1 auto;
+  margin: 0;
+  font-family: var(--typography-body-xs-font-family);
+  font-size: var(--typography-body-xs-font-size);
+  line-height: var(--typography-body-xs-line-height);
+  font-weight: var(--typography-body-xs-font-weight);
+  letter-spacing: var(--typography-body-xs-letter-spacing);
+  color: var(--color-text-subtle);
+}
+
 /* --- News ---------------------------------------------------------------------------------------- */
 /* The two latest headlines, one under the other. */
 .news {

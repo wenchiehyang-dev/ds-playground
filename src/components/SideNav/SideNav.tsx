@@ -54,6 +54,13 @@ export type SideNavProps = {
    * Not shown while collapsed. Default false.
    */
   resizable?: boolean;
+  /**
+   * With `resizable`: the width on first render, in px (uncontrolled). Pass the last width from `onWidthChange` so
+   * the nav keeps the user's width when the page around it changes. Default: `--size-nav-width`.
+   */
+  defaultWidth?: number;
+  /** With `resizable`: called with the new width in px after a drag or key press, or `null` after a reset (double-click). */
+  onWidthChange?: (width: number | null) => void;
   /** Icons only. Labels stay available to screen readers and as a tooltip. Controlled: use with `onCollapsedChange`. */
   collapsed?: boolean;
   /** Collapsed on first render (uncontrolled). Default false. */
@@ -73,6 +80,7 @@ export type SideNavProps = {
  * `collapsible`: a button at the top switches to an icon rail (`--size-rail`, 48px) and back, and keeps focus; with `mark`
  * the collapsed rail shows the product mark as its expand button.
  * `resizable`: a handle on the right edge changes the width between `--size-nav-min` and `--size-nav-max`, like `SidePanel`.
+ * To keep that width across screens, store it from `onWidthChange` and pass it back as `defaultWidth`.
  */
 export function SideNav({
   items,
@@ -87,12 +95,14 @@ export function SideNav({
   defaultCollapsed = false,
   onCollapsedChange,
   resizable = false,
+  defaultWidth,
+  onWidthChange,
   'aria-label': ariaLabel = 'Main',
 }: SideNavProps) {
   const [collapsedState, setCollapsedState] = useState(defaultCollapsed);
   const collapsed = collapsedProp ?? collapsedState;
   const navRef = useRef<HTMLElement>(null);
-  const resize = useResize(navRef, resizable);
+  const resize = useResize(navRef, resizable, defaultWidth, onWidthChange);
 
   // The toggle can change element (icon button <-> mark), so focus moves to the new one after a toggle.
   const topRef = useRef<HTMLDivElement>(null);
@@ -184,8 +194,17 @@ const STEP = 16;
 const readPx = (el: HTMLElement, name: string) => parseFloat(getComputedStyle(el).getPropertyValue(name)) || 0;
 
 /** Width state and handle events for the resize handle on the nav's right edge. */
-function useResize(ref: RefObject<HTMLElement | null>, enabled: boolean) {
-  const [width, setWidth] = useState<number | null>(null);
+function useResize(
+  ref: RefObject<HTMLElement | null>,
+  enabled: boolean,
+  defaultWidth: number | undefined,
+  onWidthChange: ((width: number | null) => void) | undefined,
+) {
+  const [width, setWidthState] = useState<number | null>(defaultWidth ?? null);
+  const setWidth = (next: number | null) => {
+    setWidthState(next);
+    if (next !== width) onWidthChange?.(next);
+  };
   const [limits, setLimits] = useState({ min: 0, def: 0, max: 0 });
   const drag = useRef<{ x: number; width: number } | null>(null);
 

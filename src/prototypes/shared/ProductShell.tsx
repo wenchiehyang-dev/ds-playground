@@ -15,8 +15,9 @@ import styles from './shared.module.css';
 // Mock account photo: Unsplash, free license (Vitaly Gariev). Falls back to the initials if it can't load.
 const AVATAR = 'https://images.unsplash.com/photo-1758518727888-ffa196002e59?auto=format&fit=facearea&facepad=3&w=96&h=96&q=80';
 
-/** Collapsed or not survives moving between screens (each screen mounts its own SideNav). */
+/** Collapsed or not, and the width the user dragged to, survive moving between screens (each screen mounts its own SideNav). */
 let navCollapsed = false;
+let navWidth: number | null = null;
 
 export type ProductShellProps = {
   /** This screen's slug: marks its nav item and top link as current. */
@@ -52,6 +53,10 @@ export function ProductShell({ page, title, titleSize = 'md', headerActions, pan
           aria-label={PRODUCT_NAME[brand]}
           collapsible
           resizable
+          defaultWidth={navWidth ?? undefined}
+          onWidthChange={(next) => {
+            navWidth = next;
+          }}
           collapsed={collapsed}
           onCollapsedChange={(next) => {
             navCollapsed = next;
