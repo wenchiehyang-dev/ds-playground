@@ -13,6 +13,8 @@ import { FxDashboardV3Empty, FxDashboardV3Error, FxDashboardV3Loading } from './
 import { MarketDashboard } from './MarketDashboard/MarketDashboard';
 import { MarketDashboardEmpty, MarketDashboardError, MarketDashboardLoading } from './MarketDashboard/variants';
 import { NotificationSettings } from './NotificationSettings/NotificationSettings';
+import { Watchlist } from './Watchlist/Watchlist';
+import { WatchlistEmpty, WatchlistError, WatchlistLoading } from './Watchlist/variants';
 
 export type PrototypeVariant = {
   /** kebab-case, used in the URL. */
@@ -79,6 +81,17 @@ export const prototypes: Prototype[] = [
       { slug: 'loading', name: 'Loading', component: FxDashboardV3Loading },
       { slug: 'error', name: 'Error', component: FxDashboardV3Error },
       { slug: 'empty', name: 'Empty', component: FxDashboardV3Empty },
+    ],
+  },
+  {
+    slug: 'watchlist',
+    name: 'Watchlist (Evenrate)',
+    description: 'Watched European stocks and indices, biggest move today first, with price alerts and how close each is (sample prices).',
+    component: Watchlist,
+    variants: [
+      { slug: 'loading', name: 'Loading', component: WatchlistLoading },
+      { slug: 'error', name: 'Error', component: WatchlistError },
+      { slug: 'empty', name: 'Empty', component: WatchlistEmpty },
     ],
   },
 ];

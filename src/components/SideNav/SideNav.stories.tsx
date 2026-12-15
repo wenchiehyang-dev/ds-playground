@@ -28,6 +28,7 @@ const meta = {
     value: { control: 'inline-radio', options: ['overview', 'rates', 'converter', 'alerts', 'settings'] },
     collapsible: { control: 'boolean', description: 'Show the collapse button at the top.' },
     collapsed: { control: 'boolean', description: 'Icons only; labels become tooltips and screen-reader text.' },
+    resizable: { control: 'boolean', description: 'Resize handle on the right edge (192–320px), like SidePanel.' },
     header: { control: 'text' },
     footer: { control: 'text' },
     mark: { control: false, description: 'Icon-sized product mark; collapsed, it replaces the expand icon.' },
@@ -60,7 +61,7 @@ type Story = StoryObj<typeof meta>;
 /** Use the controls for the active item, collapsed mode and the header/footer slots. The button at the top collapses it. */
 export const Default: Story = {};
 
-/** Icons only, a 24px rail (`--size-rail`): header and footer hide, labels become tooltips and screen-reader text. */
+/** Icons only, a 48px rail (`--size-rail`): header and footer hide, labels become tooltips and screen-reader text. */
 export const Collapsed: Story = { args: { collapsed: true } };
 
 /** With `mark`: the collapsed rail shows the product mark instead of the expand icon; pressing it opens the nav. */
@@ -75,6 +76,12 @@ export const CollapsedWithMark: Story = {
     ),
   },
 };
+
+/**
+ * With `resizable`: drag the right edge, or focus it (Tab) and use ←/→ (16px), Home/End (192/320px);
+ * double-click the edge to reset to 224px. Like SidePanel's handle, mirrored. Hidden while collapsed.
+ */
+export const Resizable: Story = { args: { resizable: true } };
 
 // Interaction test: hidden from the sidebar, docs and the MCP manifest; kept for the test runner.
 export const SelectTest: Story = {
@@ -96,5 +103,21 @@ export const CollapseTest: Story = {
     await expect(canvas.queryByText('Product name')).toBeNull();
     await userEvent.click(expand);
     await expect(await canvas.findByRole('button', { name: 'Collapse navigation' })).toHaveAttribute('aria-expanded', 'true');
+  },
+};
+
+export const ResizeKeyboardTest: Story = {
+  tags: ['!dev', '!autodocs', '!manifest'],
+  args: { resizable: true },
+  play: async ({ canvas, userEvent }) => {
+    const handle = canvas.getByRole('separator', { name: 'Resize navigation' });
+    await expect(handle).toHaveAttribute('aria-valuenow', '224');
+    handle.focus();
+    await userEvent.keyboard('{ArrowRight}');
+    await expect(handle).toHaveAttribute('aria-valuenow', '240');
+    await userEvent.keyboard('{End}');
+    await expect(handle).toHaveAttribute('aria-valuenow', '320');
+    await userEvent.keyboard('{Home}');
+    await expect(handle).toHaveAttribute('aria-valuenow', '192');
   },
 };

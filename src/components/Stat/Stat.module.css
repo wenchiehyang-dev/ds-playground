@@ -64,7 +64,11 @@
   font-variant-numeric: tabular-nums;
 }
 
-.change > [aria-hidden] { font-size: 0.75em; } /* relative to the change text */
+.change > [aria-hidden] { /* the arrow: smaller than the change text and centered on it, not on the baseline */
+  align-self: center;
+  font-size: 0.75em;
+  line-height: 1;
+}
 
 .up { color: var(--color-change-up); }
 .down { color: var(--color-change-down); }

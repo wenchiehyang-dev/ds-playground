@@ -111,6 +111,31 @@
         "$type": "color",
         "$value": "{color.neutral.400}",
         "$description": "Secondary chart series."
+      },
+      "category-1": {
+        "$type": "color",
+        "$value": "{color.blue.500}",
+        "$description": "Categorical color 1 of 5 (blue): tells kinds apart (asset classes, e.g. Stocks on the watchlist), in RingChart parts and Tag tints. Fixed per kind, never by rank. Validated as a set (CVD and normal-vision separation, 15 Dec 2026)."
+      },
+      "category-2": {
+        "$type": "color",
+        "$value": "{color.orange.600}",
+        "$description": "Categorical color 2 of 5 (orange): tells kinds apart (asset classes, e.g. Futures on the watchlist), in RingChart parts and Tag tints. Fixed per kind, never by rank. Validated as a set (CVD and normal-vision separation, 15 Dec 2026)."
+      },
+      "category-3": {
+        "$type": "color",
+        "$value": "{color.teal.600}",
+        "$description": "Categorical color 3 of 5 (teal): tells kinds apart (asset classes, e.g. Forex on the watchlist), in RingChart parts and Tag tints. Fixed per kind, never by rank. Validated as a set (CVD and normal-vision separation, 15 Dec 2026)."
+      },
+      "category-4": {
+        "$type": "color",
+        "$value": "{color.violet.800}",
+        "$description": "Categorical color 4 of 5 (violet): tells kinds apart (asset classes, e.g. Indices on the watchlist), in RingChart parts and Tag tints. Fixed per kind, never by rank. Validated as a set (CVD and normal-vision separation, 15 Dec 2026)."
+      },
+      "category-5": {
+        "$type": "color",
+        "$value": "{color.yellow.800}",
+        "$description": "Categorical color 5 of 5 (yellow): tells kinds apart (asset classes, e.g. Crypto on the watchlist), in RingChart parts and Tag tints. Fixed per kind, never by rank. Validated as a set (CVD and normal-vision separation, 15 Dec 2026)."
       }
     },
     "status": {

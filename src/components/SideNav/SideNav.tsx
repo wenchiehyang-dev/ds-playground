@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode, type RefObject } from 'react';
 import { ChevronDown, ChevronUp, PanelLeftClose, PanelLeftOpen } from 'lucide-react';
 import { Button } from '../Button/Button';
 import { iconProps, type IconComponent } from '../icons';
@@ -46,8 +46,14 @@ export type SideNavProps = {
   mark?: ReactNode;
   /** Slot pinned to the bottom, full width with a `--color-border-strong` line above, e.g. market status or data source. */
   footer?: ReactNode;
-  /** Show a button at the top that collapses the nav to an icon rail (`--size-rail`, 24px) and expands it again. */
+  /** Show a button at the top that collapses the nav to an icon rail (`--size-rail`, 48px) and expands it again. */
   collapsible?: boolean;
+  /**
+   * Show a resize handle on the right edge, like `SidePanel`'s: drag it, or focus it and use ←/→ (16px),
+   * Home/End (min/max); double-click resets the width. Widths come from `--size-nav-min/width/max` (192/224/320px).
+   * Not shown while collapsed. Default false.
+   */
+  resizable?: boolean;
   /** Icons only. Labels stay available to screen readers and as a tooltip. Controlled: use with `onCollapsedChange`. */
   collapsed?: boolean;
   /** Collapsed on first render (uncontrolled). Default false. */
@@ -64,8 +70,9 @@ export type SideNavProps = {
  * items are subtle until active, the active one sits on `--color-surface-raised` with `aria-current="page"`.
  * Optional `sections` (heading, optional action, items, optional "Show all"), `header` (top row, e.g. the logo) and
  * `footer` (full width at the bottom). The item lists scroll if the nav is too short; header and footer stay.
- * `collapsible`: a button at the top switches to an icon rail (`--size-rail`) and back, and keeps focus; with `mark`
+ * `collapsible`: a button at the top switches to an icon rail (`--size-rail`, 48px) and back, and keeps focus; with `mark`
  * the collapsed rail shows the product mark as its expand button.
+ * `resizable`: a handle on the right edge changes the width between `--size-nav-min` and `--size-nav-max`, like `SidePanel`.
  */
 export function SideNav({
   items,
@@ -79,10 +86,13 @@ export function SideNav({
   collapsed: collapsedProp,
   defaultCollapsed = false,
   onCollapsedChange,
+  resizable = false,
   'aria-label': ariaLabel = 'Main',
 }: SideNavProps) {
   const [collapsedState, setCollapsedState] = useState(defaultCollapsed);
   const collapsed = collapsedProp ?? collapsedState;
+  const navRef = useRef<HTMLElement>(null);
+  const resize = useResize(navRef, resizable);
 
   // The toggle can change element (icon button <-> mark), so focus moves to the new one after a toggle.
   const topRef = useRef<HTMLDivElement>(null);
@@ -102,7 +112,12 @@ export function SideNav({
   const itemProps = { value, onChange, collapsed };
 
   return (
-    <nav className={[styles.nav, collapsed ? styles.collapsed : ''].join(' ')} aria-label={ariaLabel}>
+    <nav
+      ref={navRef}
+      className={[styles.nav, collapsed ? styles.collapsed : ''].join(' ')}
+      style={collapsed || resize.width === null ? undefined : { width: resize.width }}
+      aria-label={ariaLabel}
+    >
       <div className={styles.main}>
         {(header || collapsible) && (
           <div ref={topRef} className={styles.top}>
@@ -145,8 +160,81 @@ export function SideNav({
       </div>
       {/* Hidden, not unmounted, while collapsed: the footer's own state survives. */}
       {footer && <div className={styles.footer} hidden={collapsed}>{footer}</div>}
+      {/* Last in the DOM: the handle sits on the right edge, so it comes after the nav's content in tab order. */}
+      {resizable && !collapsed && (
+        <div
+          className={styles.handle}
+          role="separator"
+          aria-orientation="vertical"
+          aria-label="Resize navigation"
+          aria-valuemin={resize.limits.min}
+          aria-valuemax={resize.limits.max}
+          aria-valuenow={resize.current}
+          tabIndex={0}
+          {...resize.handlers}
+        />
+      )}
     </nav>
   );
+}
+
+/** Keyboard step for the resize handle, in px (the same as SidePanel). */
+const STEP = 16;
+
+const readPx = (el: HTMLElement, name: string) => parseFloat(getComputedStyle(el).getPropertyValue(name)) || 0;
+
+/** Width state and handle events for the resize handle on the nav's right edge. */
+function useResize(ref: RefObject<HTMLElement | null>, enabled: boolean) {
+  const [width, setWidth] = useState<number | null>(null);
+  const [limits, setLimits] = useState({ min: 0, def: 0, max: 0 });
+  const drag = useRef<{ x: number; width: number } | null>(null);
+
+  // Widths live in tokens; read them once the nav is in the page.
+  useLayoutEffect(() => {
+    if (!enabled || !ref.current) return;
+    setLimits({
+      min: readPx(ref.current, '--size-nav-min'),
+      def: readPx(ref.current, '--size-nav-width'),
+      max: readPx(ref.current, '--size-nav-max'),
+    });
+  }, [enabled, ref]);
+
+  const current = width ?? limits.def;
+  const clamp = (w: number) => Math.min(limits.max, Math.max(limits.min, Math.round(w)));
+
+  const handlers = {
+    onPointerDown(event: PointerEvent<HTMLDivElement>) {
+      event.currentTarget.setPointerCapture(event.pointerId);
+      drag.current = { x: event.clientX, width: current };
+    },
+    onPointerMove(event: PointerEvent<HTMLDivElement>) {
+      if (!drag.current) return;
+      // The nav sits on the left: dragging the edge right makes it wider.
+      setWidth(clamp(drag.current.width + event.clientX - drag.current.x));
+    },
+    onPointerUp() {
+      drag.current = null;
+    },
+    onPointerCancel() {
+      drag.current = null;
+    },
+    onKeyDown(event: KeyboardEvent<HTMLDivElement>) {
+      const next =
+        event.key === 'ArrowRight' ? current + STEP
+        : event.key === 'ArrowLeft' ? current - STEP
+        : event.key === 'Home' ? limits.min
+        : event.key === 'End' ? limits.max
+        : null;
+      if (next === null) return;
+      event.preventDefault();
+      setWidth(clamp(next));
+    },
+    onDoubleClick() {
+      setWidth(null);
+    },
+  };
+
+  return { width, limits, current, handlers };
 }
 
 type ItemContext = { value: string; onChange: (value: string) => void; collapsed: boolean };
