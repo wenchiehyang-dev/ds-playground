@@ -4,7 +4,8 @@ import { prototypes, type Prototype } from './prototypes';
 import { ViewerContext } from './viewerContext';
 import './App.css';
 
-// Prototype viewer: a top bar (prototype, variant, brand, theme) and the selected screen.
+// Prototype viewer: a top bar (prototype, brand, theme) and the selected screen. States (loading, error, empty)
+// open from the index page's links or the URL; there is no State picker (Wen, 15 Dec 2026).
 // A screen can show the same controls itself (<ViewerControls /> in its SideNav footer); the top bar then hides.
 // Routes live in the hash so they work with the plain Vite dev server:
 //   #/                         index of all prototypes
@@ -89,14 +90,6 @@ export default function App() {
             onChange={(e) => navigate({ ...route, slug: e.target.value, variant: '', theme: undefined })}
             options={[{ value: '', label: 'All prototypes' }, ...prototypes.map((p) => ({ value: p.slug, label: p.name }))]}
           />
-          {prototype?.variants && (
-            <Select
-              label="State"
-              value={variant?.slug ?? ''}
-              onChange={(e) => navigate({ ...route, variant: e.target.value })}
-              options={[{ value: '', label: 'Default' }, ...prototype.variants.map((v) => ({ value: v.slug, label: v.name }))]}
-            />
-          )}
           <div className="viewer-docked-row">
             <Select
               label="Brand"
@@ -122,7 +115,7 @@ export default function App() {
     }),
     // navigate is recreated each render but only writes the hash; route parts cover what the fields show.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [dock, home, prototype, variant, route.slug, route.variant, route.brand, route.theme, theme],
+    [dock, home, prototype, route.slug, route.variant, route.brand, route.theme, theme],
   );
 
   return (
@@ -144,17 +137,6 @@ export default function App() {
                 ...prototypes.map((p) => ({ value: p.slug, label: p.name })),
               ]}
             />
-            {prototype?.variants && (
-              <ToolbarSelect
-                label="State"
-                value={variant?.slug ?? ''}
-                onChange={(value) => navigate({ ...route, variant: value })}
-                options={[
-                  { value: '', label: 'Default' },
-                  ...prototype.variants.map((v) => ({ value: v.slug, label: v.name })),
-                ]}
-              />
-            )}
             <ToolbarSelect
               label="Brand"
               value={route.brand}
