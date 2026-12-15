@@ -171,7 +171,7 @@ export function FxDashboardV3View({ state, onRetry }: { state: Loadable<FxData>;
 }
 
 /** Evenrate logo: the "spread mark" (two bars, a long and a short one) and the lowercase wordmark. */
-function Logo() {
+export function Logo() {
   return (
     <span className={styles.logo}>
       <LogoMark />
@@ -181,7 +181,7 @@ function Logo() {
 }
 
 /** The spread mark alone: the collapsed nav's expand button shows it. */
-function LogoMark() {
+export function LogoMark() {
   return (
     <svg className={styles.logoMark} viewBox="0 0 20 20" aria-hidden="true">
       <rect x="1" y="4" width="18" height="4.5" rx="1.25" />
@@ -191,7 +191,7 @@ function LogoMark() {
 }
 
 /** Nav footer: market status (a mock: always open) and the next ECB fixing. */
-function MarketStatus({ nextFixing }: { nextFixing: string }) {
+export function MarketStatus({ nextFixing }: { nextFixing: string }) {
   return (
     <div className={styles.status}>
       <span className={styles.statusOpen}>

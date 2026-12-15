@@ -1,0 +1,85 @@
+/* Watchlist (Evenrate). Only the inside of widgets and the panel: layout comes from AppShell, WidgetGrid, SidePanel. */
+
+/* --- Page header --------------------------------------------------------------------------------- */
+.asOf {
+  font-family: var(--typography-body-xs-font-family);
+  font-size: var(--typography-body-xs-font-size);
+  line-height: var(--typography-body-xs-line-height);
+  font-weight: var(--typography-body-xs-font-weight);
+  letter-spacing: var(--typography-body-xs-letter-spacing);
+  color: var(--color-text-subtle);
+}
+
+/* --- Table --------------------------------------------------------------------------------------- */
+.pair { text-decoration: none; }
+
+.none { color: var(--color-text-subtle); }
+
+/* The sparkline column needs a width: a table cell sizes to its content. 96px, like FxDashboardV3. */
+.trend {
+  display: block;
+  width: calc(var(--size-icon) * 6);
+  margin-inline-start: auto;
+}
+
+/* --- Alerts panel -------------------------------------------------------------------------------- */
+.panelBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+}
+
+.alertList {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.alertRow {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-16) 0;
+  border-bottom: var(--border-width-default) solid var(--color-border-subtle);
+}
+
+.alertTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+}
+
+.alertPair {
+  font-family: var(--typography-label-m-font-family);
+  font-size: var(--typography-label-m-font-size);
+  line-height: var(--typography-label-m-line-height);
+  font-weight: var(--typography-label-m-font-weight);
+  letter-spacing: var(--typography-label-m-letter-spacing);
+  color: var(--color-text-default);
+}
+
+.alertValues {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-8);
+  font-family: var(--typography-data-xs-font-family);
+  font-size: var(--typography-data-xs-font-size);
+  line-height: var(--typography-data-xs-line-height);
+  font-weight: var(--typography-data-xs-font-weight);
+  letter-spacing: var(--typography-data-xs-letter-spacing);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-subtle);
+}
+
+.note {
+  margin: 0;
+  font-family: var(--typography-body-xs-font-family);
+  font-size: var(--typography-body-xs-font-size);
+  line-height: var(--typography-body-xs-line-height);
+  font-weight: var(--typography-body-xs-font-weight);
+  letter-spacing: var(--typography-body-xs-letter-spacing);
+  color: var(--color-text-subtle);
+}
