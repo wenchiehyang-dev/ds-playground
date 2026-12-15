@@ -1,3 +1,16 @@
+# DS Playground
+
+A made-up two-brand design system (Brand A, Brand B) and prototypes built from it with AI. See `CLAUDE.md`.
+
+**Live site** (GitHub Pages, deployed from `main` by `.github/workflows/pages.yml`):
+
+- Prototype viewer: https://wenchiehyang-dev.github.io/ds-playground/
+- Storybook: https://wenchiehyang-dev.github.io/ds-playground/storybook/
+
+Not real trading data: watchlist and market prices are samples; FX rates are ECB reference rates from the public Frankfurter API.
+
+---
+
 # React + TypeScript + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
