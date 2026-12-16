@@ -11,8 +11,9 @@ screen should get become rules, so the next screen starts closer to your standar
 
 ## See it first (no setup)
 
-- **Prototype viewer:** https://wenchiehyang-dev.github.io/ds-playground/. Open *My watchlist*, then switch Brand
-  and Theme at the bottom of the left nav. Try `#/watchlist?theme=glow` and `#/watchlist/loading`.
+- **Prototype viewer:** https://wenchiehyang-dev.github.io/ds-playground/. Open *My watchlist*: the Bitcoin and
+  Ether rows change every few seconds (live prices), and each table group says whether it is live, ECB daily or sample.
+  Then switch Brand and Theme at the bottom of the left nav. Try `#/watchlist?theme=glow` and `#/watchlist/loading`.
 - **Storybook** (the component docs Claude reads): https://wenchiehyang-dev.github.io/ds-playground/storybook/
 
 The design system and both brands (Evenrate, Northcurve) are made up. See the [README](../README.md) for where the
