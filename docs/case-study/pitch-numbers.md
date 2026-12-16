@@ -1,32 +1,37 @@
 # Pitch numbers: by hand vs AI workflow
 
-One page for the demo slide "current way + time" vs "this workflow + time". Numbers as of 15 Dec 2026.
+One page for the demo slide "current way + time" vs "this workflow + time". Numbers as of 16 Dec 2026.
 Raw data: [time-log.md](time-log.md) (15 Dec sessions) and the [case study log](README.md) (earlier versions).
 
-Labels: **[stated]** = from my own logs or session reports. **[checked]** = matched against commit, PR or
-message timestamps on 15 Dec 2026. **[inferred]** = arithmetic or judgment, not measured.
+Labels: **[stated]** = from my own logs, session reports or estimates. **[checked]** = matched against
+commit, PR or message timestamps on 15 Dec 2026. **[inferred]** = arithmetic or judgment, not measured.
 
 **Message: the designer sets the quality once; AI carries it to every next screen.**
+**The main gain is a screen that works, not only time saved.** By hand I end with a picture of the screen;
+with the AI workflow I end with a working, clickable screen on the real components.
 
 ## Three numbers for the slide
 
-1. **8 min** to a usable first version of a new screen (Watchlist) from the written rules alone, with
-   0 corrections. [stated; commit `0d3abc6`]
-2. **About 2.7 h** (163 min, 34 asks) from that first prompt to a screen at my standard, already in code.
-   By hand in Figma, the same screen takes me **[pending: my estimate]**.
-   [stated, Mac session transcript]
-3. **About 40 min** from a finished Figma design to the same screen in code (FX dashboard v3), including
-   the new components it needed. [checked: 14 Dec, my "done" in Figma 18:52 → PR #11 19:32 Berlin]
+1. **About 6 h vs about 2.7 h** for a Watchlist-level screen at my standard. By hand in Figma gives static
+   frames [stated estimate, 16 Dec]; the AI workflow gives a coded screen that runs, in both brands and
+   light/dark (163 min, 34 asks) [stated, Mac session transcript].
+2. **8 min** to a first version that already works (Watchlist, written rules only, 0 corrections).
+   [stated; commit `0d3abc6`]
+3. **About 40 min** from a finished Figma design to the same screen in working code (FX dashboard v3),
+   including the new components it needed. [checked: 14 Dec, my "done" in Figma 18:52 → PR #11 19:32 Berlin]
 
 ## Per screen: current way vs AI workflow
 
 | | By hand (current way) | AI workflow (measured on Watchlist) |
 |---|---|---|
-| First usable version | not measured | **8 min**, rules only [stated] |
-| Refining to my standard | **[pending]** in Figma | about 155 min for 33 change asks, about 4.7 min per ask [stated; per-ask inferred] |
-| Designer time per screen | **[pending]** | **about 2.7 h** [stated] |
-| What exists at the end | Figma frames | A coded screen on the real components: 2 brands × light/dark (+ Glow), loading/empty/error variants, panel collapse/resize, scroll and Tab order checked, published on GitHub Pages [checked] |
-| Design to code | a developer builds it later (not measured here) | **about 40 min** for FX v3; about 26 min of it was work, 14 min a usage-limit wait [checked] |
+| **What exists at the end** | Figma frames: a picture of the screen | **A working screen** on the real components: clickable, 2 brands × light/dark (+ Glow), loading/empty/error variants, panel collapse/resize, scroll and Tab order checked, published on GitHub Pages [checked] |
+| First version | not measured | **8 min**, rules only, already clickable [stated] |
+| Refining to my standard | included in the 6 h | about 155 min for 33 change asks, about 4.7 min per ask, each one live in the working screen [stated; per-ask inferred] |
+| Designer time per screen | **about 6 h** [stated estimate] | **about 2.7 h** [stated] |
+| Making it work | a developer builds it later (not measured here) | done; Figma to code took **about 40 min** for FX v3 (26 min of work, 14 min a usage-limit wait) [checked] |
+
+About 3.3 h less designer time per screen, a bit under half [inferred: 6 h − 2.7 h]. Say the working
+screen first and the hours second: the hours rest on one estimate and one timed screen.
 
 ## Where the quality comes from
 
@@ -47,7 +52,8 @@ The reference screen is the designer's work; every screen after it reuses it thr
    so they have no time of their own.
 2. **The 8 minutes depend on the day before.** The Watchlist used the rules FX v3 had just produced. A new
    kind of screen needs its own reference first; budget about 4–5 h for it. [inferred]
-3. **The by-hand number is an estimate**, not a measurement. [pending]
+3. **The 6 h by hand is my estimate**, not a measurement, made by the person who built the AI workflow.
+   [stated, 16 Dec]
 4. **Usage limits cost real time:** about 65 min (Mac) and 78 min (cloud) on 15 Dec, about 35 min on 14 Dec,
    on a personal plan. [stated; 14 Dec checked]
 5. **One-time setup:** about 33 h logged on this project between 20 Nov and 15 Dec morning (tokens,
@@ -60,6 +66,6 @@ The reference screen is the designer's work; every screen after it reuses it thr
 
 ## Suggested slide wording
 
-- **By hand:** [pending] per screen in Figma; code comes later, from a developer.
-- **AI workflow:** 8 min to a first version, about 2.7 h to my standard, already coded in both brands and themes.
+- **By hand:** about 6 h per screen in Figma, and the result is a picture; it works only after a developer builds it.
+- **AI workflow:** about 2.7 h per screen, and the result works: clickable, both brands and themes, 8 min to the first version.
 - **Footer:** I set the quality once (one reference screen, about 4–5 h); rules and components carry it to the next screen.
