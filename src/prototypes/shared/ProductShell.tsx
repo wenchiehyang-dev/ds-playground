@@ -1,11 +1,11 @@
 import { useContext, useState, type ReactNode } from 'react';
 import { Bell, Search } from 'lucide-react';
-import { AppShell, Avatar, Button, SideNav, TextField, TopNav } from 'ds-playground';
+import { AppShell, Avatar, Breadcrumb, Button, SideNav, TextField, TopNav } from 'ds-playground';
 import { ViewerControls } from '../../ViewerControls';
 import { ViewerContext } from '../../viewerContext';
 import { Logo, LogoMark } from './brand';
 import { PRODUCT_NAME, useBrand } from './useBrand';
-import { LINK_TARGET, LINKS, linkFor, NAV } from './nav';
+import { LINK_TARGET, LINKS, linkFor, NAV, PARENT } from './nav';
 import styles from './shared.module.css';
 
 // The page frame every screen shares, like FxDashboardV3 set it up: AppShell flat (compact), SideNav on the left
@@ -22,10 +22,8 @@ let navWidth: number | null = null;
 export type ProductShellProps = {
   /** This screen's slug: marks its nav item and top link as current. */
   page: string;
-  /** Page title (AppShell.Header). */
-  title: ReactNode;
-  /** Header size. Default md (the dashboard page title). */
-  titleSize?: 'md' | 'xl';
+  /** Page title (AppShell.Header). A page under a parent (shared/nav.ts PARENT) gets a breadcrumb above it. */
+  title: string;
   /** Right side of the header, e.g. the "as of" line or the screen's one primary action. */
   headerActions?: ReactNode;
   /** A SidePanel, or nothing. */
@@ -35,7 +33,7 @@ export type ProductShellProps = {
   children: ReactNode;
 };
 
-export function ProductShell({ page, title, titleSize = 'md', headerActions, panel, status, children }: ProductShellProps) {
+export function ProductShell({ page, title, headerActions, panel, status, children }: ProductShellProps) {
   const viewer = useContext(ViewerContext);
   const brand = useBrand();
   const [collapsed, setCollapsed] = useState(navCollapsed);
@@ -43,6 +41,14 @@ export function ProductShell({ page, title, titleSize = 'md', headerActions, pan
   const [localPage, setLocalPage] = useState(page);
   const current = viewer ? page : localPage;
   const open = (slug: string) => (viewer ? viewer.open(slug) : setLocalPage(slug));
+  const parent = PARENT[page];
+  const breadcrumb = parent && (
+    <Breadcrumb
+      items={[{ label: parent.label, value: parent.value }]}
+      endsAtCurrent={false}
+      onNavigate={open}
+    />
+  );
 
   return (
     <AppShell
@@ -64,7 +70,8 @@ export function ProductShell({ page, title, titleSize = 'md', headerActions, pan
           }}
           header={<Logo />}
           mark={<LogoMark />}
-          items={NAV}
+          items={[]}
+          sections={[{ label: 'Pinned pages', items: NAV }]}
           value={current}
           onChange={open}
           footer={
@@ -90,7 +97,7 @@ export function ProductShell({ page, title, titleSize = 'md', headerActions, pan
           }
         />
       }
-      header={<AppShell.Header title={title} size={titleSize} actions={headerActions} />}
+      header={<AppShell.Header title={title} size="xl" actions={headerActions} breadcrumb={breadcrumb} />}
       panel={panel}
     >
       {children}
@@ -98,8 +105,11 @@ export function ProductShell({ page, title, titleSize = 'md', headerActions, pan
   );
 }
 
-/** Nav footer: exchange status (a mock: closed after the 14 Dec close) and the next open. */
-export function ExchangeStatus() {
+/**
+ * Nav footer: exchange status (a mock: closed after the 14 Dec close) and the next open. `note`: which prices are
+ * samples, for a screen that mixes in live ones.
+ */
+export function ExchangeStatus({ note = 'Sample prices, not live' }: { note?: string }) {
   return (
     <div className={styles.status}>
       <span className={styles.statusLine}>
@@ -110,7 +120,7 @@ export function ExchangeStatus() {
         Next open
         <span className={styles.statusValue}>Tue 15 Dec, 09:00 CET</span>
       </span>
-      <span className={styles.statusTerm}>Sample prices, not live</span>
+      <span className={styles.statusTerm}>{note}</span>
     </div>
   );
 }
@@ -134,3 +144,27 @@ export function FixingStatus({ nextFixing }: { nextFixing: string }) {
 
 /** Header "as of" line. */
 export const AsOf = ({ children }: { children: ReactNode }) => <span className={styles.asOf}>{children}</span>;
+
+const clock = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+/** A time of day in the viewer's time zone, with seconds, e.g. "11:52:07": the live line's "checked" or "updated" time. */
+export const Clock = ({ at }: { at: Date }) => (
+  <time className={styles.liveTime} dateTime={at.toISOString()}>
+    {clock.format(at)}
+  </time>
+);
+
+/**
+ * Header live line, for a screen on a real data source: a dot (the up color while the source answers, subtle when
+ * it doesn't), then what is fresh and when, e.g. "As of 15 Dec 2026, 16:00 CET · checked 11:52:07". The text says
+ * the state too, so the dot is decorative. `action`: a refresh button after it.
+ * Only for real data: a sample screen keeps its plain `AsOf` line.
+ */
+export function LiveStatus({ connected, children, action }: { connected: boolean; children: ReactNode; action?: ReactNode }) {
+  return (
+    <span className={styles.live}>
+      <span className={connected ? styles.statusDotOpen : styles.statusDotClosed} aria-hidden="true" />
+      <span>{children}</span>
+      {action}
+    </span>
+  );
+}

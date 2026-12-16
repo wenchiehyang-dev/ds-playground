@@ -75,13 +75,19 @@
 
 .scroll::-webkit-scrollbar { display: none; }
 
-/* A section: divider above, heading row (label + optional action), items. */
+/* A section: divider above, heading row (label + optional action), items. The first section, with no items above
+   it, needs no divider. */
 .section {
   display: flex;
   flex-direction: column;
   gap: var(--space-8);
   padding-top: var(--space-16);
   border-top: var(--border-width-default) solid var(--color-border-default);
+}
+
+.section:first-child {
+  padding-top: 0;
+  border-top: 0;
 }
 
 .sectionHead {

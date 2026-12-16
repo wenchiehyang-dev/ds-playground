@@ -30,7 +30,7 @@ export type SideNavSection = {
 };
 
 export type SideNavProps = {
-  /** Top-level items, at the top. */
+  /** Top-level items, at the top. Can be empty (`[]`) when every item sits in a section, e.g. one "Pinned pages" section. */
   items: SideNavItem[];
   /** Optional groups under the items, each with a heading and a divider above it, e.g. Favorites and Dashboards. */
   sections?: SideNavSection[];
@@ -158,11 +158,13 @@ export function SideNav({
           </div>
         )}
         <div className={styles.scroll}>
-          <ul className={styles.list}>
-            {items.map((item) => (
-              <Item key={item.value} item={item} {...itemProps} />
-            ))}
-          </ul>
+          {items.length > 0 && (
+            <ul className={styles.list}>
+              {items.map((item) => (
+                <Item key={item.value} item={item} {...itemProps} />
+              ))}
+            </ul>
+          )}
           {sections.map((section) => (
             <Section key={section.label} section={section} {...itemProps} />
           ))}

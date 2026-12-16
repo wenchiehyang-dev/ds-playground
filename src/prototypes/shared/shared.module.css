@@ -141,6 +141,19 @@
   color: var(--color-text-subtle);
 }
 
+/* Live line: the as-of text with a dot before it (statusDotOpen = connected) and an optional refresh button after. */
+.live {
+  composes: textBodyXs;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  color: var(--color-text-subtle);
+}
+
+.liveTime {
+  font-variant-numeric: tabular-nums;
+}
+
 /* --- Chart with ranges --------------------------------------------------------------------------- */
 .chartBody {
   display: flex;

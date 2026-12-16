@@ -70,15 +70,27 @@ export type AppShellHeaderProps = {
   meta?: ReactNode;
   /** Optional controls on the right, e.g. a search field or a small button. */
   actions?: ReactNode;
+  /** Optional `Breadcrumb` of the parent pages above the title (e.g. Markets › over the title Euro FX rates). */
+  breadcrumb?: ReactNode;
 };
 
-/** Top bar for `AppShell`'s `header`: title (Heading level 1, `size` sm to xl), optional `meta` text and `actions` on the right. */
-function AppShellHeader({ title, size = 'sm', meta, actions }: AppShellHeaderProps) {
-  return (
+/**
+ * Top bar for `AppShell`'s `header`: title (Heading level 1, `size` sm to xl), optional `meta` text and `actions` on the
+ * right, and an optional `breadcrumb` above the title.
+ */
+function AppShellHeader({ title, size = 'sm', meta, actions, breadcrumb }: AppShellHeaderProps) {
+  const bar = (
     <div className={styles.headerBar}>
       <Heading level={1} size={size}>{title}</Heading>
       {meta && <p className={styles.meta}>{meta}</p>}
       {actions && <div className={styles.actions}>{actions}</div>}
+    </div>
+  );
+  if (!breadcrumb) return bar;
+  return (
+    <div className={styles.headerStack}>
+      {breadcrumb}
+      {bar}
     </div>
   );
 }

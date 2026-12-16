@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ArrowLeftRight, LayoutDashboard, Search, Settings, Table2 } from 'lucide-react';
 import { Badge } from '../Badge/Badge';
+import { Breadcrumb } from '../Breadcrumb/Breadcrumb';
 import { Card } from '../Card/Card';
 import { SideNav } from '../SideNav/SideNav';
 import { SidePanel } from '../SidePanel/SidePanel';
@@ -86,3 +87,26 @@ export const Default: Story = {};
 
 /** Header and main area only: no navigation, no panel. */
 export const HeaderOnly: Story = { args: { nav: undefined, panel: undefined } };
+
+/**
+ * A page under a parent page: `breadcrumb` puts a `Breadcrumb` of its parents above the title (Markets ›, then the
+ * title Euro FX rates). The parent page itself (Markets) has no breadcrumb.
+ */
+export const WithBreadcrumb: Story = {
+  args: {
+    frame: 'flat',
+    header: (
+      <AppShell.Header
+        title="Euro FX rates"
+        size="md"
+        breadcrumb={
+          <Breadcrumb
+            items={[{ label: 'Markets', value: 'markets' }]}
+            endsAtCurrent={false}
+            onNavigate={() => {}}
+          />
+        }
+      />
+    ),
+  } as never,
+};

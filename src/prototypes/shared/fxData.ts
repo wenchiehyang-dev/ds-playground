@@ -4,12 +4,13 @@
 // Flow:
 //   Frankfurter API (ECB provider, 1 request, all 29 ECB currencies)
 //     → fetchFxData()      raw series per currency, oldest first
-//     → useFxData()        Loadable<FxData> (loading | error | empty | ready) + retry
+//     → useFxData()        Loadable<FxData> (loading | error | empty | ready) + retry, then a check for
+//                          new fixings every minute (Freshness: when it last answered)
 //     → buildWidgets()     one Loadable per widget (KPIs, chart, rates, cross rates, movers,
 //                          52-week range, fixings, converter, chat)
 //     → FxDashboardView    passes each widget its own Loadable as props
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import type { ChartPoint } from 'ds-playground';
 
 const API = 'https://api.frankfurter.dev/v2';
@@ -183,22 +184,33 @@ function isoDaysAgo(days: number, from = new Date()) {
   return d.toISOString().slice(0, 10);
 }
 
-/**
- * One request: ECB reference rates (business days only, so "1-day change" = vs the previous fixing),
- * base EUR, all ECB currencies, ~380 days back so the 1-year figures have a starting point.
- */
-export async function fetchFxData(signal?: AbortSignal): Promise<FxData> {
-  const url = `${API}/providers/ecb/rates?from=${isoDaysAgo(380)}&quotes=${QUOTES.join(',')}`;
+type FetchOptions = {
+  /** Calendar days back from today. Default ~380, so the 1-year figures have a starting point. */
+  days?: number;
+  /** Quote currencies. Default: every ECB currency. */
+  quotes?: readonly Quote[];
+};
+
+async function requestRates(url: string, signal?: AbortSignal, cache?: RequestCache): Promise<ApiRate[]> {
   let response: Response;
   try {
-    response = await fetch(url, { signal });
+    response = await fetch(url, { signal, cache });
   } catch (error) {
     if ((error as Error).name === 'AbortError') throw error;
     throw new Error("Couldn't reach the rates service. Check your connection.", { cause: error });
   }
   if (!response.ok) throw new Error(`The rates service answered ${response.status}.`);
-  const rows = (await response.json()) as ApiRate[];
+  return (await response.json()) as ApiRate[];
+}
 
+const ratesUrl = (from: string, quotes: readonly Quote[]) => `${API}/providers/ecb/rates?from=${from}&quotes=${quotes.join(',')}`;
+
+/**
+ * One request: ECB reference rates (business days only, so "1-day change" = vs the previous fixing),
+ * base EUR, all ECB currencies (or `quotes`), `days` back.
+ */
+export async function fetchFxData(signal?: AbortSignal, { days = 380, quotes = QUOTES }: FetchOptions = {}): Promise<FxData> {
+  const rows = await requestRates(ratesUrl(isoDaysAgo(days), quotes), signal);
   const series = Object.fromEntries(QUOTES.map((q) => [q, [] as ChartPoint[]])) as Record<Quote, ChartPoint[]>;
   for (const row of rows) {
     if (row.base === 'EUR' && row.quote in series) series[row.quote as Quote].push({ date: row.date, value: row.rate });
@@ -207,30 +219,128 @@ export async function fetchFxData(signal?: AbortSignal): Promise<FxData> {
   return { series };
 }
 
-/** Fetches once on mount; `retry` fetches again. */
-export function useFxData(): { state: Loadable<FxData>; retry: () => void } {
+/** The latest fixing date in the data, or undefined with no points. */
+const latestDate = (data: FxData) =>
+  QUOTES.map((q) => data.series[q].at(-1)?.date)
+    .filter((d): d is string => d !== undefined)
+    .sort()
+    .at(-1);
+
+/**
+ * A light check for new fixings: only the days from the latest one we have. Asks the server every time
+ * (`no-cache` revalidates, so an unchanged answer stays cheap). Returns the data with new or revised points merged,
+ * or the same object when nothing changed.
+ */
+async function checkForNewFixings(data: FxData, quotes: readonly Quote[], signal?: AbortSignal): Promise<FxData> {
+  const since = latestDate(data);
+  if (!since) return data;
+  const rows = await requestRates(ratesUrl(since, quotes), signal, 'no-cache');
+  let changed = false;
+  const series = { ...data.series };
+  for (const row of rows) {
+    if (row.base !== 'EUR' || !(row.quote in series)) continue;
+    const q = row.quote as Quote;
+    const points = series[q];
+    const i = points.findIndex((p) => p.date === row.date);
+    if (i >= 0 && points[i].value === row.rate) continue;
+    const next = i >= 0 ? points.map((p, j) => (j === i ? { date: row.date, value: row.rate } : p)) : [...points, { date: row.date, value: row.rate }];
+    series[q] = next.sort((a, b) => a.date.localeCompare(b.date));
+    changed = true;
+  }
+  return changed ? { series } : data;
+}
+
+/** How fresh the data is, for the header's live line. */
+export type Freshness = {
+  /** When the rates service last answered (the first load or a check), or null before that. */
+  checkedAt: Date | null;
+  /** A check is running. */
+  checking: boolean;
+  /** The last check failed: the data on screen is from the check before. */
+  checkError: string | null;
+  /** Check for new fixings now. */
+  check: () => void;
+};
+
+/** The ECB publishes once a working day (~16:00 CET), so a check a minute picks up the new fixing without a reload. */
+export const FX_CHECK_MS = 60_000;
+
+/**
+ * Fetches on mount, then checks for new fixings every `checkMs` (and on `freshness.check()`). `retry` starts over.
+ */
+export function useFxData({ days, quotes = QUOTES, checkMs = FX_CHECK_MS }: FetchOptions & { checkMs?: number } = {}): {
+  state: Loadable<FxData>;
+  retry: () => void;
+  freshness: Freshness;
+} {
   const [attempt, setAttempt] = useState(0);
   const [state, setState] = useState<Loadable<FxData>>({ status: 'loading' });
+  const [checkedAt, setCheckedAt] = useState<Date | null>(null);
+  const [checking, setChecking] = useState(false);
+  const [checkError, setCheckError] = useState<string | null>(null);
+  const quoteKey = quotes.join(',');
+  /** The data on screen, for the checks (they run outside render). */
+  const data = useRef<FxData | null>(null);
+  const checkController = useRef<AbortController | null>(null);
 
   useEffect(() => {
     const controller = new AbortController();
-    fetchFxData(controller.signal)
-      .then((data) => {
-        const hasData = QUOTES.some((q) => data.series[q].length > 0);
-        setState(hasData ? { status: 'ready', data } : { status: 'empty' });
+    data.current = null;
+    fetchFxData(controller.signal, { days, quotes: quoteKey.split(',') as Quote[] })
+      .then((next) => {
+        const hasData = QUOTES.some((q) => next.series[q].length > 0);
+        data.current = hasData ? next : null;
+        setState(hasData ? { status: 'ready', data: next } : { status: 'empty' });
+        setCheckedAt(new Date());
+        setCheckError(null);
       })
       .catch((error: Error) => {
         if (error.name !== 'AbortError') setState({ status: 'error', message: error.message });
       });
-    return () => controller.abort();
-  }, [attempt]);
+    return () => {
+      controller.abort();
+      checkController.current?.abort();
+    };
+  }, [attempt, days, quoteKey]);
+
+  /** One check; replaces the data only if a fixing was added or revised. A running check is not started twice. */
+  const check = useCallback(() => {
+    const current = data.current;
+    if (!current || checkController.current) return;
+    const controller = new AbortController();
+    checkController.current = controller;
+    setChecking(true);
+    checkForNewFixings(current, quoteKey.split(',') as Quote[], controller.signal)
+      .then((next) => {
+        if (next !== current) {
+          data.current = next;
+          setState({ status: 'ready', data: next });
+        }
+        setCheckedAt(new Date());
+        setCheckError(null);
+      })
+      .catch((error: Error) => {
+        if (error.name !== 'AbortError') setCheckError(error.message);
+      })
+      .finally(() => {
+        checkController.current = null;
+        setChecking(false);
+      });
+  }, [quoteKey]);
+
+  const isReady = state.status === 'ready';
+  useEffect(() => {
+    if (!isReady) return;
+    const timer = setInterval(check, checkMs);
+    return () => clearInterval(timer);
+  }, [isReady, check, checkMs]);
 
   const retry = useCallback(() => {
     setState({ status: 'loading' });
     setAttempt((n) => n + 1);
   }, []);
 
-  return { state, retry };
+  return { state, retry, freshness: { checkedAt, checking, checkError, check } };
 }
 
 // ---------------------------------------------------------------------------------------------

@@ -8,8 +8,8 @@ import {
   formatPct,
   formatPrice,
   formatVolume,
+  groupName,
   kindCategory,
-  kindLabel,
   type Alert,
   type Distribution,
   type NewsItem,
@@ -155,7 +155,7 @@ export function SymbolDistribution({ state, onRetry }: { state: Loadable<Distrib
 /** What each summary point is about: the day's moves, the asset classes, the alert levels. */
 const TOPIC_ICON = { moves: ArrowUpDown, classes: ChartPie } as const;
 
-export function AiSummary({ state, onRetry }: { state: Loadable<SummaryPoint[]>; onRetry: () => void }) {
+export function AiSummary({ state, onRetry, sourceNote }: { state: Loadable<SummaryPoint[]>; onRetry: () => void; sourceNote: string | null }) {
   return (
     <Widget
       title="AI summary"
@@ -166,7 +166,7 @@ export function AiSummary({ state, onRetry }: { state: Loadable<SummaryPoint[]>;
       onRetry={onRetry}
       loading={<Skeleton lines={5} label="Writing summary" />}
       emptyTitle="Nothing to summarize"
-      footer={<p className={styles.disclaimer}>From sample prices, close 14 Dec 2026. AI summaries can be wrong. Not investment advice.</p>}
+      footer={<p className={styles.disclaimer}>{sourceNote} AI summaries can be wrong. Not investment advice.</p>}
     >
       {(points) => (
         <ul className={styles.summaryList}>
@@ -235,10 +235,10 @@ export function WatchTable({ state, onRetry }: { state: Loadable<WatchRow[]>; on
     >
       {(rows) => (
         <Table<WatchRow>
-          caption="Watched symbols grouped by asset class, biggest 1-day move first in each group: market, last price, change, change in percent, volume, 30-day trend and alert level. Groups can be collapsed; columns can be reordered with Alt and the arrow keys."
+          caption="Watched symbols grouped by asset class and where the prices come from (live, ECB daily or sample), biggest 1-day move first in each group: market, last price, change, change in percent, volume, 30-day trend and alert level. Groups can be collapsed; columns can be reordered with Alt and the arrow keys."
           rows={rows}
           getRowKey={(r) => r.symbol}
-          groupBy={(r) => kindLabel(r.kind)}
+          groupBy={groupName}
           collapsibleGroups
           reorderable
           rowHeight="tall"
@@ -272,13 +272,17 @@ export function WatchTable({ state, onRetry }: { state: Loadable<WatchRow[]>; on
               key: 'trend',
               header: '30D trend',
               align: 'end',
-              // Colored by the 30-day change, with a dotted line where the 30 days started.
-              render: (r) => (
-                <span className={styles.trend}>
-                  <Sparkline points={r.points30} label={`${r.name}, last 30 days, ${formatPct(r.change30dPct)}`} height={16} tone="change" baseline />
-                </span>
-              ),
-              sortValue: (r) => r.change30dPct,
+              // Colored by the 30-day change, with a dotted line where the 30 days started. "–" when a live row's
+              // history didn't load.
+              render: (r) =>
+                r.change30dPct === null ? (
+                  <span className={styles.subtle}>–</span>
+                ) : (
+                  <span className={styles.trend}>
+                    <Sparkline points={r.points30} label={`${r.name}, last 30 days, ${formatPct(r.change30dPct)}`} height={16} tone="change" baseline />
+                  </span>
+                ),
+              sortValue: (r) => r.change30dPct ?? Number.NEGATIVE_INFINITY,
             },
             {
               key: 'alert',

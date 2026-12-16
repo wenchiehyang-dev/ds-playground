@@ -32,7 +32,7 @@ export function AlertsPanel({ state, onRetry }: { state: Loadable<AlertRow[]>; o
               </li>
             ))}
           </ul>
-          <p className={styles.note}>Near means within {NEAR_PCT.toFixed(2)}% of the level. Levels are checked against each closing price.</p>
+          <p className={styles.note}>Near means within {NEAR_PCT.toFixed(2)}% of the level. Levels are checked against the latest price.</p>
         </div>
       ) : (
         <NotReady state={state} onRetry={onRetry} loading={<Skeleton lines={8} label="Loading alerts" />} emptyTitle="Nothing watched yet" />

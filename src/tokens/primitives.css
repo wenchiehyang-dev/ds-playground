@@ -101,6 +101,7 @@
   --color-alpha-neutral-26: rgba(100, 116, 141, 0.26); /** Hand-added, mirrors Figma color/alpha/neutral-26 (14 Dec 2026): neutral/500 at 26%, light border/strong. */
   --color-alpha-neutral-32: rgba(100, 116, 141, 0.32); /** Hand-added, mirrors Figma color/alpha/neutral-32 (14 Dec 2026): neutral/500 at 32%, light border/control. */
   --color-alpha-neutral-900-50: rgba(11, 23, 41, 0.5); /** neutral/900 at 50%. Glow theme: frosted widget fill. */
+  --color-alpha-neutral-800-60: rgba(26, 39, 58, 0.6); /** neutral/800 at 60%. Glow theme: a selected item (picked Stat) that lets the page glow through. */
   --color-surface-widget: rgba(0, 0, 0, 0); /** Fill of an outline widget (Card) in AppShell frame="flat". Transparent in light and dark: the page runs through and the border draws the box. Glow theme: frosted glass. */
   --space-4: 4px;
   --space-8: 8px;
@@ -262,5 +263,6 @@
   --typography-data-xs-font-family: var(--font-family-mono);
   --typography-data-xs-font-size: var(--font-size-12);
   --typography-data-xs-font-weight: var(--font-weight-light);
+  --color-surface-selected: var(--color-surface-raised); /** Selected item that sits on the page: the picked Stat in a picker row. surface/raised in light and dark; see-through in glow (added 16 Dec 2026). */
   --color-surface-table-header: var(--color-surface-subtle); /** Table header band. surface/subtle in light and dark; transparent in glow, so the frosted widget shows through. */
 }

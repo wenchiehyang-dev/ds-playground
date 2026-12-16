@@ -26,3 +26,4 @@ export * from './StackedBar/StackedBar';
 export * from './Tag/Tag';
 export * from './SymbolLogo/SymbolLogo';
 export * from './RingChart/RingChart';
+export * from './Breadcrumb/Breadcrumb';
