@@ -9,6 +9,8 @@ All screenshots in `img/` use the same fixed mock data (a random walk, not real 
 compare like for like. `03-dashboard-dense-pass-real-data.png` is the one exception: my own
 screenshot with live Frankfurter data.
 
+Time per screen and per ask (for the pitch numbers): [time-log.md](time-log.md).
+
 ## Timeline
 
 | # | Version | Tag | Date | Prompt | Screenshot |

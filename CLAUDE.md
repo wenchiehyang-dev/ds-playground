@@ -29,7 +29,9 @@ not in Storybook. Storybook only documents the design system.
    **Text:** components already set their own text styles. For text a screen styles itself, use one of
    the 17 styles (Foundations/Typography) and set all of its tokens together:
    `font-family`, `font-size`, `line-height`, `font-weight`, `letter-spacing` from
-   `--typography-<group>-<size>-*` (Display also has `font-stretch`). Display (xl–xs) = titles,
+   `--typography-<group>-<size>-*` (Display also has `font-stretch`). One exception, emphasis: keep the style's tokens but
+   use `font-weight: var(--font-weight-medium)` for an instrument's or item's name (a headline too), a widget's main
+   value and AI-written text (design guidelines 9 and 10). Nothing else changes weight. Display (xl–xs) = titles,
    Body (l–xs) = running text, Label (l–xs) = short UI text, Data (l–xs) = every number.
    Prefer semantic colors (`--color-text-subtle`) over the raw palette (`--color-blue-600`).
    **Icons:** lucide-react only. Size 16, `strokeWidth` 1.75, `currentColor`, `aria-hidden` when next
@@ -108,7 +110,9 @@ the rules above describe *what* it may be built from.
    (`size="sm"`), table text in Data S (14px in compact), no text under 12px. Widgets are `Card`s at their
    default density: padding and title gap `--space-24` (15px in compact), title in Display S. The page title is
    `AppShell.Header size="md"`. `AppShell frame="flat"` sets the page padding (`--space-32`) and the gap
-   between groups (`--space-48`); WidgetGrid sets the gap between widgets.
+   between groups (`--space-48`); WidgetGrid sets the gap between widgets. Inside a card, groups (blocks with their
+   own label or heading, e.g. Biggest move's parts, two news items) are `--space-32` apart (`.stack` in
+   `shared/shared.module.css`); lines inside one group use `--space-4` to `--space-16`.
 5. **Surfaces: one flat page, outlined widgets.** Dashboards use `AppShell frame="flat"`: nav, top bar, main
    and panel share `--color-surface-page` and are divided by 1px `--color-border-strong` lines. Widgets are
    `Card`s with the default `elevation="outline"` (1px `--color-border-default`, radius 12), so they read as
@@ -130,8 +134,16 @@ the rules above describe *what* it may be built from.
 8. **Charts.** Minimal axes and gridlines. A price chart puts its value axis on the right with the last
    value as a tag (`LineChart valueAxis="right"`). Label lines directly instead of using a legend. Exception: a
    stacked bar whose parts can't be labeled in place gets one line of legend under it (Euro area 10Y spreads).
-9. **States.** Every widget has loading, empty and error states.
-10. **Self-check.** Take the rule 8 screenshots at 1440px wide (all four combos) and run the rule 8
+9. **Instruments and tables.** Every instrument (stock, index, currency pair, bond, commodity) shows a `SymbolLogo`
+   next to its name wherever it is listed: table rows, lists, widget headers. A stock gets its issuer's logo, a pair,
+   index or bond `flags`, a commodity an `icon` (a country row, like the 10Y spreads, may use `Flag` alone). A table column holds one kind of fact: the name column holds only the
+   name; where it trades (venue · currency) gets its own Market column, as in the Watchlist. The instrument's name and a widget's main value are medium weight (rule 4).
+10. **AI-written content** (summaries, explanations): a `Card` with the `Sparkles` icon and a "Beta" `Badge` in the
+   title; one point per line, each with an icon for its topic; text in Body L, medium. The disclaimer (where the data
+   comes from, "AI summaries can be wrong. Not investment advice.") goes in the Card's `footer`, which stays at the
+   bottom. Never leave the disclaimer out (see the Watchlist's AI summary).
+11. **States.** Every widget has loading, empty and error states.
+12. **Self-check.** Take the rule 8 screenshots at 1440px wide (all four combos) and run the rule 8
     interaction checks, review them against this list, fix what's off, and repeat (max 3 rounds).
     Report what changed each round and show the final screenshots.
 
