@@ -5,6 +5,7 @@
 //   #/<slug>/<variant>   one of its variants (e.g. a loading or error state)
 //   ...?brand=b          the same, in Brand B (Northcurve)
 //   ...?theme=light      the same, in light (overrides defaultTheme; screens open in dark by default)
+import { Markets, MarketsView } from './Markets/Markets';
 import type { ComponentType } from 'react';
 import { EquityIndices, EquityIndicesView } from './EquityIndices/EquityIndices';
 import { FxDashboardV3 } from './FxDashboardV3/FxDashboardV3';
@@ -35,6 +36,13 @@ export type Prototype = {
 };
 
 export const prototypes: Prototype[] = [
+  {
+    slug: 'markets',
+    name: 'Markets',
+    description: 'Home page over every market: headline rates and indices, EUR/USD and Euro Stoxx 50 charts, a short table per market leading to Euro FX rates and Equity indices, latest news (live ECB rates, sample indices and news).',
+    component: Markets,
+    variants: stateVariants(MarketsView, 'The rates service did not answer. Check your connection and try again.'),
+  },
   {
     slug: 'fx-dashboard-v3',
     name: 'Euro FX rates',

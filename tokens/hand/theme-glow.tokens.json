@@ -11,6 +11,11 @@
         "$type": "color",
         "$value": "#00000000",
         "$description": "Glow theme. No band: the frosted widget runs through the header."
+      },
+      "selected": {
+        "$type": "color",
+        "$value": "{color.alpha.neutral-800-60}",
+        "$description": "Glow theme. Picked Stat: surface/raised (neutral/800) at 60%, so the glow shows through like the frosted widgets (16 Dec 2026)."
       }
     },
     "glow": {

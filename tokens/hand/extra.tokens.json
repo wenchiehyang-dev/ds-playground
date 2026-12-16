@@ -46,6 +46,11 @@
         "$type": "color",
         "$value": "#0b172980",
         "$description": "neutral/900 at 50%. Glow theme: frosted widget fill."
+      },
+      "neutral-800-60": {
+        "$type": "color",
+        "$value": "#1a273a99",
+        "$description": "neutral/800 at 60%. Glow theme: a selected item (picked Stat) that lets the page glow through."
       }
     },
     "surface": {
@@ -63,6 +68,11 @@
         "$type": "color",
         "$value": "{color.neutral.0}",
         "$description": "Tooltips, popovers, active nav item, selected segment. Light: white, lifted by shadow/raised."
+      },
+      "selected": {
+        "$type": "color",
+        "$value": "{color.surface.raised}",
+        "$description": "Selected item that sits on the page: the picked Stat in a picker row. surface/raised in light and dark; see-through in glow (added 16 Dec 2026)."
       },
       "widget": {
         "$type": "color",

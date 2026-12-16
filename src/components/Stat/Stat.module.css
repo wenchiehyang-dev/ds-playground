@@ -105,10 +105,12 @@
 }
 
 /* Picked: raised, like the active SideNav item. The shadow (soft in light, hairline ring in dark) lifts it
-   off the surface, which is the same color as surface/raised in light. */
+   off the surface, which is the same color as surface/raised in light. In glow, surface/selected is see-through
+   and blurs the glow behind it, like a frosted widget. */
 .selected,
 .selected:hover {
-  background: var(--color-surface-raised);
+  background: var(--color-surface-selected);
+  backdrop-filter: var(--effect-backdrop-widget);
   box-shadow: var(--shadow-raised);
 }
 

@@ -1,0 +1,53 @@
+.breadcrumb { min-width: 0; }
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--typography-label-s-font-family);
+  font-size: var(--typography-label-s-font-size);
+  line-height: var(--typography-label-s-line-height);
+  font-weight: var(--typography-label-s-font-weight);
+  letter-spacing: var(--typography-label-s-letter-spacing);
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.separator {
+  flex: none;
+  color: var(--color-text-subtle);
+}
+
+/* Two classes, so a viewer's global link styles don't win. */
+.list .link {
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-4);
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  color: var(--color-text-subtle);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.list .link:hover {
+  color: var(--color-text-default);
+  text-decoration: underline;
+}
+
+.list .link:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--space-4);
+}
+
+.current { color: var(--color-text-default); }

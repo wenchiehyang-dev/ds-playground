@@ -29,7 +29,7 @@ export type StatProps = {
    * Put the group in an element with `role="group"` and an `aria-label`.
    */
   onSelect?: () => void;
-  /** With `onSelect`: this one is picked. Shown raised (`--color-surface-raised` + `--shadow-raised`), like the active `SideNav` item. */
+  /** With `onSelect`: this one is picked. Shown raised (`--color-surface-selected` + `--shadow-raised`; see-through in Glow), like the active `SideNav` item. */
   selected?: boolean;
 };
 

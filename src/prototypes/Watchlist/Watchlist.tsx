@@ -51,7 +51,6 @@ export function WatchlistView({ state, onRetry }: { state: Loadable<WatchlistDat
     <ProductShell
       page="watchlist"
       title="My watchlist"
-      titleSize="xl"
       headerActions={state.status === 'ready' ? <SourcesLine rows={state.data.rows} sources={state.data.sources} /> : undefined}
       status={<ExchangeStatus note="Stocks, indices, futures: sample prices" />}
       panel={<AlertsPanel state={w.alerts} onRetry={onRetry} />}

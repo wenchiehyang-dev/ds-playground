@@ -1,11 +1,11 @@
 import { useContext, useState, type ReactNode } from 'react';
 import { Bell, Search } from 'lucide-react';
-import { AppShell, Avatar, Button, SideNav, TextField, TopNav } from 'ds-playground';
+import { AppShell, Avatar, Breadcrumb, Button, SideNav, TextField, TopNav } from 'ds-playground';
 import { ViewerControls } from '../../ViewerControls';
 import { ViewerContext } from '../../viewerContext';
 import { Logo, LogoMark } from './brand';
 import { PRODUCT_NAME, useBrand } from './useBrand';
-import { LINK_TARGET, LINKS, linkFor, NAV } from './nav';
+import { LINK_TARGET, LINKS, linkFor, NAV, PARENT } from './nav';
 import styles from './shared.module.css';
 
 // The page frame every screen shares, like FxDashboardV3 set it up: AppShell flat (compact), SideNav on the left
@@ -22,10 +22,8 @@ let navWidth: number | null = null;
 export type ProductShellProps = {
   /** This screen's slug: marks its nav item and top link as current. */
   page: string;
-  /** Page title (AppShell.Header). */
-  title: ReactNode;
-  /** Header size. Default md (the dashboard page title). */
-  titleSize?: 'md' | 'xl';
+  /** Page title (AppShell.Header). A page under a parent (shared/nav.ts PARENT) gets a breadcrumb above it. */
+  title: string;
   /** Right side of the header, e.g. the "as of" line or the screen's one primary action. */
   headerActions?: ReactNode;
   /** A SidePanel, or nothing. */
@@ -35,7 +33,7 @@ export type ProductShellProps = {
   children: ReactNode;
 };
 
-export function ProductShell({ page, title, titleSize = 'md', headerActions, panel, status, children }: ProductShellProps) {
+export function ProductShell({ page, title, headerActions, panel, status, children }: ProductShellProps) {
   const viewer = useContext(ViewerContext);
   const brand = useBrand();
   const [collapsed, setCollapsed] = useState(navCollapsed);
@@ -43,6 +41,14 @@ export function ProductShell({ page, title, titleSize = 'md', headerActions, pan
   const [localPage, setLocalPage] = useState(page);
   const current = viewer ? page : localPage;
   const open = (slug: string) => (viewer ? viewer.open(slug) : setLocalPage(slug));
+  const parent = PARENT[page];
+  const breadcrumb = parent && (
+    <Breadcrumb
+      items={[{ label: parent.label, value: parent.value }]}
+      endsAtCurrent={false}
+      onNavigate={open}
+    />
+  );
 
   return (
     <AppShell
@@ -64,7 +70,8 @@ export function ProductShell({ page, title, titleSize = 'md', headerActions, pan
           }}
           header={<Logo />}
           mark={<LogoMark />}
-          items={NAV}
+          items={[]}
+          sections={[{ label: 'Pinned pages', items: NAV }]}
           value={current}
           onChange={open}
           footer={
@@ -90,7 +97,7 @@ export function ProductShell({ page, title, titleSize = 'md', headerActions, pan
           }
         />
       }
-      header={<AppShell.Header title={title} size={titleSize} actions={headerActions} />}
+      header={<AppShell.Header title={title} size="xl" actions={headerActions} breadcrumb={breadcrumb} />}
       panel={panel}
     >
       {children}
