@@ -38,7 +38,7 @@ export const prototypes: Prototype[] = [
   {
     slug: 'fx-dashboard-v3',
     name: 'Euro FX rates',
-    description: 'Rebuild of the hand-adjusted Figma v3: flat frame, pair picker, chart, bond spreads, rates, movers, fixings, assistant (live ECB rates).',
+    description: 'Rebuild of the hand-adjusted Figma v3: flat frame, pair picker, chart, bond spreads, rates, movers, fixings, assistant (live ECB rates, checked for a new fixing every minute).',
     component: FxDashboardV3,
     variants: [
       { slug: 'loading', name: 'Loading', component: FxDashboardV3Loading },
@@ -56,7 +56,7 @@ export const prototypes: Prototype[] = [
   {
     slug: 'watchlist',
     name: 'My watchlist',
-    description: 'Watched European stocks and indices, biggest move today first, with price alerts and how close each is (sample prices).',
+    description: 'Watched European stocks and indices, biggest move today first, with price alerts and how close each is (crypto live from Coinbase, forex ECB daily, the rest sample).',
     component: Watchlist,
     variants: [
       { slug: 'loading', name: 'Loading', component: WatchlistLoading },

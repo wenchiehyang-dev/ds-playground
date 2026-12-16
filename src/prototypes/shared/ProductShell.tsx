@@ -98,8 +98,11 @@ export function ProductShell({ page, title, titleSize = 'md', headerActions, pan
   );
 }
 
-/** Nav footer: exchange status (a mock: closed after the 14 Dec close) and the next open. */
-export function ExchangeStatus() {
+/**
+ * Nav footer: exchange status (a mock: closed after the 14 Dec close) and the next open. `note`: which prices are
+ * samples, for a screen that mixes in live ones.
+ */
+export function ExchangeStatus({ note = 'Sample prices, not live' }: { note?: string }) {
   return (
     <div className={styles.status}>
       <span className={styles.statusLine}>
@@ -110,7 +113,7 @@ export function ExchangeStatus() {
         Next open
         <span className={styles.statusValue}>Tue 15 Dec, 09:00 CET</span>
       </span>
-      <span className={styles.statusTerm}>Sample prices, not live</span>
+      <span className={styles.statusTerm}>{note}</span>
     </div>
   );
 }
@@ -134,3 +137,27 @@ export function FixingStatus({ nextFixing }: { nextFixing: string }) {
 
 /** Header "as of" line. */
 export const AsOf = ({ children }: { children: ReactNode }) => <span className={styles.asOf}>{children}</span>;
+
+const clock = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+/** A time of day in the viewer's time zone, with seconds, e.g. "11:52:07": the live line's "checked" or "updated" time. */
+export const Clock = ({ at }: { at: Date }) => (
+  <time className={styles.liveTime} dateTime={at.toISOString()}>
+    {clock.format(at)}
+  </time>
+);
+
+/**
+ * Header live line, for a screen on a real data source: a dot (the up color while the source answers, subtle when
+ * it doesn't), then what is fresh and when, e.g. "As of 15 Dec 2026, 16:00 CET · checked 11:52:07". The text says
+ * the state too, so the dot is decorative. `action`: a refresh button after it.
+ * Only for real data: a sample screen keeps its plain `AsOf` line.
+ */
+export function LiveStatus({ connected, children, action }: { connected: boolean; children: ReactNode; action?: ReactNode }) {
+  return (
+    <span className={styles.live}>
+      <span className={connected ? styles.statusDotOpen : styles.statusDotClosed} aria-hidden="true" />
+      <span>{children}</span>
+      {action}
+    </span>
+  );
+}
