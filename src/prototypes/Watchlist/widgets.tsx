@@ -45,7 +45,7 @@ export function NotReady<T>({ state, onRetry, loading, emptyTitle, emptyDescript
   return null;
 }
 
-function Widget<T>({ title, icon, badge, actions, menu = false, state, onRetry, loading, emptyTitle, emptyDescription, children }: {
+function Widget<T>({ title, icon, badge, actions, menu = false, state, onRetry, loading, emptyTitle, emptyDescription, footer, children }: {
   title: string;
   /** An icon before the title (Card `icon`). */
   icon?: IconComponent;
@@ -59,6 +59,8 @@ function Widget<T>({ title, icon, badge, actions, menu = false, state, onRetry, 
   loading: ReactNode;
   emptyTitle: string;
   emptyDescription?: string;
+  /** Card footer, pinned to the bottom; shown once the data is ready (e.g. the AI disclaimer). */
+  footer?: ReactNode;
   children: (data: T) => ReactNode;
 }) {
   const ready = state.status === 'ready';
@@ -68,6 +70,7 @@ function Widget<T>({ title, icon, badge, actions, menu = false, state, onRetry, 
       title={badge ? <>{title} {badge}</> : title}
       icon={icon}
       actions={ready && (actions || more) ? <>{actions}{more}</> : undefined}
+      footer={ready ? footer : undefined}
       fullWidth
     >
       {state.status === 'ready' ? (
@@ -163,6 +166,7 @@ export function AiSummary({ state, onRetry }: { state: Loadable<SummaryPoint[]>;
       onRetry={onRetry}
       loading={<Skeleton lines={5} label="Writing summary" />}
       emptyTitle="Nothing to summarize"
+      footer={<p className={styles.disclaimer}>From sample prices, close 14 Dec 2026. AI summaries can be wrong. Not investment advice.</p>}
     >
       {(points) => (
         <ul className={styles.summaryList}>

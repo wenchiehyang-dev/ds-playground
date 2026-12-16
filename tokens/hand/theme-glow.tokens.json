@@ -1,5 +1,5 @@
 {
-  "$description": "Glow theme overrides shared by both brands: the dark theme plus a page glow and frosted widgets (Figma: Watchlist · Glow background, 134:2420). Built to [data-brand][data-theme=\"glow\"], after the dark files, which also apply to glow. Hand-written, not in Figma variables.",
+  "$description": "Glow theme overrides shared by both brands: the dark theme plus a page glow and frosted widgets (Figma: Watchlist · Glow background, 134:2420). Built to [data-brand][data-theme=\"glow\"], after the dark files, which also apply to glow. Hand-written, not in Figma variables. When changing a glow color or the gradient: text over the glow (page title, header text) must keep at least 4.5:1 contrast in both brands, measured on the brightest spot behind it.",
   "color": {
     "surface": {
       "widget": {
