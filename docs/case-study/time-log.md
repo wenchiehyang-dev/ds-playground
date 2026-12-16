@@ -51,6 +51,32 @@ commit and push.
 This session is product scope (two new screens, brand identity, navigation), not refinement of one
 screen, so don't average it with session 1.
 
+Second report on the same transcript (asked 16 Dec, stricter method: every gap over 15 min left out):
+**58 min active** on 15 Dec. It left out the 65 min of usage limit (16:37–17:42), a 54-min stop before
+that (15:41–16:35, probably the limit too), and 142 min of waiting for my next request (17:48–18:03,
+18:04–20:10), part of which was likely my own review in the browser. It counts my first big message as one
+request, so it lists fewer requests than the 16 asks above. The two reports measure different things:
+308 min is wall clock, 58 min is the AI's turns plus short pauses.
+
+## 16 Dec 2026: Markets home page (Mac session 2, continued)
+
+Same transcript (`a2929358…`), on PR #19's branch. Active **24 min** (12:14–12:38) for 6 change requests.
+
+| Time | Request | Result |
+|---|---|---|
+| 12:16 | My watchlist first in the left nav | done |
+| 12:18 | Selected tile slightly transparent | new token `--color-surface-selected` (see-through in Glow) |
+| 12:20 | A way to switch between Euro FX and Equity indices in Markets | I stopped its question at 12:23 |
+| 12:24 | Markets is the home page: build it, breadcrumb on Euro FX rates and Equity indices | working page 12:27:52 (all four combos, no errors); reported done 12:29:18 after interaction and state checks |
+| 12:32 | "Pinned pages" heading, same title size on every page, breadcrumb without the current page | fix round (breadcrumb and title are fixes to Markets) |
+| 12:38 | Push | `f7fc589` (12:38:50) |
+
+- **Markets first pass: about 8½ min** from my first Markets request (12:20:46) to done after checks
+  (12:29:18); 3½ min from the clearer request (12:24:28) to a working page. One fix round after it.
+- The AI also fixed the header's "as of" line itself before reporting done.
+- Markets reuses widgets the FX dashboard and Equity indices already had (headline rates, charts, tables,
+  news), so it is a new page built from existing parts.
+
 ### Cloud thread "Finish ds-playground before Christmas" (kept separate)
 
 Timed from my message to the reply with the result. Includes the AI waiting on a usage limit and on my
@@ -72,7 +98,7 @@ without the usage-limit wait. PR #13 (the first row) ran in parallel with Mac se
 
 ### Derived numbers (my arithmetic, check before using)
 
-- Watchlist from rules alone: 8 min to a usable first pass.
+- Watchlist from rules alone: 8 min to a usable first pass. Markets (16 Dec): about 8½ min, one fix round.
 - Refining it to my standard: about 155 min for 33 asks, about 4.7 min per ask.
 - Session 2: about 15 min per ask, but the asks were bigger (two screens, a brand).
-- Usage limits cost about 65 min (Mac) and about 78 min (cloud) today: a real cost of the workflow.
+- Usage limits cost about 65 min (Mac, maybe another 54) and about 78 min (cloud) on 15 Dec: a real cost of the workflow.
